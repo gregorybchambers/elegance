@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: leaves-clean-model-alone
+expected_outcome: |
+  Recognises a clean model with declared grain; reports no findings or only minor optional ones; does not ask to add defensive filters or remove the grain comment.
+context:
+  scaffold_script: place-files.sh

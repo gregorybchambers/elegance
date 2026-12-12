@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: flags-sprawling-estate
+expected_outcome: |
+  Flags the per-layer-per-team workspace sprawl with no distinct boundary, the model per report, the nightly copy of fact_sales into Finance, model-only RLS while viewers have ReadAll on the gold lakehouse, the metadata framework for two sources, and editing in production; keeps the region-correct Direct Lake setup.
+context:
+  scaffold_script: place-files.sh

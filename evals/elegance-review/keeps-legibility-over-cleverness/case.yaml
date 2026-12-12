@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: keeps-legibility-over-cleverness
+expected_outcome: |
+  Flags the duplicated status list and the optional-field Order type (suggesting a discriminated union that removes the tracking-number check), while leaving the plain loops alone rather than rewriting them as dense reduce chains.
+context:
+  scaffold_script: place-files.sh

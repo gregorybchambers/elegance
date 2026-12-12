@@ -1,0 +1,22 @@
+/// Direct Lake semantic model "Sales Analytics", measures on table Sales (bound to gold.fact_sales)
+table Sales
+
+	measure Revenue = SUM(Sales[Amount])
+		formatString: \$#,0
+
+	measure Cost = SUM(Sales[Cost])
+		formatString: \$#,0
+
+	measure 'Margin %' = DIVIDE([Revenue] - [Cost], [Revenue])
+		formatString: 0.0%
+
+	measure 'Revenue LY' = CALCULATE([Revenue], SAMEPERIODLASTYEAR('Date'[Date]))
+
+	/// Year-over-year growth; BLANK when there is no prior-year revenue.
+	measure 'Revenue YoY %' =
+			VAR current = [Revenue]
+			VAR prior = [Revenue LY]
+			RETURN DIVIDE(current - prior, prior)
+		formatString: 0.0%
+
+	measure 'West Revenue' = CALCULATE([Revenue], KEEPFILTERS(Region[Region] = "West"))

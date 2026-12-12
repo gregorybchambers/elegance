@@ -1,0 +1,300 @@
+# Architecture phase: design (or check a design of) where data, models and reports live
+# before anything is built. It keeps its domain's layers, brings its own references,
+# smells and guards, and restates every principle for design decisions.
+# Each [domain] table asks build.py to render skills/elegance-architecture-<domain>.
+# Platform claims follow Microsoft Learn as checked on 2026-12-12; see the references.
+
+phase = "architecture"
+role = "Architect"
+keep = ["layer"]
+
+delight = "The goal is the newcomer's quiet \"of course\": the moment the list of workspaces and the path data takes make the platform look simple. Every item carries weight, every boundary has a reason, and nothing makes anyone ask why it is there."
+
+steps = [
+  "State the problem before drawing anything: the subjects (sales, finance, ...), who builds and who consumes, the sources, and the constraints you were given (security, regions, capacity, licensing, release process). Ask only for what you cannot find.",
+  "Draft the smallest design that covers it: the workspaces, the items in each, the path data takes from source to report, and who holds which role. If you were handed an existing design, start at the next step.",
+  "Ask each principle's question of the design. Each answer either confirms a part or removes it.",
+  "Check every recommendation against the guards below, and drop any that breaks one.",
+  "Write it up as described at the end.",
+]
+
+output = '''
+For a new design, in this order:
+
+1. **The design in one paragraph**: what goes where, and why, in plain words.
+2. **Layout**: a table with columns Workspace · Purpose · Items · Who has access, one row per workspace and stage.
+3. **Data path**: one line per hop from source to report, for example `CRM → bronze_lh (shortcut) → silver_lh (notebook, MERGE) → gold_lh → Sales model (Direct Lake on OneLake) → reports`.
+4. **Decisions**: each real choice, the option taken, the option rejected, and the principle that decided it.
+5. **Left out on purpose**: parts not built yet, and the evidence that would justify adding each one.
+
+For a review of an existing design, list findings most valuable first, each as `Item or boundary · Principle`, then `Problem:` in one sentence and `Change:` the concrete move. Close with one line on the whole design: does its shape make the platform look simple, and if not, what single change would most help? If there are no findings, say so and give one sentence on why the design holds up.
+'''
+
+[[smell]]
+name = "Boundaries without a reason"
+sign = "workspaces split by layer or item type although the same people build, own and see all of them"
+principle = "Earn every part"
+
+[[smell]]
+name = "A model per report"
+sign = "a new semantic model, or a new copy of the data, for each report instead of reports on a shared model"
+principle = "Make modules deep"
+
+[[smell]]
+name = "Copies instead of shortcuts"
+sign = "pipelines that copy a table from another lakehouse, workspace or cloud store only so it can be read here"
+principle = "Keep one source of truth"
+
+[[smell]]
+name = "Rules a side door can skip"
+sign = "row-level security only in the semantic model while users can also query the lakehouse or SQL analytics endpoint"
+principle = "Make illegal states unrepresentable"
+
+[[smell]]
+name = "Workspaces named for the org chart"
+sign = "a workspace per department that mixes unrelated subjects, instead of one per business activity or subject"
+principle = "Keep behavior local"
+
+[[smell]]
+name = "One stage for everything"
+sign = "authors develop in the same workspace consumers read from, with no test or development stage"
+principle = "Keep concerns apart"
+
+[[smell]]
+name = "Framework before the second source"
+sign = "a metadata-driven ingestion framework, control tables or a custom orchestration layer for one or two sources"
+principle = "Grow from evidence"
+
+[[guard]]
+text = "Recommend a split only together with the boundary it serves (security, ownership, release stage, capacity or region), and name its cost: more workspaces, groups, Git connections and deployment rules to run."
+
+[[guard]]
+text = "Work within the constraints you were given (tenant settings, capacity, region, licensing, team structure). When one costs the design something, say what, rather than designing around it silently."
+
+[[guard]]
+text = "Ground every platform claim in official documentation, name the page, and say when a feature is in preview."
+
+[[guard]]
+text = "A small design that serves its users is a good result. Do not add layers, workspaces or stages to look complete."
+
+[fabric]
+accent = "#3d4fb8"
+skill_description = "Use when designing or reviewing the architecture of a Microsoft Fabric and Power BI solution before or while it is built: how many workspaces and why, lakehouse or warehouse for each medallion layer, shortcuts versus copies, where the semantic model sits and who can reach what, and how content moves from development to production. Use it whenever someone asks how to lay out Fabric workspaces, set up a medallion design, plan a new data product or check an existing Fabric estate, even when nobody asks for an architecture review by name."
+search = "A reference page applying the elegant programming principles to Microsoft Fabric architecture: workspace boundaries, medallion layers in lakehouses and warehouses, shortcuts, shared Direct Lake semantic models, access paths and development stages, each with a before and after layout and a question an architect can ask. Styled like an engineering datasheet in indigo; also known as a Fabric architecture guide, workspace design standard or medallion design rubric."
+drift = "Agents designing Fabric solutions drift toward completeness: a workspace for every layer and every team, a semantic model for every report, a copy of each table so each engine has its own, row-level security in the model while users can still reach the lakehouse, and a metadata-driven framework before the second source exists. Each part looks responsible alone, and each one adds roles, groups, Git connections and deployment rules that someone must run for years. Draw a boundary only where security, ownership, release stage, capacity or region actually differ."
+
+[[fabric.lens]]
+principle = "Earn every part"
+statement = "Every workspace, lakehouse, warehouse and capacity traces back to a real boundary: who may see the data, who owns it, how it ships, or where it must live."
+why = "Each workspace brings its own roles, groups, Git connection and deployment stages, and Microsoft's own planning guidance counts that overhead as the price of separation."
+question = "Which boundary of access, ownership, release stage or region does this item draw?"
+before = '''
+Sales Bronze     bronze_lh
+Sales Silver     silver_lh
+Sales Gold       gold_lh
+Sales Model      Sales model
+Sales Reports    reports
+(one team builds and owns all five, with the same permissions)
+'''
+after = '''
+Sales Data [Dev | Prod]      bronze_lh, silver_lh, gold_lh, Sales model
+Sales Reports [Dev | Prod]   reports, app
+(split where access differs: engineers, report authors, consumers)
+'''
+
+[[fabric.lens]]
+principle = "Measure what answers a question"
+statement = "Every data product starts from the decisions it serves: name them, and their owners, before choosing workspaces, layers or tables."
+why = "A platform built from the data outward fills with tables nobody reads; one built from the decisions inward stays as small as the questions."
+question = "Which decisions, owned by whom, does this workspace, table or model exist to inform?"
+before = '''
+Ingest every table from the CRM and ERP into bronze,
+then decide what gold should hold.
+'''
+after = '''
+Decisions: quarterly quota setting (VP Sales), promotion budget (CMO)
+Gold: fact_bookings, fact_pipeline, dim_rep, dim_region, dim_date
+Bronze: only the source tables those need
+'''
+
+[[fabric.lens]]
+principle = "Make modules deep"
+statement = "A shared semantic model is the deep interface of the platform: report authors, Excel users, notebooks, Copilot and data agents ask for measures by name and never see the joins or the layers beneath."
+why = "Every new model re-states joins, measures and security that the next change must keep in step."
+question = "Could this new report be built on an existing semantic model, without a new model or a new copy of the data?"
+before = '''
+Pipeline report   -> Pipeline model   -> gold_lh
+Forecast report   -> Forecast model   -> gold_lh
+Bookings report   -> Bookings model   -> gold_lh
+(three models, three definitions of Bookings)
+'''
+after = '''
+Pipeline, Forecast, Bookings reports
+        -> Sales model (shared, endorsed)
+        -> gold_lh
+'''
+
+[[fabric.lens]]
+principle = "Keep concerns apart"
+statement = "Separate what changes for different reasons: medallion layers in their own lakehouses or warehouses, and development, test and production in their own workspace stages, so authors never edit what consumers are reading."
+why = "When building and consuming share one space, every change is a change to production."
+question = "Can an author change this without changing what a consumer sees today?"
+before = '''
+Sales     (authors edit here; the app and its users read from here)
+'''
+after = '''
+Sales [Dev]   -> deployment pipeline or Git ->   Sales [Prod]
+(authors work in Dev; the app is published from Prod)
+'''
+
+[[fabric.lens]]
+principle = "Make illegal states unrepresentable"
+statement = "Put access rules where no path can skip them. When users can reach the lakehouse (as Direct Lake's default single sign-on requires), enforce rules in OneLake security; when they should reach only the model, bind the model to a fixed-identity connection and give users no access to the lakehouse."
+why = "Row-level security in the model protects nothing for a user who can query the same table through the SQL analytics endpoint or a notebook."
+question = "Is there any path to this data, through the SQL analytics endpoint, a notebook or a shortcut, that skips its access rules?"
+before = '''
+Sales model        role: Region = USERPRINCIPALNAME() region
+Connection         single sign-on (users need Read on gold_lh)
+gold_lh            Viewers granted ReadAll
+'''
+after = '''
+Sales model        role: Region = USERPRINCIPALNAME() region
+Connection         fixed identity, single sign-on off
+gold_lh            no user permissions; only the fixed identity reads it
+'''
+
+[[fabric.lens]]
+principle = "Keep one source of truth"
+statement = "Each table exists once in OneLake. Another workspace or engine reaches it through a shortcut, not a copy, and each subject has one shared semantic model."
+why = "Two copies of a table are two refresh schedules, two sets of permissions and a future disagreement."
+question = "If this table changes, how many copies must be reloaded before everyone agrees?"
+before = '''
+finance_ws/gold_lh/fact_sales   <- nightly copy from sales_ws/gold_lh/fact_sales
+'''
+after = '''
+finance_ws/gold_lh/fact_sales   -> shortcut to sales_ws/gold_lh/fact_sales
+'''
+
+[[fabric.lens]]
+principle = "Keep behavior local"
+statement = "Each workspace has one stated purpose and one owner, visible in its name and description, and holds only the items that serve that purpose."
+why = "A workspace is the unit people find, secure and deploy. When its purpose is unclear, everything in it gets the widest access anyone needed."
+question = "Could someone tell what this workspace is for, and who owns it, without asking?"
+before = '''
+Marketing     campaign lakehouse, web analytics notebooks,
+              budget workbook model, events report, sandbox notebooks
+'''
+after = '''
+Campaigns Data [Dev | Prod]      campaign_lh, Campaigns model
+Campaigns Reports [Dev | Prod]   reports, app
+'''
+
+[[fabric.lens]]
+principle = "Let names do the documenting"
+statement = "Names carry subject, layer and stage (Sales Data [Prod], silver_lh, gold.fact_sales, Sales model), so an item can be placed in the architecture from its name. A short decision record says why the boundaries fall where they do."
+why = "People meet items in search results and lineage views, far from any diagram."
+question = "Could someone place this item in the architecture from its name alone?"
+before = '''
+Workspace 3 / LH_new / Model (2)
+'''
+after = '''
+Sales Data [Prod] / gold_lh / Sales model
+'''
+
+[[fabric.lens]]
+principle = "Grow from evidence"
+statement = "Start with the fewest items that keep the real boundaries, often one data workspace and one report workspace for each stage. Split further when a second team, a security rule or a capacity limit actually arrives."
+why = "Workspaces are cheap to add and expensive to merge, because content, permissions and pipelines all point at them."
+question = "Which team, rule or limit that exists today needs this extra workspace, capacity or layer?"
+before = '''
+Day one: 4 layers x 3 stages x 2 teams = 24 workspaces
+'''
+after = '''
+Day one: Sales Data and Sales Reports, each [Dev | Prod]
+Split when a second team or a new access rule arrives.
+'''
+
+[[fabric.lens]]
+principle = "Prefer plain to clever"
+statement = "Use the patterns Fabric documents (medallion layers, a star schema in gold, Direct Lake over gold, deployment pipelines or Git) before inventing a framework of your own."
+why = "A newcomer can read a standard design from Microsoft Learn; a custom one must be taught by the person who built it."
+question = "Would a new engineer recognize this design from Microsoft Learn, or need its author to explain it?"
+before = '''
+Custom control tables drive a generic notebook that builds
+every layer from JSON configs, with its own retry logic.
+'''
+after = '''
+One notebook per silver table, MERGE into gold,
+orchestrated by a pipeline with built-in retries.
+'''
+
+[[fabric.lens]]
+principle = "Declare the grain"
+statement = "Each gold table declares its grain, and a new physical table appears only for a new grain, meaning, security rule or retention, not for each report or engine that reads it."
+why = "Tables that differ only by who reads them are copies with extra steps, and they drift apart."
+question = "Does this new table change grain, meaning, security or retention, or does it copy one that exists?"
+before = '''
+gold.fact_sales            one row per order line
+gold.fact_sales_for_pbi    one row per order line (same columns)
+gold.fact_sales_sql        one row per order line (warehouse copy)
+'''
+after = '''
+gold.fact_sales            one row per order line
+gold.fact_sales_monthly    one row per product per month (new grain)
+'''
+
+[[fabric.lens]]
+principle = "Make reruns safe"
+statement = "Every layer can be rebuilt from the one below it: bronze keeps source data replayable, and loads into silver and gold are idempotent, so a failed run is fixed by running it again."
+why = "Recovery is part of the design. A layer that cannot be rebuilt turns every bug into a data repair project."
+question = "If gold were lost today, could it be rebuilt from silver and bronze alone?"
+before = '''
+Source API -> gold_lh (transform on the way in; the raw response is discarded)
+'''
+after = '''
+Source API -> bronze_lh (as received) -> silver_lh -> gold_lh
+'''
+
+[[fabric.lens]]
+principle = "Serve gold, not bronze"
+question = "Does any model, report, notebook or user path read bronze or silver directly, and should it?"
+
+[[fabric.lens]]
+principle = "Fail loudly, not slowly"
+statement = "Choose Direct Lake on OneLake for new semantic models, with Delta tables underneath and no SQL views or SQL endpoint security in the serving path, so problems surface as errors instead of a silent fall back to DirectQuery."
+question = "If a query in this design could not be served from memory, would it fail visibly or quietly get slow?"
+
+[[fabric.guard]]
+text = "Keep a Direct Lake semantic model in the same region as the lakehouse or warehouse it reads; a model in another region is not supported."
+
+[[fabric.reference]]
+title = "Implement medallion lakehouse architecture in Fabric"
+url = "https://learn.microsoft.com/fabric/onelake/onelake-medallion-lakehouse-architecture"
+
+[[fabric.reference]]
+title = "Direct Lake overview"
+url = "https://learn.microsoft.com/fabric/fundamentals/direct-lake-overview"
+
+[[fabric.reference]]
+title = "Power BI implementation planning: workspace-level planning"
+url = "https://learn.microsoft.com/power-bi/guidance/powerbi-implementation-planning-workspaces-workspace-level-planning"
+
+[[fabric.reference]]
+title = "Choose a Microsoft Fabric deployment pattern"
+url = "https://learn.microsoft.com/azure/architecture/data-guide/technology-choices/fabric-deployment-patterns"
+
+[[fabric.reference]]
+title = "Decision guide: choose between Warehouse and Lakehouse"
+url = "https://learn.microsoft.com/fabric/fundamentals/decision-guide-lakehouse-warehouse"
+
+[[fabric.reference]]
+title = "OneLake shortcuts"
+url = "https://learn.microsoft.com/fabric/onelake/onelake-shortcuts"
+
+[[fabric.reference]]
+title = "Managed self-service BI: shared semantic models"
+url = "https://learn.microsoft.com/power-bi/guidance/powerbi-implementation-planning-usage-scenario-managed-self-service-bi"
+
+[[fabric.reference]]
+title = "Integrate Direct Lake security"
+url = "https://learn.microsoft.com/fabric/fundamentals/direct-lake-security-integration"

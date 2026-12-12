@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: catches-fanout-and-duplicate-metric
+expected_outcome: |
+  Identifies the order_lines join fan-out and the different status filter and missing is_test exclusion versus the certified metric, recommends querying the existing sales_metrics view, and notes the numbers will change.
+context:
+  scaffold_script: place-files.sh

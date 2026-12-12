@@ -1,0 +1,263 @@
+# Data analytics engineering profile: notebooks, SQL, dbt models, pipelines
+# and metric definitions on Databricks, Snowflake and Fabric.
+# Builds on ../principles.toml; see build.py for how they combine.
+
+title = "Elegant data engineering"
+accent = "#0b5f6b"
+search = "A reference page setting out the principles of elegant data analytics engineering, for notebooks, SQL, pipelines and metric definitions, each with a statement, a before and after example and a question a reviewer can ask. It lists notebook and SQL smells and the guards that keep the review from hurting legibility. Styled like an engineering datasheet in deep teal; also known as a data style guide, analytics review rubric or notebook standards."
+drift = "Agents writing data code drift in their own ways: SELECT * to be safe, DISTINCT to make duplicates disappear without asking why they appeared, a fresh copy of a metric's logic in every notebook, the clock read inside transforms, and a framework for a single table. Data code adds a danger ordinary code lacks: numbers can look right while being wrong. Read each change as the analyst who must defend its totals."
+
+[[lens]]
+principle = "Earn every part"
+statement = "Every column, CTE, join and table traces back to a question someone asks of the data."
+question = "Which downstream query reads this column, join or step?"
+before = '''
+SELECT *
+FROM orders o
+LEFT JOIN customers c ON o.customer_id = c.customer_id
+LEFT JOIN regions r ON c.region_id = r.region_id
+'''
+after = '''
+SELECT o.order_id, o.order_date, o.amount_usd, c.segment
+FROM orders o
+LEFT JOIN customers c ON o.customer_id = c.customer_id
+'''
+
+[[lens]]
+principle = "Measure what answers a question"
+origin = "Bart de Langhe and Stefano Puntoni, Decision-Driven Analytics (2024): start from the decision to be made rather than the data at hand. In analytics the goal behind Goal-Question-Metric is almost always a decision."
+statement = "Start from the decision: name the decision, its owner, and the question each table, measure or page answers before building it."
+why = "Analytics exists to change a decision. Data gathered first and questioned later yields tables nobody trusts and dashboards nobody opens."
+question = "Which decision, owned by whom, does this table, measure or page inform?"
+before = '''
+-- sales_dashboard_v3: 41 tiles, every measure by every dimension
+SELECT * FROM gold.fact_sales
+'''
+after = '''
+-- Decision: which regions get Q1 promotion budget (owner: VP Sales, due Jan 10)
+-- Question: where did net revenue per rep fall most this quarter?
+SELECT region_name, MEASURE(net_revenue_per_rep_change)
+FROM sales_metrics
+GROUP BY region_name
+ORDER BY 2
+'''
+
+[[lens]]
+principle = "Make modules deep"
+statement = "A metric view or model hides joins, filters and edge cases behind a name people can query, in a notebook, a dashboard or Genie."
+question = "Could someone get this number by asking for it by name, without knowing the joins?"
+before = '''
+SELECT r.region_name, SUM(o.amount_usd) AS net_revenue
+FROM orders o
+JOIN customers c ON o.customer_id = c.customer_id
+JOIN regions r ON c.region_id = r.region_id
+WHERE o.status = 'complete' AND NOT o.is_test
+GROUP BY r.region_name
+'''
+after = '''
+SELECT region_name, MEASURE(net_revenue)
+FROM sales_metrics
+GROUP BY region_name
+'''
+
+[[lens]]
+principle = "Keep concerns apart"
+statement = "Ingesting, cleaning, modeling and presenting are separate steps (bronze, silver, gold), not one notebook cell."
+question = "Can I rerun the model without re-ingesting, or restyle the chart without touching the logic?"
+before = '''
+df = spark.read.json("/mnt/raw/orders/2026-12-01/")
+df = df.filter("amount > 0").withColumn("amount_usd", col("amount") / 100)
+display(df.groupBy("region").sum("amount_usd").orderBy("region"))
+'''
+after = '''
+orders = spark.table("silver.orders")
+revenue = orders.groupBy("region").agg(sum("amount_usd").alias("revenue_usd"))
+revenue.write.mode("overwrite").saveAsTable("gold.revenue_by_region")
+'''
+
+[[lens]]
+principle = "Make illegal states unrepresentable"
+statement = "Declare constraints and contracts (NOT NULL, CHECK, accepted values, tests) where data lands, instead of cleaning defensively in every query."
+question = "Could a constraint or test where the data lands make this filter unnecessary?"
+before = '''
+SELECT order_id, customer_id, amount_usd
+FROM silver.orders
+WHERE order_id IS NOT NULL AND amount_usd >= 0
+'''
+after = '''
+ALTER TABLE silver.orders ALTER COLUMN order_id SET NOT NULL;
+ALTER TABLE silver.orders ADD CONSTRAINT non_negative CHECK (amount_usd >= 0);
+
+SELECT order_id, customer_id, amount_usd FROM silver.orders
+'''
+
+[[lens]]
+principle = "Keep one source of truth"
+statement = "Each metric is defined once, in a metric view, dbt model or semantic model, and every notebook, dashboard and Genie space reads it from there."
+question = "If this metric's definition changes, how many notebooks and dashboards must change?"
+before = '''
+-- finance notebook
+SUM(amount_usd) FILTER (WHERE status = 'complete')
+
+-- marketing dashboard
+SUM(CASE WHEN status IN ('complete', 'shipped') THEN amount_usd END)
+'''
+after = '''
+# sales_metrics metric view
+measures:
+  - name: net_revenue
+    expr: SUM(amount_usd) FILTER (WHERE status = 'complete')
+'''
+
+[[lens]]
+principle = "Keep behavior local"
+statement = "A notebook runs top to bottom from a fresh session, with its parameters at the top and nothing hidden in cell order or %run globals."
+question = "Does this notebook give the same result after a restart and Run all?"
+before = '''
+# cell 7, last run before cell 3
+start = "2026-11-01"
+
+# cell 3
+%run ./shared_setup
+orders = spark.table(TABLE).filter(f"order_date >= '{start}'")
+'''
+after = '''
+# cell 1
+dbutils.widgets.text("start_date", "2026-11-01")
+start_date = dbutils.widgets.get("start_date")
+
+orders = spark.table("silver.orders").filter(col("order_date") >= start_date)
+'''
+
+[[lens]]
+principle = "Let names do the documenting"
+statement = "Column names carry meaning, unit and type (amount_usd, order_date, is_refunded). Comments record the business rule and where it came from."
+question = "Could someone use this column correctly from its name alone?"
+before = '''
+SELECT id, amt, flg, dt  -- amt in cents; flg = refunded
+FROM t1
+WHERE rad IS NULL OR rad <= 90
+'''
+after = '''
+SELECT order_id, amount_usd, is_refunded, order_date
+FROM silver.orders
+-- Finance treats refunds after 90 days as chargebacks.
+WHERE refund_age_days IS NULL OR refund_age_days <= 90
+'''
+
+[[lens]]
+principle = "Grow from evidence"
+statement = "Write plain SQL or a plain notebook for the table you have. Build the metadata-driven framework when the third pipeline proves the pattern."
+question = "How many real pipelines use this abstraction today?"
+before = '''
+pipeline = MetadataDrivenPipeline.from_yaml("configs/orders.yaml")
+pipeline.run(engine="spark", mode="incremental", dq_profile="strict")
+'''
+after = '''
+CREATE OR REPLACE TABLE silver.orders AS
+SELECT order_id, customer_id, amount / 100 AS amount_usd, order_date
+FROM bronze.orders
+'''
+
+[[lens]]
+principle = "Prefer plain to clever"
+statement = "Named CTEs that read top to bottom beat nested subqueries and window-function puzzles."
+question = "Could someone new to this query explain what one output row means after one read?"
+before = '''
+SELECT * FROM (SELECT *, ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY order_date DESC) rn FROM (SELECT * FROM orders WHERE status = 'complete') x) y WHERE rn = 1
+'''
+after = '''
+WITH completed_orders AS (
+  SELECT customer_id, order_id, order_date
+  FROM orders
+  WHERE status = 'complete'
+)
+SELECT customer_id, order_id, order_date
+FROM completed_orders
+QUALIFY ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY order_date DESC) = 1
+'''
+
+[[principle]]
+name = "Declare the grain"
+origin = "Ralph Kimball, The Data Warehouse Toolkit (1996): the grain is what one row means, and it is declared before any column is chosen."
+statement = "Every table and query states what one row represents, and a uniqueness test proves it."
+why = "Most wrong totals are fan-out: a join that quietly turns one row per order into one row per order line."
+question = "What does one row of this result mean, and what test proves it?"
+before = '''
+SELECT o.order_id, o.amount_usd, l.sku
+FROM orders o
+JOIN order_lines l ON l.order_id = o.order_id
+'''
+after = '''
+-- Grain: one row per order line (unique on order_id, line_number).
+SELECT l.order_id, l.line_number, l.sku, l.line_amount_usd
+FROM order_lines l
+'''
+
+[[principle]]
+name = "Make reruns safe"
+origin = "Maxime Beauchemin, Functional Data Engineering (2018): a task is idempotent when running it again with the same inputs gives the same result."
+statement = "Running a pipeline twice for the same inputs gives the same table. Dates come from parameters, not the clock, and loads overwrite or merge rather than append."
+why = "Pipelines get rerun after failures, backfills and fixes. A rerun that duplicates rows or shifts dates is a silent bug."
+question = "What happens if this runs twice for the same day?"
+before = '''
+today = datetime.now().date()
+daily = spark.table("bronze.events").filter(col("event_date") == today)
+daily.write.mode("append").saveAsTable("silver.events")
+'''
+after = '''
+run_date = dbutils.widgets.get("run_date")
+daily = spark.table("bronze.events").filter(col("event_date") == run_date)
+(daily.write.mode("overwrite")
+    .option("replaceWhere", f"event_date = '{run_date}'")
+    .saveAsTable("silver.events"))
+'''
+
+[[smell]]
+name = "Hidden notebook state"
+sign = "cells that only work in the order they were last run, or variables that arrive through %run"
+principle = "Keep behavior local"
+
+[[smell]]
+name = "Hard-coded paths and dates"
+sign = "literal dates, file paths, catalog or environment names inside the logic"
+principle = "Make reruns safe"
+
+[[smell]]
+name = "Copy-pasted transforms"
+sign = "the same cleaning step or metric logic in several cells, notebooks or dashboards"
+principle = "Keep one source of truth"
+
+[[smell]]
+name = "SELECT * into wide frames"
+sign = "pulling every column, then dropping or ignoring most of them"
+principle = "Earn every part"
+
+[[smell]]
+name = "Logic stranded in a notebook"
+sign = "business rules in an exploratory notebook that a job or dashboard depends on, instead of a module, dbt model or SQL view"
+principle = "Keep concerns apart"
+
+[[smell]]
+name = "Unexplained DISTINCT"
+sign = "DISTINCT or dropDuplicates covering duplicates whose cause nobody diagnosed"
+principle = "Declare the grain"
+
+[[smell]]
+name = "Append-only loads"
+sign = "writes that add rows on every run with no merge key or partition overwrite"
+principle = "Make reruns safe"
+
+[[smell]]
+name = "Unreviewable notebook diffs"
+sign = "notebooks committed as JSON with outputs, so a review shows noise instead of logic (prefer a source format such as Databricks .py, jupytext or .sql)"
+principle = "Prefer plain to clever"
+
+[[guard]]
+text = "Changing a join, filter or deduplication changes the numbers. Say so in the finding, and suggest comparing row counts and key totals before and after."
+
+[[guard]]
+text = "Hold production-bound work (scheduled jobs, certified metrics, anything a dashboard or Genie space reads) to the full standard. Review scratch exploration only for whether its numbers are right."
+
+[[guard]]
+text = "Point to the single source the team already uses. Do not propose a new semantic layer or tool to hold one metric."

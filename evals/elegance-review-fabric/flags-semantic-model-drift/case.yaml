@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: flags-semantic-model-drift
+expected_outcome: |
+  Flags FILTER over the table, IFERROR and BLANK-to-zero patches, measures that restate SUM instead of building on a base measure, the calculated Profit column that gold should compute, the bi-directional relationship, and time intelligence on the fact date with Auto date/time on.
+context:
+  scaffold_script: place-files.sh

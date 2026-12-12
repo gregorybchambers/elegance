@@ -1,0 +1,329 @@
+# Communicate phase: write (or check) a report-out for stakeholders, such as a notebook
+# that presents findings and the decisions that need making. It keeps nothing written for
+# code review, brings its own smells and guards, and restates every principle for a reader
+# who has two minutes and must act on what they read.
+# Each [domain] table asks build.py to render skills/elegance-communicate-<domain>.
+# Platform claims follow Microsoft Learn as checked on 2026-12-12; see the references.
+
+phase = "communicate"
+role = "Author"
+keep = []
+
+delight = "The goal is the stakeholder's quiet \"of course\": the moment the first screen makes the situation look simple and the ask look obvious. Every chart carries weight, every ask has an owner, and nothing makes the reader hunt for what you need from them."
+
+steps = [
+  "Name the audience and the one thing they must decide, do or know after reading. If you cannot say it in a sentence, that is the first problem to solve, before any chart.",
+  "Draft the report-out, or reshape the one you were given, into the structure under Output.",
+  "Ask each principle's question of the draft. Each answer either confirms a part, moves it to the appendix, or removes it.",
+  "Check every change against the guards below, and drop any that breaks one.",
+  "Deliver the report-out. When asked only to review one, report findings instead, as described at the end.",
+]
+
+output = '''
+Build the report-out in this order:
+
+1. **Bottom line** (the first markdown cell): two to four sentences saying what happened, what it means, and what you need from whom by when, with the as-of date.
+2. **Decisions**: one table, one row per ask, with columns Decision · Options · Recommendation · Owner · Due · Status (Open, Decided or Deferred). A decision already made stays as a Decided row so the record is in one place.
+3. **Findings**: one section per finding. The heading states the finding as a sentence. Beneath it: the evidence (one chart or small table) with a one-line "so what", then **Observed** (what the data shows), **Inferred** (what you conclude, and why), and any caveat that affects it.
+4. **Definitions**: each measure shown, with its name, its one-line meaning and where it is defined.
+5. **Appendix**: method, code and detail tables, collapsed.
+
+For a review of an existing report-out, list findings most valuable first, each as `Cell or section · Principle`, then `Problem:` in one sentence and `Change:` the concrete rewrite, quoting the new heading or sentence. Close with one line: could the busiest stakeholder act on this from the first screen, and if not, what single change would most help? If there are no findings, say so and give one sentence on why it works.
+'''
+
+[[lens]]
+principle = "Earn every part"
+statement = "Every chart, table and paragraph supports a finding or a decision. Anything that supports neither moves to the appendix or goes."
+why = "Each extra chart spends the reader's attention, and attention runs out before the asks are reached."
+question = "Which finding or decision does this chart support, and what is its so what?"
+before = '''
+## Revenue by month
+[line chart]
+## Revenue by region
+[bar chart]
+## Orders by channel
+[bar chart]
+'''
+after = '''
+## West caused all of November's revenue drop
+[bar chart: change in revenue by region, sorted]
+So what: the West promotion ended Oct 31; renewing it is decision 1.
+'''
+
+[[lens]]
+principle = "Measure what answers a question"
+statement = "Every number shown answers a question that one of the decisions raises, and the report-out says which."
+why = "Numbers without a question invite the reader to find their own story in them, and the meeting goes there instead."
+question = "Which decision does this number inform?"
+before = '''
+Active users: 18,204. Sessions per user: 3.1. Bounce rate: 41%.
+'''
+after = '''
+Decision 2 (extend the trial to 30 days) turns on one question:
+do trial users convert later, or not at all?
+32% of conversions arrive after day 14 (Jun to Nov).
+'''
+
+[[lens]]
+principle = "Make modules deep"
+statement = "The first screen is a small interface over a large analysis: a reader who stops after the bottom line and the decisions table still knows what happened and what is asked of them."
+why = "Most stakeholders read the top and skim the rest. Whatever they need must be where they actually read."
+question = "If a stakeholder reads only the first screen, do they know what you need from them, and by when?"
+before = '''
+# Q4 pipeline analysis
+## Setup
+## Data sources and method
+## Exploratory charts
+## Conclusions (cell 23)
+'''
+after = '''
+# Q4 pipeline: approve two hires by Jan 10 to hold the Q1 target
+As of Dec 11. Pipeline coverage fell from 3.1x to 2.4x ...
+| Decision | Options | Recommendation | Owner | Due | Status |
+'''
+
+[[lens]]
+principle = "Keep concerns apart"
+statement = "Keep what was observed (the data shows) apart from what is inferred (we conclude, because) and from what is recommended (we propose)."
+why = "When measurement and judgment are mixed, readers either trust the judgment as fact or distrust the facts as opinion."
+question = "Can the reader tell which statements are measured, which are judgment and which are asks?"
+before = '''
+Churn rose because of the price change, so we should roll it back.
+'''
+after = '''
+Observed: monthly churn rose from 2.1% to 3.4% in the six weeks after the Oct 1 price change.
+Inferred: the price change is the likeliest cause; no other change shipped then, but a seasonal dip is not ruled out.
+Recommended: see decision 1.
+'''
+
+[[lens]]
+principle = "Make illegal states unrepresentable"
+statement = "Put every ask in the decisions table, whose columns (decision, options, recommendation, owner, due, status) make an ownerless or undated ask impossible to write."
+why = "An ask in prose has no owner by default, and an ask with no owner is not made."
+question = "Is there an ask outside the decisions table, or a row with an empty owner or due date?"
+before = '''
+We should probably decide soon whether to extend the promotion,
+and someone needs to look at the West forecast.
+'''
+after = '''
+| Decision | Options | Recommendation | Owner | Due | Status |
+| Extend West promotion | Extend to Jan 31; end now | Extend | Dana Ortiz | Dec 18 | Open |
+| Re-forecast West Q1 | Re-forecast; keep plan | Re-forecast | Sam Lee | Jan 5 | Open |
+'''
+
+[[lens]]
+principle = "Keep one source of truth"
+statement = "Every number comes from the governed metric definition the dashboards use, and each definition is linked, not restated in different words."
+why = "A report-out that disagrees with the dashboard by a few dollars spends the meeting on reconciliation instead of the decision."
+question = "Would this number match the dashboard, and where is its definition?"
+
+[[lens]]
+principle = "Keep behavior local"
+statement = "Each finding reads on its own: its claim in the heading, its evidence beneath, and its caveat beside it, with no need to scroll back for context."
+why = "Readers jump to the section that concerns them. Context that lives three sections up does not travel with them."
+question = "Could a reader jump straight to this section and understand it?"
+before = '''
+## Finding 3
+As noted above (see the caveat in section 1), these figures exclude ...
+'''
+after = '''
+## Enterprise renewals are on track at 94%
+Excludes the two accounts still in legal review (about 3% of value).
+'''
+
+[[lens]]
+principle = "Let names do the documenting"
+statement = "Headings and chart titles state the finding as a sentence (\"West caused November's drop\"), not the topic (\"Regional revenue\"). Labels use business terms, not column names."
+why = "Readers skim headings. A topic heading makes them read the chart to learn what you already know."
+question = "Could a reader get the whole story from the headings alone?"
+before = '''
+## Regional revenue
+[chart: sum_amt_usd by rgn_cd]
+'''
+after = '''
+## West caused all of November's revenue drop
+[chart: net revenue change by region]
+'''
+
+[[lens]]
+principle = "Grow from evidence"
+statement = "Recommend only what the evidence shown supports, and say how strong it is. Where the evidence is thin, propose the smallest step that would settle the question."
+why = "A confident recommendation on weak evidence is a decision made by the author, not the owner."
+question = "Which evidence in this report-out supports this recommendation, and is it enough?"
+before = '''
+Recommendation: roll out the new onboarding flow to all regions.
+(based on one region, three weeks)
+'''
+after = '''
+Recommendation: extend the onboarding test to two more regions for four weeks;
+one region over three weeks is too little to call.
+'''
+
+[[lens]]
+principle = "Prefer plain to clever"
+statement = "Plain words and plain charts: a sorted bar or a line beats a dual axis, a gauge or a pie with eight slices, and a sentence beats a symbol."
+why = "The busiest stakeholder reads this between meetings. Anything they must decode, they skip."
+question = "Could the busiest stakeholder read this in two minutes and repeat the ask?"
+before = '''
+[dual-axis chart: revenue (bars, left) and margin % (line, right)]
+'''
+after = '''
+[two small line charts, one above the other, sharing the month axis]
+Margin held at 31% while revenue fell, so the drop is volume, not price.
+'''
+
+[[smell]]
+name = "Chart without a so what"
+sign = "a chart or table with a topic title and no sentence saying what it shows or why it matters"
+principle = "Earn every part"
+
+[[smell]]
+name = "Bottom line at the bottom"
+sign = "the report-out opens with setup, imports, method or exploration before the conclusion and the asks"
+principle = "Make modules deep"
+
+[[smell]]
+name = "Decision buried in prose"
+sign = "an ask or decision mentioned in a paragraph or a chart caption instead of a row in the decisions table"
+principle = "Make illegal states unrepresentable"
+
+[[smell]]
+name = "Ownerless ask"
+sign = "\"we need to decide\", \"someone should\", or a decisions row with no owner or due date"
+principle = "Make illegal states unrepresentable"
+
+[[smell]]
+name = "Inference written as fact"
+sign = "\"because\", \"driven by\" or \"caused\" with no evidence shown, or judgment mixed into the same sentence as a measurement"
+principle = "Keep concerns apart"
+
+[[smell]]
+name = "Re-summed numbers"
+sign = "totals or rates computed in the notebook when a governed measure already defines them"
+principle = "Keep one source of truth"
+
+[[smell]]
+name = "Numbers without scope"
+sign = "a figure with no period, as-of date or filter stated beside it"
+principle = "Declare the grain"
+
+[[smell]]
+name = "Code in the reader's path"
+sign = "visible code, warnings or raw table dumps between the reader and the findings"
+principle = "Prefer plain to clever"
+
+[[guard]]
+text = "Never change a number, finding or recommendation to make the story tidier. Change how it is said, not what the data says."
+
+[[guard]]
+text = "Keep uncertainty that is real and say how large it is. Remove only hedging that carries no information."
+
+[[guard]]
+text = "Respect the audience, length and format the author named. Do not turn a five-minute update into a report."
+
+[[guard]]
+text = "Recommend options, owners and dates only from what you were told. Leave a cell marked to be filled in rather than inventing a name or a date."
+
+[[guard]]
+text = "A report-out that already leads with the bottom line and puts every ask in the table needs no findings. Say so."
+
+[fabric]
+accent = "#a34a12"
+skill_description = "Use when writing, restructuring or reviewing a stakeholder report-out built in Microsoft Fabric, usually a notebook that presents findings from a Power BI semantic model and the decisions that need making: bottom line up front, a decisions table with owners and due dates, findings with evidence, and numbers that match the dashboards. Use it whenever someone is preparing a notebook, summary or readout for leaders or stakeholders, or asks to make an analysis presentable, even when nobody asks for a communication review by name."
+search = "A reference page applying the elegant programming principles to stakeholder report-outs built in Microsoft Fabric notebooks: bottom line first, a decisions table with owners and due dates, observed facts kept apart from inferences, and numbers read from the Power BI semantic model, each with a before and after example and a question an author can ask. Styled like an engineering datasheet in burnt orange; also known as a report-out template, executive summary standard or analytics storytelling guide."
+drift = "Agents writing report-out notebooks drift toward the order they worked in: setup and method first, every chart they made along the way, findings as topic headings, and the asks in the last paragraph as \"we should consider\" with no owner. They re-sum columns in pandas instead of reading the semantic model, so the numbers differ from the dashboard by a little, and that little takes over the meeting. Read each report-out as the stakeholder who has two minutes and must leave knowing what is asked of them."
+
+[[fabric.lens]]
+principle = "Keep one source of truth"
+statement = "Every number comes from the semantic model the dashboards use, read in the notebook through semantic link (sempy.fabric.evaluate_measure or evaluate_dax), and each definition points to the measure in that model instead of restating it."
+question = "Would this number match the Power BI report to the cent, and which measure defines it?"
+before = '''
+df = spark.table("gold.fact_sales").toPandas()
+revenue = df[df.status == "complete"].amount_usd.sum()
+'''
+after = '''
+import sempy.fabric as fabric
+
+revenue = fabric.evaluate_measure(
+    "Sales model", "Net Revenue",
+    groupby_columns=["Region[Region]"],
+    filters={"Date[Fiscal Quarter]": ["FY26 Q2"]})
+'''
+
+[[fabric.lens]]
+principle = "Declare the grain"
+statement = "Every number states what it counts, over what period and with what filter, beside the number: \"net revenue, completed orders, Nov 1 to 30, excluding test accounts\"."
+why = "A number without its scope is read with whatever scope the reader assumes, and two readers assume differently."
+question = "Does each number say what it counts, over what period, and with what filters?"
+before = '''
+Revenue: $4.2M
+'''
+after = '''
+Net revenue, completed orders, Nov 1 to 30: $4.2M (Sales model, Net Revenue)
+'''
+
+[[fabric.lens]]
+principle = "Make reruns safe"
+statement = "The report-out takes its as-of date as a parameter and states it at the top, so rerunning it shows the numbers the stakeholders decided on, not whatever the data says today."
+why = "A report-out is a record of what people saw when they decided. If it silently changes, the record is gone."
+question = "If someone reruns this next month, will it show the numbers that were decided on?"
+before = '''
+as_of = date.today()
+'''
+after = '''
+# parameters cell
+as_of = "2026-12-11"
+'''
+
+[[fabric.lens]]
+principle = "Serve gold, not bronze"
+statement = "Report-outs read the semantic model, or gold where the model has no measure yet, never bronze, silver or a hand-cleaned frame."
+why = "Cleaning done inside a report-out is cleaning nobody else gets, so its numbers cannot be reproduced anywhere else."
+question = "Does any number here come from bronze, silver or data cleaned inside this notebook?"
+before = '''
+raw = spark.read.json("Files/raw/orders/")
+clean = raw.dropDuplicates().filter("amount > 0")
+'''
+after = '''
+fabric.evaluate_measure("Sales model", "Net Revenue", ...)
+'''
+
+[[fabric.lens]]
+principle = "Fail loudly, not slowly"
+statement = "State data gaps, late loads and known issues at the top, beside the numbers they affect, rather than in a footnote."
+why = "A caveat the reader meets after deciding is a correction, not a caveat."
+question = "If a number here is incomplete, would the reader see it before acting on it?"
+before = '''
+(end of notebook) Note: EMEA data for Dec 9 to 11 had not loaded.
+'''
+after = '''
+As of Dec 11. EMEA figures stop at Dec 8 (load delayed); EMEA totals
+are about 10% low until the Dec 12 refresh.
+'''
+
+[[fabric.smell]]
+name = "Notebook shared as the report"
+sign = "stakeholders given the working notebook with code cells expanded, instead of inputs hidden or the notebook published in an org app"
+principle = "Prefer plain to clever"
+
+[[fabric.guard]]
+text = "Cell outputs are visible to anyone who can open the notebook, whatever their access to the underlying data. Check that a shared report-out shows nothing its readers may not see."
+
+[[fabric.guard]]
+text = "Semantic link is built into the default Fabric runtime (1.2 and later), so a report-out needs no %pip install to read measures."
+
+[[fabric.reference]]
+title = "Read from semantic models with semantic link (SemPy)"
+url = "https://learn.microsoft.com/fabric/data-science/read-write-power-bi-python"
+
+[[fabric.reference]]
+title = "sempy.fabric.evaluate_measure"
+url = "https://learn.microsoft.com/python/api/semantic-link-sempy/sempy.fabric"
+
+[[fabric.reference]]
+title = "Develop Fabric notebooks: hide input, markdown, contents"
+url = "https://learn.microsoft.com/fabric/data-engineering/author-execute-notebook"
+
+[[fabric.reference]]
+title = "Notebooks in org apps (preview)"
+url = "https://learn.microsoft.com/fabric/data-engineering/notebook-in-app"

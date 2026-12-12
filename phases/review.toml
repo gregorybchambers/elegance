@@ -1,0 +1,35 @@
+# Review phase: check finished work against the principles and report what to change.
+# It keeps everything its domain defines, so a review sees every principle, smell and guard.
+# Each [domain] table asks build.py to render skills/elegance-review[-domain].
+
+phase = "review"
+role = "Reviewer"
+
+steps = [
+  "Get the change: the diff against the base branch, or the files you were pointed at. Judge the changed lines, reading only as much surrounding code as you need to judge them. Do not audit untouched code.",
+  "Read the change once to understand what it is for. Then ask each principle's question of it.",
+  "Check every candidate finding against the guards below, and drop any that breaks one.",
+  "Prefer findings that delete, merge or inline. A suggested change that adds code must make the result clearer, and should say how.",
+  "Report as described at the end.",
+]
+
+output = '''
+List findings most valuable first, each in this shape:
+
+```
+path/to/file.py:42 · Principle name
+Problem: one sentence.
+Change: the concrete edit, with a short snippet when it helps.
+```
+
+Then one closing line on the whole change: does its shape make the problem look simple, and if not, what single change would most help? If there are no findings, say so and give one sentence on why the change holds up.
+'''
+
+[core]
+skill_description = "Use when reviewing or finishing code, a diff or a pull request, to check it against the elegant programming principles and report what to delete, merge, rename or simplify. Use it after implementing any non-trivial change, even when nobody asked for an elegance review by name."
+
+[data]
+skill_description = "Use when reviewing or finishing data analytics engineering work: notebooks, SQL, dbt models, pipelines, metric views or semantic models on Databricks, Snowflake or Fabric. Checks the change against the elegant data principles and reports what to delete, define once, declare or make safe to rerun. Use it after writing any notebook or query meant for others, even when nobody asked for a review by name."
+
+[fabric]
+skill_description = "Use when reviewing or finishing Microsoft Fabric and Power BI work: lakehouse or warehouse notebooks, pipelines, materialized lake views, Direct Lake semantic models, DAX measures, TMDL or PBIP files, or reports in a bronze, silver and gold medallion design. Checks the change against the elegant Fabric principles and reports what to delete, move to the right layer, define once or make safe to rerun. Use it after any Fabric or Power BI change meant for others, even when nobody asked for a review by name."

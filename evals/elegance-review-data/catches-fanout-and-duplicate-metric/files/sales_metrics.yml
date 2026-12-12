@@ -1,0 +1,11 @@
+# Databricks metric view: main.gold.sales_metrics (certified)
+version: 0.1
+source: main.silver.orders
+dimensions:
+  - name: region_name
+    expr: region_name
+  - name: order_month
+    expr: DATE_TRUNC('MONTH', order_date)
+measures:
+  - name: net_revenue
+    expr: SUM(amount_usd) FILTER (WHERE status = 'complete' AND NOT is_test)

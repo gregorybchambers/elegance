@@ -1,0 +1,46 @@
+/// Direct Lake semantic model "Sales Analytics", table Sales (bound to gold.fact_sales)
+table Sales
+
+	measure 'Total Revenue' = SUM(Sales[Amount])
+		formatString: \$#,0
+
+	measure 'West Revenue' = CALCULATE(SUM(Sales[Amount]), FILTER(Sales, Sales[Region] = "West"))
+
+	measure 'Revenue LY' = CALCULATE(SUM(Sales[Amount]), SAMEPERIODLASTYEAR(Sales[OrderDate]))
+
+	measure 'Margin %' = IFERROR((SUM(Sales[Amount]) - SUM(Sales[Cost])) / SUM(Sales[Amount]), 0)
+
+	measure 'Orders' = IF(ISBLANK(COUNT(Sales[OrderID])), 0, COUNT(Sales[OrderID]))
+
+	column Profit = Sales[Amount] - Sales[Cost]
+		type: calculated
+
+	column Amount
+		dataType: decimal
+		sourceColumn: amount_usd
+
+	column Cost
+		dataType: decimal
+		sourceColumn: cost_usd
+
+	column OrderDate
+		dataType: dateTime
+		sourceColumn: order_date
+
+	column OrderID
+		dataType: string
+		sourceColumn: order_id
+
+	column Region
+		dataType: string
+		sourceColumn: region_name
+
+/// relationships.tmdl
+relationship Sales_Customer
+	crossFilteringBehavior: bothDirections
+	fromColumn: Sales.CustomerKey
+	toColumn: Customer.CustomerKey
+
+/// model.tmdl
+model Model
+	annotation __PBI_TimeIntelligenceEnabled = 1

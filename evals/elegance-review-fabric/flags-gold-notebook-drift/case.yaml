@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: flags-gold-notebook-drift
+expected_outcome: |
+  Flags the inline %pip install, the helper that belongs in an Environment library or user data function, %run config and hard-coded Prod lakehouse names, and the whole-table overwrite of gold with its Direct Lake cold-reload cost, recommending MERGE or a scoped overwrite.
+context:
+  scaffold_script: place-files.sh

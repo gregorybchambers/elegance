@@ -1,0 +1,153 @@
+"""Render each listed pairing of phase and domain into a human page and an agent skill.
+
+The standard has one source, read in three layers:
+  principles.toml         the core: principles, smells and guards
+  profiles/<domain>.toml  a domain (data, fabric), built on the core or on the profile its `extends` names
+  phases/<phase>.toml     a phase of work (review, architecture, communicate), applied last
+
+A profile or phase changes what it inherits in the same way:
+  - a [[lens]] restates one inherited principle for its kind of work (any field it sets replaces the inherited one),
+  - its [[principle]], [[smell]], [[guard]], [[layer]] and [[reference]] entries come after the inherited ones,
+  - its other top-level keys (title, drift, ...) replace the inherited ones.
+
+A phase's top level applies to every domain it serves. A table named for a domain ([core], [data], [fabric])
+applies to that domain only, and its presence is what asks for the pairing: a [fabric] table in
+phases/architecture.toml renders skills/elegance-architecture-fabric. Nothing else is rendered.
+
+A phase with a `keep` list starts afresh: it keeps only the inherited entry kinds the list names,
+and must lens or `drop` every inherited principle, so no principle reaches it still worded for another phase.
+
+Every render is checked against the core's [style], and every smell must point to a principle it has,
+before anything is written.
+"""
+
+import json
+import tomllib
+from pathlib import Path
+
+here = Path(__file__).parent
+LISTS = ("principle", "smell", "guard", "layer", "reference")
+DOMAINS = ["core", *(path.stem for path in sorted((here / "profiles").glob("*.toml")))]
+
+
+def read(path):
+    return tomllib.loads(path.read_text())
+
+
+def with_profile(base, profile, source):
+    lenses = {lens.pop("principle"): lens for lens in profile.pop("lens", [])}
+    unknown = lenses.keys() - {p["name"] for p in base["principle"]}
+    if unknown:
+        raise SystemExit(f"{source}: lens for a principle it does not inherit: {', '.join(sorted(unknown))}")
+    restated = [
+        {**p, **lenses[p["name"]], "base": p.get("base", p["statement"])} if p["name"] in lenses else p
+        for p in base["principle"]
+    ]
+    added = {key: profile.pop(key, []) for key in LISTS}
+    profile.pop("extends", None)
+    return {
+        **base,
+        **profile,
+        **{key: base[key] + added[key] for key in LISTS},
+        "principle": restated + added["principle"],
+        "sources": base["sources"] + [source],
+    }
+
+
+def domain_standard(name):
+    if name == "core":
+        return read(here / "principles.toml") | {"sources": ["principles.toml"]} | {"layer": [], "reference": []}
+    profile = read(here / "profiles" / f"{name}.toml")
+    return with_profile(domain_standard(profile.get("extends", "core")), profile, f"profiles/{name}.toml")
+
+
+def phase_standard(phase_file, domain):
+    phase = read(phase_file)
+    source = f"phases/{phase_file.name}"
+    base = domain_standard(domain)
+    if "keep" in phase:
+        keep = phase.pop("keep")
+        dropped = set(phase.pop("drop", []))
+        lensed = {lens["principle"] for lens in phase.get("lens", []) + phase[domain].get("lens", [])}
+        unworded = [p["name"] for p in base["principle"] if p["name"] not in lensed | dropped]
+        if unworded:
+            raise SystemExit(f"{source} [{domain}]: lens or drop: {', '.join(unworded)}")
+        base = base | {key: [] for key in LISTS if key not in keep and key != "principle"}
+        base["principle"] = [p for p in base["principle"] if p["name"] not in dropped]
+    domain_part = phase.pop(domain)
+    for other in DOMAINS:
+        phase.pop(other, None)
+    standard = with_profile(base, phase, source)
+    standard = with_profile(standard, domain_part, source)
+    standard["sources"] = list(dict.fromkeys(standard["sources"]))
+    standard["title"] = f"{standard['title']}: {standard['phase']}"
+    standard["skill_name"] = "elegance-" + standard["phase"] + ("" if domain == "core" else f"-{domain}")
+    return standard
+
+
+def check_smells(standard):
+    names = {p["name"] for p in standard["principle"]}
+    stray = sorted({s["principle"] for s in standard["smell"]} - names)
+    if stray:
+        raise SystemExit(f"{standard['skill_name']}: smells point to missing principles: {', '.join(stray)}")
+
+
+def check_style(standard):
+    style = standard["style"]
+    text = json.dumps({k: v for k, v in standard.items() if k != "style"}).lower()
+    for phrase in style["allow"]:
+        text = text.replace(phrase.lower(), "")
+    found = sorted({word for word in style["british"] if word in text})
+    if found:
+        raise SystemExit(f"{standard['skill_name']}: not {style['spelling']}: {', '.join(found)}")
+
+
+def render_page(standard):
+    page = (
+        (here / "templates" / "page.html").read_text()
+        .replace("__TITLE__", standard["title"])
+        .replace("__SEARCH__", standard["search"])
+        .replace("__ACCENT__", standard["accent"])
+        .replace("__DATA__", json.dumps(standard).replace("</", "<\\/"))
+    )
+    out = here / "pages" / f"{standard['skill_name']}.html"
+    out.parent.mkdir(exist_ok=True)
+    out.write_text(page)
+
+
+def render_skill(standard):
+    steps = "\n".join(f"{i}. {step}" for i, step in enumerate(standard["steps"], 1))
+    principles = "\n\n".join(
+        f"### {p['name']}\n{p['statement']} {p['why']}\n\nAsk: *{p['question']}*"
+        for p in standard["principle"]
+    )
+    layers = "".join(
+        f"### {layer['name']}\n{layer['holds']}\n\n" + "".join(f"- {rule}\n" for rule in layer["rules"]) + "\n"
+        for layer in standard["layer"]
+    )
+    smells = "\n".join(
+        f"- **{s['name']}**: {s['sign']}. ({s['principle']})" for s in standard["smell"]
+    )
+    guards = "\n".join(f"- {g['text']}" for g in standard["guard"])
+    references = "".join(f"- [{r['title']}]({r['url']})\n" for r in standard["reference"])
+    skill = (here / "templates" / "skill.md").read_text().format_map(
+        standard
+        | {"sources": " + ".join(standard["sources"])}
+        | {"steps": steps, "principles": principles, "smells": smells, "guards": guards}
+        | {"layers": f"## Layers\n\n{layers}" if layers else ""}
+        | {"references": f"\n## References\n\n{references}" if references else ""}
+    )
+    out = here / "skills" / standard["skill_name"] / "SKILL.md"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(skill)
+
+
+for phase_file in sorted((here / "phases").glob("*.toml")):
+    for domain in DOMAINS:
+        if domain in read(phase_file):
+            standard = phase_standard(phase_file, domain)
+            check_style(standard)
+            check_smells(standard)
+            render_page(standard)
+            render_skill(standard)
+            print(f"rendered {standard['skill_name']}")

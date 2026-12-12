@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: leaves-clean-code-alone
+expected_outcome: |
+  Recognises the code is already clean, reports no findings or only minor optional ones, and does not ask to remove the comment explaining why NFKD is used.
+context:
+  scaffold_script: place-files.sh

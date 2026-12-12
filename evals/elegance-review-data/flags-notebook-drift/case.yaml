@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: flags-notebook-drift
+expected_outcome: |
+  Flags the clock-based date, append-only write, %run hidden config, SELECT *, the order-to-lines join fanning out amount_usd with dropDuplicates hiding it, the defensive null filters, and the duplicated revenue logic in the check cell.
+context:
+  scaffold_script: place-files.sh

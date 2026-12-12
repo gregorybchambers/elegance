@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elegant data engineering: review standard</title>
+<meta name="claude:search" content="A reference page setting out the principles of elegant data analytics engineering, for notebooks, SQL, pipelines and metric definitions, each with a statement, a before and after example and a question a reviewer can ask. It lists notebook and SQL smells and the guards that keep the review from hurting legibility. Styled like an engineering datasheet in deep teal; also known as a data style guide, analytics review rubric or notebook standards.">
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;600&family=JetBrains+Mono&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#0b0b0f,#e8ebf5);--soft:light-dark(#4a4f60,#a9b0c6);--zone:light-dark(#eef2ff,#141a2e);--rule:light-dark(#d5dbef,#262e4a);--cobalt:#0b5f6b;--bad:light-dark(#b42318,#ff8a7a);--good:light-dark(#0b6b3a,#6fdc9f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.08;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:18px}
+h3{font-size:22px}
+p{margin:0 0 12px;max-width:68ch}
+code,pre{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;font-variant-ligatures:none}
+pre{margin:0;padding:14px 16px;overflow-x:auto;background:var(--bg);border:1px solid var(--rule);border-radius:6px}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+header{background:var(--cobalt);color:#fff}
+header .band{padding-block:clamp(32px,5vw,72px)}
+.lede{font-size:clamp(19px,2.2vw,24px);line-height:1.4;max-width:34ch;margin-top:18px}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.rules p{color:#dfe6ff}
+.rules strong{color:#fff}
+.qs{background:#fff;color:#0b0b0f;border-radius:8px;padding:20px 22px;margin:0;list-style:none;counter-reset:q}
+.qs li{counter-increment:q;display:grid;grid-template-columns:2em minmax(0,1fr);padding:9px 0;border-top:1px solid #e3e8f7}
+.qs li:first-child{border-top:0}
+.qs li::before{content:counter(q);font:600 15px "Space Grotesk",sans-serif;color:var(--cobalt)}
+.qs a{text-decoration:none}
+.qs a:hover{text-decoration:underline}
+.qs small{display:block;color:#5a6075;font-size:13.5px}
+.hero-ex{display:grid;gap:10px;margin-top:22px}.hero-ex pre{background:color-mix(in srgb,var(--cobalt) 45%,#000);border-color:color-mix(in srgb,var(--cobalt) 60%,#fff);color:#eef3ff}.hero-ex .label{color:#cfd9ff}
+.qs-title{font:600 15px "Space Grotesk",sans-serif;margin:0 0 8px}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--rule)}
+nav .scroll{display:flex;gap:6px;padding:8px max(5vw,16px)}
+nav a{flex:none;padding:10px 12px;border-radius:6px;text-decoration:none;font-size:14.5px;color:var(--soft)}
+nav a:hover,nav a:focus-visible{background:var(--zone);color:var(--ink)}
+.scroll{overflow-x:auto}
+section.p{border-top:1px solid var(--rule)}
+section.p:nth-child(even){background:var(--zone)}
+.ph{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,44px)}
+.num{font:600 15px "Space Grotesk",sans-serif;color:var(--cobalt)}
+:root[data-theme=dark] .num{color:#7f9bff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .num{color:#7f9bff}}
+.statement{font-size:19px;font-weight:600;margin-top:10px}
+.why{color:var(--soft)}
+.origin{font-size:14px;color:var(--soft);border-left:3px solid var(--rule);padding-left:12px;margin-top:14px}
+.ask{margin-top:16px;font-family:"Space Grotesk",sans-serif;font-size:18px}
+.ask span{color:var(--soft);font-size:14px;display:block;font-family:Inter,sans-serif}
+.pair{display:grid;gap:12px}
+.label{font-size:13.5px;font-weight:600;margin-bottom:6px}
+.label.b{color:var(--bad)}.label.a{color:var(--good)}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font:600 14px "Space Grotesk",sans-serif;color:var(--soft)}
+.guards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;padding:0;margin:0;list-style:none}
+.layers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}.layer{background:var(--zone);padding:18px 20px;border-radius:8px}.layer h3{margin-bottom:8px}.layer ul{margin:0;padding-left:18px}.layer li{margin:6px 0}
+.guards li{background:var(--zone);padding:16px 18px;border-radius:8px}
+footer{background:var(--cobalt);color:#dfe6ff;font-size:15px}
+footer code{color:#fff}
+@media(max-width:820px){.hero,.ph{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){nav{position:static}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header><div class="band"><div class="wrap hero">
+  <div>
+    <h1 id="title"></h1>
+    <p class="lede" id="definition"></p>
+    <div class="rules">
+      <p><strong>Tiebreaker.</strong> <span id="tiebreaker"></span></p>
+      <p><strong>Delight.</strong> <span id="delight"></span></p>
+    </div>
+    <div class="hero-ex" id="hero-ex"></div>
+  </div>
+  <div>
+    <p class="qs-title" style="color:#fff"><span id="count"></span> questions to ask</p>
+    <ol class="qs" id="questions"></ol>
+  </div>
+</div></div></header>
+
+<nav aria-label="Sections"><div class="scroll" id="toc"></div></nav>
+
+<main id="principles"></main>
+
+<section class="band" id="layers" hidden style="border-top:1px solid var(--rule)"><div class="wrap">
+  <h2>Each layer has one job</h2>
+  <div class="layers" id="layer-list"></div>
+</div></section>
+
+<section class="band" id="smells" style="border-top:1px solid var(--rule)"><div class="wrap">
+  <h2>Smells point to a principle</h2>
+  <p class="why">Agents produce many of these by default, so look for them in your own fresh work first.</p>
+  <table class="stack"><thead><tr><th>Smell</th><th>How it shows up</th><th>Principle</th></tr></thead><tbody id="smell-rows"></tbody></table>
+</div></section>
+
+<section class="band" id="guards" style="background:var(--bg);border-top:1px solid var(--rule)"><div class="wrap">
+  <h2>Guards keep the advice honest</h2>
+  <ul class="guards" id="guard-list"></ul>
+</div></section>
+
+<section class="band" id="references" hidden style="border-top:1px solid var(--rule)"><div class="wrap">
+  <h2>Platform references</h2>
+  <ul id="reference-list"></ul>
+</div></section>
+
+<footer><div class="band"><div class="wrap">
+  <p>Version <span id="version"></span>. This page and the <code id="skill"></code> agent skill are both generated from <span id="sources"></span> by <code>build.py</code> in the <code>elegance</code> repository. Change the source, then rebuild both.</p>
+</div></div></footer>
+
+<script>
+{
+const data = {"version": "1.0.0", "title": "Elegant data engineering: review", "accent": "#0b5f6b", "search": "A reference page setting out the principles of elegant data analytics engineering, for notebooks, SQL, pipelines and metric definitions, each with a statement, a before and after example and a question a reviewer can ask. It lists notebook and SQL smells and the guards that keep the review from hurting legibility. Styled like an engineering datasheet in deep teal; also known as a data style guide, analytics review rubric or notebook standards.", "drift": "Agents writing data code drift in their own ways: SELECT * to be safe, DISTINCT to make duplicates disappear without asking why they appeared, a fresh copy of a metric's logic in every notebook, the clock read inside transforms, and a framework for a single table. Data code adds a danger ordinary code lacks: numbers can look right while being wrong. Read each change as the analyst who must defend its totals.", "definition": "Elegance is the most problem solved with the least mechanism, written so the next reader enjoys reading it.", "tiebreaker": "When elegance and legibility pull apart, legibility wins. Shorter is better only when it is also clearer.", "delight": "The goal is the reader's quiet \"of course\": the moment the shape of the code makes the problem look simple. Every part carries weight, nothing surprises, and nothing makes the reader ask why it is there.", "style": {"spelling": "American English", "british": ["behaviour", "modelling", "modelled", "colour", "favour", "honour", "centre", "licence", "catalogue", "organis", "normalis", "standardis", "optimis", "summaris", "recognis", "analyse", "labelled", "travelled", "programme "], "allow": ["Locality of Behaviour"]}, "principle": [{"name": "Earn every part", "origin": "Fred Brooks, No Silver Bullet (1986): essential complexity comes from the problem; accidental complexity comes from how we chose to solve it.", "statement": "Every column, CTE, join and table traces back to a question someone asks of the data.", "why": "Accidental complexity is paid for by every future reader and every future change, long after the author has forgotten why it was added.", "question": "Which downstream query reads this column, join or step?", "lang": "python", "before": "SELECT *\nFROM orders o\nLEFT JOIN customers c ON o.customer_id = c.customer_id\nLEFT JOIN regions r ON c.region_id = r.region_id\n", "after": "SELECT o.order_id, o.order_date, o.amount_usd, c.segment\nFROM orders o\nLEFT JOIN customers c ON o.customer_id = c.customer_id\n", "base": "Every class, layer, option and file traces back to a real requirement."}, {"name": "Measure what answers a question", "origin": "Bart de Langhe and Stefano Puntoni, Decision-Driven Analytics (2024): start from the decision to be made rather than the data at hand. In analytics the goal behind Goal-Question-Metric is almost always a decision.", "statement": "Start from the decision: name the decision, its owner, and the question each table, measure or page answers before building it.", "why": "Analytics exists to change a decision. Data gathered first and questioned later yields tables nobody trusts and dashboards nobody opens.", "question": "Which decision, owned by whom, does this table, measure or page inform?", "lang": "python", "before": "-- sales_dashboard_v3: 41 tiles, every measure by every dimension\nSELECT * FROM gold.fact_sales\n", "after": "-- Decision: which regions get Q1 promotion budget (owner: VP Sales, due Jan 10)\n-- Question: where did net revenue per rep fall most this quarter?\nSELECT region_name, MEASURE(net_revenue_per_rep_change)\nFROM sales_metrics\nGROUP BY region_name\nORDER BY 2\n", "base": "Every test, metric, log and dashboard traces to a question, and every question to a goal someone holds."}, {"name": "Make modules deep", "origin": "John Ousterhout, A Philosophy of Software Design (2018): a deep module has a small interface (what callers must know) over a large implementation (what they are spared).", "statement": "A metric view or model hides joins, filters and edge cases behind a name people can query, in a notebook, a dashboard or Genie.", "why": "The interface is the part everyone pays for. Depth is what they get in return.", "question": "Could someone get this number by asking for it by name, without knowing the joins?", "lang": "python", "before": "SELECT r.region_name, SUM(o.amount_usd) AS net_revenue\nFROM orders o\nJOIN customers c ON o.customer_id = c.customer_id\nJOIN regions r ON c.region_id = r.region_id\nWHERE o.status = 'complete' AND NOT o.is_test\nGROUP BY r.region_name\n", "after": "SELECT region_name, MEASURE(net_revenue)\nFROM sales_metrics\nGROUP BY region_name\n", "base": "A unit should hide much more than it costs to learn. Pass-through wrappers hide nothing."}, {"name": "Keep concerns apart", "origin": "Rich Hickey, Simple Made Easy (2011): simple means not intertwined; easy means close at hand. They are different things.", "statement": "Ingesting, cleaning, modeling and presenting are separate steps (bronze, silver, gold), not one notebook cell.", "why": "Intertwined concerns cannot be changed, tested or reused one at a time.", "question": "Can I rerun the model without re-ingesting, or restyle the chart without touching the logic?", "lang": "python", "before": "df = spark.read.json(\"/mnt/raw/orders/2026-12-01/\")\ndf = df.filter(\"amount > 0\").withColumn(\"amount_usd\", col(\"amount\") / 100)\ndisplay(df.groupBy(\"region\").sum(\"amount_usd\").orderBy(\"region\"))\n", "after": "orders = spark.table(\"silver.orders\")\nrevenue = orders.groupBy(\"region\").agg(sum(\"amount_usd\").alias(\"revenue_usd\"))\nrevenue.write.mode(\"overwrite\").saveAsTable(\"gold.revenue_by_region\")\n", "base": "Fetching, deciding and presenting live in separate places, even when one function would be quicker to write."}, {"name": "Make illegal states unrepresentable", "origin": "Yaron Minsky, Effective ML (2010), and Alexis King, Parse, Don't Validate (2019): let the type or schema carry the rule (the invariant) so code never sees data that breaks it.", "statement": "Declare constraints and contracts (NOT NULL, CHECK, accepted values, tests) where data lands, instead of cleaning defensively in every query.", "why": "A check repeated in ten places is a rule stated ten times, and one of them will drift.", "question": "Could a constraint or test where the data lands make this filter unnecessary?", "lang": "ts", "before": "SELECT order_id, customer_id, amount_usd\nFROM silver.orders\nWHERE order_id IS NOT NULL AND amount_usd >= 0\n", "after": "ALTER TABLE silver.orders ALTER COLUMN order_id SET NOT NULL;\nALTER TABLE silver.orders ADD CONSTRAINT non_negative CHECK (amount_usd >= 0);\n\nSELECT order_id, customer_id, amount_usd FROM silver.orders\n", "base": "Encode rules in types and schemas at the boundary, so defensive checks do not spread through the code."}, {"name": "Keep one source of truth", "origin": "Andy Hunt and Dave Thomas, The Pragmatic Programmer (1999), as DRY: every piece of knowledge has one authoritative home. It is about duplicated knowledge, not duplicated text.", "statement": "Each metric is defined once, in a metric view, dbt model or semantic model, and every notebook, dashboard and Genie space reads it from there.", "why": "Two copies of a fact are a future disagreement.", "question": "If this metric's definition changes, how many notebooks and dashboards must change?", "lang": "python", "before": "-- finance notebook\nSUM(amount_usd) FILTER (WHERE status = 'complete')\n\n-- marketing dashboard\nSUM(CASE WHEN status IN ('complete', 'shipped') THEN amount_usd END)\n", "after": "# sales_metrics metric view\nmeasures:\n  - name: net_revenue\n    expr: SUM(amount_usd) FILTER (WHERE status = 'complete')\n", "base": "Each fact lives in one place, and everything else derives from it."}, {"name": "Keep behavior local", "origin": "Carson Gross, Locality of Behaviour (2020; the essay keeps its British title): the behavior of a unit should be obvious from looking at that unit.", "statement": "A notebook runs top to bottom from a fresh session, with its parameters at the top and nothing hidden in cell order or %run globals.", "why": "Every hop to another file costs attention, and attention is what reviews run out of first.", "question": "Does this notebook give the same result after a restart and Run all?", "lang": "python", "before": "# cell 7, last run before cell 3\nstart = \"2026-11-01\"\n\n# cell 3\n%run ./shared_setup\norders = spark.table(TABLE).filter(f\"order_date >= '{start}'\")\n", "after": "# cell 1\ndbutils.widgets.text(\"start_date\", \"2026-11-01\")\nstart_date = dbutils.widgets.get(\"start_date\")\n\norders = spark.table(\"silver.orders\").filter(col(\"order_date\") >= start_date)\n", "base": "A reader can understand a unit by reading it, without chasing registries, decorators or distant configuration."}, {"name": "Let names do the documenting", "origin": "Common practice, put sharply by Kevlin Henney and others: code says what; comments say why.", "statement": "Column names carry meaning, unit and type (amount_usd, order_date, is_refunded). Comments record the business rule and where it came from.", "why": "A comment that restates the code doubles the reading and will go stale first.", "question": "Could someone use this column correctly from its name alone?", "lang": "python", "before": "SELECT id, amt, flg, dt  -- amt in cents; flg = refunded\nFROM t1\nWHERE rad IS NULL OR rad <= 90\n", "after": "SELECT order_id, amount_usd, is_refunded, order_date\nFROM silver.orders\n-- Finance treats refunds after 90 days as chargebacks.\nWHERE refund_age_days IS NULL OR refund_age_days <= 90\n", "base": "Names explain what the code does. Comments are kept for why: a constraint, a trade-off, a surprise."}, {"name": "Grow from evidence", "origin": "YAGNI (\"you aren't gonna need it\") from Extreme Programming, and John Gall, Systemantics (1975): a complex system that works evolved from a simple system that worked.", "statement": "Write plain SQL or a plain notebook for the table you have. Build the metadata-driven framework when the third pipeline proves the pattern.", "why": "Speculative options are guesses about the future, and each one is a branch every reader must hold in mind.", "question": "How many real pipelines use this abstraction today?", "lang": "python", "before": "pipeline = MetadataDrivenPipeline.from_yaml(\"configs/orders.yaml\")\npipeline.run(engine=\"spark\", mode=\"incremental\", dq_profile=\"strict\")\n", "after": "CREATE OR REPLACE TABLE silver.orders AS\nSELECT order_id, customer_id, amount / 100 AS amount_usd, order_date\nFROM bronze.orders\n", "base": "Build the simple version that works now. Add generality when a second real case arrives, not before."}, {"name": "Prefer plain to clever", "origin": "Brian Kernighan, The Elements of Programming Style (1974): debugging is twice as hard as writing, so code written as cleverly as possible cannot be debugged. This is the tiebreaker in principle form.", "statement": "Named CTEs that read top to bottom beat nested subqueries and window-function puzzles.", "why": "Code is read far more often than it is written, frequently by someone tired or new.", "question": "Could someone new to this query explain what one output row means after one read?", "lang": "python", "before": "SELECT * FROM (SELECT *, ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY order_date DESC) rn FROM (SELECT * FROM orders WHERE status = 'complete') x) y WHERE rn = 1\n", "after": "WITH completed_orders AS (\n  SELECT customer_id, order_id, order_date\n  FROM orders\n  WHERE status = 'complete'\n)\nSELECT customer_id, order_id, order_date\nFROM completed_orders\nQUALIFY ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY order_date DESC) = 1\n", "base": "When a shorter version is harder to read, keep the longer one."}, {"name": "Declare the grain", "origin": "Ralph Kimball, The Data Warehouse Toolkit (1996): the grain is what one row means, and it is declared before any column is chosen.", "statement": "Every table and query states what one row represents, and a uniqueness test proves it.", "why": "Most wrong totals are fan-out: a join that quietly turns one row per order into one row per order line.", "question": "What does one row of this result mean, and what test proves it?", "before": "SELECT o.order_id, o.amount_usd, l.sku\nFROM orders o\nJOIN order_lines l ON l.order_id = o.order_id\n", "after": "-- Grain: one row per order line (unique on order_id, line_number).\nSELECT l.order_id, l.line_number, l.sku, l.line_amount_usd\nFROM order_lines l\n"}, {"name": "Make reruns safe", "origin": "Maxime Beauchemin, Functional Data Engineering (2018): a task is idempotent when running it again with the same inputs gives the same result.", "statement": "Running a pipeline twice for the same inputs gives the same table. Dates come from parameters, not the clock, and loads overwrite or merge rather than append.", "why": "Pipelines get rerun after failures, backfills and fixes. A rerun that duplicates rows or shifts dates is a silent bug.", "question": "What happens if this runs twice for the same day?", "before": "today = datetime.now().date()\ndaily = spark.table(\"bronze.events\").filter(col(\"event_date\") == today)\ndaily.write.mode(\"append\").saveAsTable(\"silver.events\")\n", "after": "run_date = dbutils.widgets.get(\"run_date\")\ndaily = spark.table(\"bronze.events\").filter(col(\"event_date\") == run_date)\n(daily.write.mode(\"overwrite\")\n    .option(\"replaceWhere\", f\"event_date = '{run_date}'\")\n    .saveAsTable(\"silver.events\"))\n"}], "smell": [{"name": "Defensive checks for impossible states", "sign": "null checks, try/except or fallbacks for data a type or earlier check already guarantees", "principle": "Make illegal states unrepresentable"}, {"name": "Wrapper layers", "sign": "a class or function whose body forwards to one other call", "principle": "Make modules deep"}, {"name": "Comments that narrate", "sign": "comments or docstrings that restate the line or signature beneath them", "principle": "Let names do the documenting"}, {"name": "Speculative options", "sign": "parameters, flags, hooks or config keys that no caller uses", "principle": "Grow from evidence"}, {"name": "Config instead of code", "sign": "behavior moved into settings or tables when it has one value and one reader", "principle": "Keep behavior local"}, {"name": "Duplicated knowledge", "sign": "the same rule, list or constant written in two places", "principle": "Keep one source of truth"}, {"name": "Swallowed errors", "sign": "catch-all handlers that log and continue, hiding the failure from the caller", "principle": "Earn every part"}, {"name": "Tests and metrics without a question", "sign": "tests that only prove an object exists, or logged metrics and dashboard tiles that no decision depends on", "principle": "Measure what answers a question"}, {"name": "Clever one-liners", "sign": "a dense expression that needs a comment, or a second read, to follow", "principle": "Prefer plain to clever"}, {"name": "Hidden notebook state", "sign": "cells that only work in the order they were last run, or variables that arrive through %run", "principle": "Keep behavior local"}, {"name": "Hard-coded paths and dates", "sign": "literal dates, file paths, catalog or environment names inside the logic", "principle": "Make reruns safe"}, {"name": "Copy-pasted transforms", "sign": "the same cleaning step or metric logic in several cells, notebooks or dashboards", "principle": "Keep one source of truth"}, {"name": "SELECT * into wide frames", "sign": "pulling every column, then dropping or ignoring most of them", "principle": "Earn every part"}, {"name": "Logic stranded in a notebook", "sign": "business rules in an exploratory notebook that a job or dashboard depends on, instead of a module, dbt model or SQL view", "principle": "Keep concerns apart"}, {"name": "Unexplained DISTINCT", "sign": "DISTINCT or dropDuplicates covering duplicates whose cause nobody diagnosed", "principle": "Declare the grain"}, {"name": "Append-only loads", "sign": "writes that add rows on every run with no merge key or partition overwrite", "principle": "Make reruns safe"}, {"name": "Unreviewable notebook diffs", "sign": "notebooks committed as JSON with outputs, so a review shows noise instead of logic (prefer a source format such as Databricks .py, jupytext or .sql)", "principle": "Prefer plain to clever"}], "guard": [{"text": "Never suggest a change that makes the code harder to read, even if it is shorter."}, {"text": "Respect the codebase's existing conventions. A locally elegant change that breaks the house pattern costs more than it saves."}, {"text": "Keep compatibility code that real users depend on. Remove it only where nothing outside the change calls it."}, {"text": "Keep checks at true boundaries: user input, network, files and other systems' data."}, {"text": "Zero findings is a good result. Do not invent findings to seem thorough."}, {"text": "Changing a join, filter or deduplication changes the numbers. Say so in the finding, and suggest comparing row counts and key totals before and after."}, {"text": "Hold production-bound work (scheduled jobs, certified metrics, anything a dashboard or Genie space reads) to the full standard. Review scratch exploration only for whether its numbers are right."}, {"text": "Point to the single source the team already uses. Do not propose a new semantic layer or tool to hold one metric."}], "sources": ["principles.toml", "profiles/data.toml", "phases/review.toml"], "layer": [], "reference": [], "phase": "review", "role": "Reviewer", "steps": ["Get the change: the diff against the base branch, or the files you were pointed at. Judge the changed lines, reading only as much surrounding code as you need to judge them. Do not audit untouched code.", "Read the change once to understand what it is for. Then ask each principle's question of it.", "Check every candidate finding against the guards below, and drop any that breaks one.", "Prefer findings that delete, merge or inline. A suggested change that adds code must make the result clearer, and should say how.", "Report as described at the end."], "output": "List findings most valuable first, each in this shape:\n\n```\npath/to/file.py:42 \u00b7 Principle name\nProblem: one sentence.\nChange: the concrete edit, with a short snippet when it helps.\n```\n\nThen one closing line on the whole change: does its shape make the problem look simple, and if not, what single change would most help? If there are no findings, say so and give one sentence on why the change holds up.\n", "skill_description": "Use when reviewing or finishing data analytics engineering work: notebooks, SQL, dbt models, pipelines, metric views or semantic models on Databricks, Snowflake or Fabric. Checks the change against the elegant data principles and reports what to delete, define once, declare or make safe to rerun. Use it after writing any notebook or query meant for others, even when nobody asked for a review by name.", "skill_name": "elegance-review-data"};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const code = s => `<pre><code>${esc(s.trim())}</code></pre>`;
+
+for (const key of ["title", "definition", "tiebreaker", "delight", "version"])
+  document.getElementById(key).textContent = data[key];
+document.getElementById("skill").textContent = data.skill_name;
+document.getElementById("count").textContent = data.principle.length;
+document.getElementById("sources").innerHTML = data.sources.map(s => `<code>${esc(s)}</code>`).join(" and ");
+
+const [first] = data.principle;
+document.getElementById("hero-ex").innerHTML =
+  `<div><div class="label">Before</div>${code(first.before)}</div><div><div class="label">After · ${esc(first.name).toLowerCase()}</div>${code(first.after)}</div>`;
+
+document.getElementById("questions").innerHTML = data.principle.map(p =>
+  `<li><a href="#${slug(p.name)}">${esc(p.question)}<small>${esc(p.name)}</small></a></li>`).join("");
+
+document.getElementById("toc").innerHTML = data.principle.map(p =>
+  `<a href="#${slug(p.name)}">${esc(p.name)}</a>`).join("") +
+  (data.layer.length ? `<a href="#layers">Layers</a>` : "") +
+  `<a href="#smells">Smells</a><a href="#guards">Guards</a>`;
+
+if (data.reference.length) {
+  document.getElementById("references").hidden = false;
+  document.getElementById("reference-list").innerHTML = data.reference.map(r =>
+    `<li><a href="${esc(r.url)}">${esc(r.title)}</a></li>`).join("");
+}
+
+if (data.layer.length) {
+  document.getElementById("layers").hidden = false;
+  document.getElementById("layer-list").innerHTML = data.layer.map(l =>
+    `<div class="layer"><h3>${esc(l.name)}</h3><p>${esc(l.holds)}</p><ul>${l.rules.map(r => `<li>${esc(r)}</li>`).join("")}</ul></div>`).join("");
+}
+
+document.getElementById("principles").innerHTML = data.principle.map((p, i) => `
+  <section class="p band" id="${slug(p.name)}"><div class="wrap ph">
+    <div>
+      <div class="num">Principle ${i + 1}</div>
+      <h3>${esc(p.name)}</h3>
+      <p class="statement">${esc(p.statement)}</p>
+      <p class="why">${esc(p.why)}</p>
+      ${p.base ? `<p class="origin">Builds on: ${esc(p.base)}</p>` : ""}
+      <p class="ask"><span>${esc(data.role)} asks</span>${esc(p.question)}</p>
+      <p class="origin">${esc(p.origin)}</p>
+    </div>
+    <div class="pair">
+      <div><div class="label b">Before</div>${code(p.before)}</div>
+      <div><div class="label a">After</div>${code(p.after)}</div>
+    </div>
+  </div></section>`).join("");
+
+document.getElementById("smell-rows").innerHTML = data.smell.map(s =>
+  `<tr><td><strong>${esc(s.name)}</strong></td><td>${esc(s.sign)}</td><td><a href="#${slug(s.principle)}">${esc(s.principle)}</a></td></tr>`).join("");
+
+document.getElementById("guard-list").innerHTML = data.guard.map(g => `<li>${esc(g.text)}</li>`).join("");
+}
+</script>
+</body>
+</html>

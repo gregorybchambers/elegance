@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: designs-two-subject-estate
+expected_outcome: |
+  Proposes a small layout where every workspace split names the boundary it serves, one shared semantic model per subject with thin reports, a shortcut rather than a copy for Finance's use of sales data, development and production stages, access rules that a user cannot bypass through the lakehouse, and a list of parts left out on purpose.
+context:
+  scaffold_script: place-files.sh

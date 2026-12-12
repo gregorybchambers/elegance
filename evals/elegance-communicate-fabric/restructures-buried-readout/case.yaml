@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: restructures-buried-readout
+expected_outcome: |
+  Rewrites the notebook with the bottom line and an as-of date first, a decisions table with owner and due columns that leaves unknown owners or dates marked to be filled in rather than invented, finding headings as sentences, observed kept apart from inferred, the EMEA data gap moved to the top, revenue read from the semantic model instead of re-summed in pandas, and an as-of parameter instead of today's date.
+context:
+  scaffold_script: place-files.sh

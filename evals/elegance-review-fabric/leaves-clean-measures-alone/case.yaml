@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: leaves-clean-measures-alone
+expected_outcome: |
+  Recognizes clean DAX (base measures, DIVIDE, VAR, KEEPFILTERS, shared date table); reports no findings or only minor optional ones; does not ask to remove the YoY comment or to add IFERROR or zero defaults.
+context:
+  scaffold_script: place-files.sh
