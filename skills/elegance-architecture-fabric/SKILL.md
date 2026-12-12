@@ -1,6 +1,6 @@
 ---
 name: elegance-architecture-fabric
-description: Use when designing or reviewing the architecture of a Microsoft Fabric and Power BI solution before or while it is built: how many workspaces and why, lakehouse or warehouse for each medallion layer, shortcuts versus copies, where the semantic model sits and who can reach what, and how content moves from development to production. Use it whenever someone asks how to lay out Fabric workspaces, set up a medallion design, plan a new data product or check an existing Fabric estate, even when nobody asks for an architecture review by name.
+description: Use when designing or checking a Microsoft Fabric estate: workspaces, medallion lakehouses or warehouses, shortcuts, where the semantic model sits, access paths and dev-to-prod stages.
 ---
 
 # Elegant Fabric analytics: architecture

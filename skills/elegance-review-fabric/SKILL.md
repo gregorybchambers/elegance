@@ -1,6 +1,6 @@
 ---
 name: elegance-review-fabric
-description: Use when reviewing or finishing Microsoft Fabric and Power BI work: lakehouse or warehouse notebooks, pipelines, materialized lake views, Direct Lake semantic models, DAX measures, TMDL or PBIP files, or reports in a bronze, silver and gold medallion design. Checks the change against the elegant Fabric principles and reports what to delete, move to the right layer, define once or make safe to rerun. Use it after any Fabric or Power BI change meant for others, even when nobody asked for a review by name.
+description: Use when reviewing or finishing Microsoft Fabric and Power BI work (medallion notebooks, pipelines, Direct Lake semantic models, DAX, TMDL/PBIP, reports) against the elegant Fabric principles.
 ---
 
 # Elegant Fabric analytics: review

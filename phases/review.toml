@@ -26,10 +26,10 @@ Then one closing line on the whole change: does its shape make the problem look 
 '''
 
 [core]
-skill_description = "Use when reviewing or finishing code, a diff or a pull request, to check it against the elegant programming principles and report what to delete, merge, rename or simplify. Use it after implementing any non-trivial change, even when nobody asked for an elegance review by name."
+skill_description = "Use when reviewing or finishing code, a diff or a pull request, to check it against the elegant programming principles and report what to delete, merge, rename or simplify."
 
 [data]
-skill_description = "Use when reviewing or finishing data analytics engineering work: notebooks, SQL, dbt models, pipelines, metric views or semantic models on Databricks, Snowflake or Fabric. Checks the change against the elegant data principles and reports what to delete, define once, declare or make safe to rerun. Use it after writing any notebook or query meant for others, even when nobody asked for a review by name."
+skill_description = "Use when reviewing or finishing data engineering work (notebooks, SQL, dbt models, pipelines, metric views on Databricks, Snowflake or Fabric) against the elegant data principles."
 
 [fabric]
-skill_description = "Use when reviewing or finishing Microsoft Fabric and Power BI work: lakehouse or warehouse notebooks, pipelines, materialized lake views, Direct Lake semantic models, DAX measures, TMDL or PBIP files, or reports in a bronze, silver and gold medallion design. Checks the change against the elegant Fabric principles and reports what to delete, move to the right layer, define once or make safe to rerun. Use it after any Fabric or Power BI change meant for others, even when nobody asked for a review by name."
+skill_description = "Use when reviewing or finishing Microsoft Fabric and Power BI work (medallion notebooks, pipelines, Direct Lake semantic models, DAX, TMDL/PBIP, reports) against the elegant Fabric principles."

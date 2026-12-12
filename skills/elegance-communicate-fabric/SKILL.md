@@ -1,6 +1,6 @@
 ---
 name: elegance-communicate-fabric
-description: Use when writing, restructuring or reviewing a stakeholder report-out built in Microsoft Fabric, usually a notebook that presents findings from a Power BI semantic model and the decisions that need making: bottom line up front, a decisions table with owners and due dates, findings with evidence, and numbers that match the dashboards. Use it whenever someone is preparing a notebook, summary or readout for leaders or stakeholders, or asks to make an analysis presentable, even when nobody asks for a communication review by name.
+description: Use when writing or checking a stakeholder report-out notebook in Fabric: bottom line first, a decisions table with owners and due dates, and numbers read from the semantic model.
 ---
 
 # Elegant Fabric analytics: communicate
