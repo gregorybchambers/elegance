@@ -22,6 +22,7 @@ before anything is written.
 """
 
 import json
+import shutil
 import tomllib
 from pathlib import Path
 
@@ -116,6 +117,24 @@ def render_page(standard):
 
 
 def render_skill(standard):
+    """Write a lean SKILL.md, plus reference files an agent reads only when it needs them."""
+    folder = here / "skills" / standard["skill_name"]
+    shutil.rmtree(folder / "references", ignore_errors=True)
+    (folder / "references").mkdir(parents=True)
+
+    examples = "".join(
+        f"\n## {p['name']}\n\nBefore:\n\n```\n{p['before'].strip()}\n```\n\nAfter:\n\n```\n{p['after'].strip()}\n```\n"
+        for p in standard["principle"]
+    )
+    (folder / "references" / "examples.md").write_text(
+        f"# Examples for {standard['skill_name']}\n\nOne before and after for each principle in SKILL.md.\n{examples}"
+    )
+    reading = ["- `references/examples.md`: a before and after for each principle. Read the one you need when a finding or recommendation would be clearer with a concrete change, or when you are unsure what a principle looks like in this kind of work."]
+    if standard["reference"]:
+        sources = "".join(f"- [{r['title']}]({r['url']})\n" for r in standard["reference"])
+        (folder / "references" / "sources.md").write_text(f"# Sources for {standard['skill_name']}\n\n{sources}")
+        reading.append("- `references/sources.md`: the official pages behind the platform guidance here. Read it when you cite a platform claim.")
+
     steps = "\n".join(f"{i}. {step}" for i, step in enumerate(standard["steps"], 1))
     principles = "\n\n".join(
         f"### {p['name']}\n{p['statement']} {p['why']}\n\nAsk: *{p['question']}*"
@@ -129,17 +148,14 @@ def render_skill(standard):
         f"- **{s['name']}**: {s['sign']}. ({s['principle']})" for s in standard["smell"]
     )
     guards = "\n".join(f"- {g['text']}" for g in standard["guard"])
-    references = "".join(f"- [{r['title']}]({r['url']})\n" for r in standard["reference"])
     skill = (here / "templates" / "skill.md").read_text().format_map(
         standard
         | {"sources": " + ".join(standard["sources"])}
         | {"steps": steps, "principles": principles, "smells": smells, "guards": guards}
         | {"layers": f"## Layers\n\n{layers}" if layers else ""}
-        | {"references": f"\n## References\n\n{references}" if references else ""}
+        | {"reading": "\n".join(reading)}
     )
-    out = here / "skills" / standard["skill_name"] / "SKILL.md"
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(skill)
+    (folder / "SKILL.md").write_text(skill)
 
 
 for phase_file in sorted((here / "phases").glob("*.toml")):

@@ -106,3 +106,9 @@ Change: the concrete edit, with a short snippet when it helps.
 ```
 
 Then one closing line on the whole change: does its shape make the problem look simple, and if not, what single change would most help? If there are no findings, say so and give one sentence on why the change holds up.
+
+## Read more only when you need it
+
+These files sit beside this one. If they are missing, carry on without them.
+
+- `references/examples.md`: a before and after for each principle. Read the one you need when a finding or recommendation would be clearer with a concrete change, or when you are unsure what a principle looks like in this kind of work.

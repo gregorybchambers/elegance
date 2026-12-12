@@ -191,18 +191,9 @@ Change: the concrete edit, with a short snippet when it helps.
 
 Then one closing line on the whole change: does its shape make the problem look simple, and if not, what single change would most help? If there are no findings, say so and give one sentence on why the change holds up.
 
-## References
+## Read more only when you need it
 
-- [Implement medallion lakehouse architecture in Fabric](https://learn.microsoft.com/fabric/onelake/onelake-medallion-lakehouse-architecture)
-- [Direct Lake overview](https://learn.microsoft.com/fabric/fundamentals/direct-lake-overview)
-- [How Direct Lake works: DirectQuery fallback](https://learn.microsoft.com/fabric/fundamentals/direct-lake-how-it-works)
-- [Materialized lake views: data quality](https://learn.microsoft.com/fabric/data-engineering/materialized-lake-views/data-quality)
-- [Warehouse table constraints](https://learn.microsoft.com/fabric/data-warehouse/table-constraints)
-- [Table maintenance and optimization](https://learn.microsoft.com/fabric/fundamentals/table-maintenance-optimization)
-- [Fabric user data functions](https://learn.microsoft.com/fabric/data-engineering/user-data-functions/user-data-functions-overview)
-- [Manage Apache Spark libraries in Fabric](https://learn.microsoft.com/fabric/data-engineering/library-management)
-- [NotebookUtils for Variable Library](https://learn.microsoft.com/fabric/data-engineering/notebookutils/notebookutils-variable-library)
-- [Star schema guidance for Power BI](https://learn.microsoft.com/power-bi/guidance/star-schema)
-- [DAX: avoid FILTER as a filter argument](https://learn.microsoft.com/dax/best-practices/dax-avoid-avoid-filter-as-filter-argument)
-- [DAX: DIVIDE function vs divide operator](https://learn.microsoft.com/dax/best-practices/dax-divide-function-operator)
-- [Power BI Desktop projects (PBIP)](https://learn.microsoft.com/power-bi/developer/projects/projects-overview)
+These files sit beside this one. If they are missing, carry on without them.
+
+- `references/examples.md`: a before and after for each principle. Read the one you need when a finding or recommendation would be clearer with a concrete change, or when you are unsure what a principle looks like in this kind of work.
+- `references/sources.md`: the official pages behind the platform guidance here. Read it when you cite a platform claim.

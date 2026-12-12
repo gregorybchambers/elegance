@@ -1,0 +1,15 @@
+# Sources for elegance-review-fabric
+
+- [Implement medallion lakehouse architecture in Fabric](https://learn.microsoft.com/fabric/onelake/onelake-medallion-lakehouse-architecture)
+- [Direct Lake overview](https://learn.microsoft.com/fabric/fundamentals/direct-lake-overview)
+- [How Direct Lake works: DirectQuery fallback](https://learn.microsoft.com/fabric/fundamentals/direct-lake-how-it-works)
+- [Materialized lake views: data quality](https://learn.microsoft.com/fabric/data-engineering/materialized-lake-views/data-quality)
+- [Warehouse table constraints](https://learn.microsoft.com/fabric/data-warehouse/table-constraints)
+- [Table maintenance and optimization](https://learn.microsoft.com/fabric/fundamentals/table-maintenance-optimization)
+- [Fabric user data functions](https://learn.microsoft.com/fabric/data-engineering/user-data-functions/user-data-functions-overview)
+- [Manage Apache Spark libraries in Fabric](https://learn.microsoft.com/fabric/data-engineering/library-management)
+- [NotebookUtils for Variable Library](https://learn.microsoft.com/fabric/data-engineering/notebookutils/notebookutils-variable-library)
+- [Star schema guidance for Power BI](https://learn.microsoft.com/power-bi/guidance/star-schema)
+- [DAX: avoid FILTER as a filter argument](https://learn.microsoft.com/dax/best-practices/dax-avoid-avoid-filter-as-filter-argument)
+- [DAX: DIVIDE function vs divide operator](https://learn.microsoft.com/dax/best-practices/dax-divide-function-operator)
+- [Power BI Desktop projects (PBIP)](https://learn.microsoft.com/power-bi/developer/projects/projects-overview)

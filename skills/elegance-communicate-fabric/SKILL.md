@@ -129,9 +129,9 @@ Build the report-out in this order:
 
 For a review of an existing report-out, list findings most valuable first, each as `Cell or section · Principle`, then `Problem:` in one sentence and `Change:` the concrete rewrite, quoting the new heading or sentence. Close with one line: could the busiest stakeholder act on this from the first screen, and if not, what single change would most help? If there are no findings, say so and give one sentence on why it works.
 
-## References
+## Read more only when you need it
 
-- [Read from semantic models with semantic link (SemPy)](https://learn.microsoft.com/fabric/data-science/read-write-power-bi-python)
-- [sempy.fabric.evaluate_measure](https://learn.microsoft.com/python/api/semantic-link-sempy/sempy.fabric)
-- [Develop Fabric notebooks: hide input, markdown, contents](https://learn.microsoft.com/fabric/data-engineering/author-execute-notebook)
-- [Notebooks in org apps (preview)](https://learn.microsoft.com/fabric/data-engineering/notebook-in-app)
+These files sit beside this one. If they are missing, carry on without them.
+
+- `references/examples.md`: a before and after for each principle. Read the one you need when a finding or recommendation would be clearer with a concrete change, or when you are unsure what a principle looks like in this kind of work.
+- `references/sources.md`: the official pages behind the platform guidance here. Read it when you cite a platform claim.

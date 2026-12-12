@@ -33,4 +33,9 @@ description: {skill_description}
 
 ## Output
 
-{output}{references}
+{output}
+## Read more only when you need it
+
+These files sit beside this one. If they are missing, carry on without them.
+
+{reading}
