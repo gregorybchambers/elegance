@@ -1,6 +1,6 @@
 ---
-name: {skill_name}
-description: {skill_description}
+name: {frontmatter_name}
+description: {frontmatter_description}
 ---
 
 # {title}

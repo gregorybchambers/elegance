@@ -1,6 +1,6 @@
 ---
-name: elegance-communicate-fabric
-description: Use when writing or checking a stakeholder report-out notebook in Fabric: bottom line first, a decisions table with owners and due dates, and numbers read from the semantic model.
+name: "elegance-communicate-fabric"
+description: "Use when writing or checking a stakeholder report-out notebook in Fabric: bottom line first, a decisions table with owners and due dates, and numbers read from the semantic model."
 ---
 
 # Elegant Fabric analytics: communicate

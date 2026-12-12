@@ -1,6 +1,6 @@
 ---
-name: elegance-review
-description: Use when reviewing or finishing code, a diff or a pull request, to check it against the elegant programming principles and report what to delete, merge, rename or simplify.
+name: "elegance-review"
+description: "Use when reviewing or finishing code, a diff or a pull request, to check it against the elegant programming principles and report what to delete, merge, rename or simplify."
 ---
 
 # Elegant programming: review

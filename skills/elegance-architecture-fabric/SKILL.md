@@ -1,6 +1,6 @@
 ---
-name: elegance-architecture-fabric
-description: Use when designing or checking a Microsoft Fabric estate: workspaces, medallion lakehouses or warehouses, shortcuts, where the semantic model sits, access paths and dev-to-prod stages.
+name: "elegance-architecture-fabric"
+description: "Use when designing or checking a Microsoft Fabric estate: workspaces, medallion lakehouses or warehouses, shortcuts, where the semantic model sits, access paths and dev-to-prod stages."
 ---
 
 # Elegant Fabric analytics: architecture

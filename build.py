@@ -154,6 +154,7 @@ def render_skill(standard):
         | {"steps": steps, "principles": principles, "smells": smells, "guards": guards}
         | {"layers": f"## Layers\n\n{layers}" if layers else ""}
         | {"reading": "\n".join(reading)}
+        | {"frontmatter_name": json.dumps(standard["skill_name"]), "frontmatter_description": json.dumps(standard["skill_description"])}
     )
     (folder / "SKILL.md").write_text(skill)
 

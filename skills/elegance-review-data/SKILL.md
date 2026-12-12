@@ -1,6 +1,6 @@
 ---
-name: elegance-review-data
-description: Use when reviewing or finishing data engineering work (notebooks, SQL, dbt models, pipelines, metric views on Databricks, Snowflake or Fabric) against the elegant data principles.
+name: "elegance-review-data"
+description: "Use when reviewing or finishing data engineering work (notebooks, SQL, dbt models, pipelines, metric views on Databricks, Snowflake or Fabric) against the elegant data principles."
 ---
 
 # Elegant data engineering: review
