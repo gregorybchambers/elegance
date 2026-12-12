@@ -5,7 +5,7 @@ description: Use when writing or checking a stakeholder report-out notebook in F
 
 # Elegant Fabric analytics: communicate
 
-<!-- Generated from principles.toml + profiles/data.toml + profiles/fabric.toml + phases/communicate.toml v1.0.0 by build.py. Edit the source, not this file. -->
+<!-- Generated from principles.toml + profiles/data.toml + profiles/fabric.toml + phases/communicate.toml v0.1.0 by build.py. Edit the source, not this file. -->
 
 Elegance is the most problem solved with the least mechanism, written so the next reader enjoys reading it. When elegance and legibility pull apart, legibility wins. Shorter is better only when it is also clearer.
 

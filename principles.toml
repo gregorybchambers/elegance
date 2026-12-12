@@ -2,7 +2,7 @@
 # Profiles in profiles/ restate it for a domain; phases in phases/ restate it for a phase of work.
 # Edit here, then run: python3 build.py
 
-version = "1.0.0"
+version = "0.1.0"
 
 title = "Elegant programming"
 accent = "#1240e0"
