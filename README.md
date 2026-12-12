@@ -14,7 +14,21 @@ One standard for elegant work, rendered into agent skills and human reference pa
 | `elegance-architecture-fabric` | designing or checking a Fabric estate: workspaces, layers, shortcuts, where the semantic model sits |
 | `elegance-communicate-fabric` | writing or checking a stakeholder report-out notebook |
 
-Each skill is in `skills/<name>/SKILL.md`, ready to copy into `.claude/skills/`, a Databricks Genie Code skills folder, or anywhere else that reads `SKILL.md`. Each has a matching human page in `pages/<name>.html`.
+Each skill is a folder, `skills/<name>/`, with a matching human page in `pages/<name>.html`:
+
+```
+skills/elegance-review-fabric/
+  SKILL.md                 always loaded when the skill runs: principles, questions, smells, guards, output
+  references/examples.md   a before and after for each principle, read only when needed
+  references/sources.md    official pages behind platform claims, read only when citing
+```
+
+SKILL.md stays lean because the examples and sources load only when the agent asks for them. It also works alone: if the `references/` files are missing, the skill carries on without them.
+
+## Install
+
+- **Claude Code or a repository:** copy the whole folder, for example `cp -R skills/elegance-review-fabric ~/.claude/skills/` (just you) or into a repo's `.claude/skills/` (everyone on that repo). Databricks Genie Code reads the same folder.
+- **Your claude.ai account:** upload the folder as a zip, or a `.skill` package, where you manage skills. This carries the reference files too. Saving from a chat card stores `SKILL.md` alone, which works without the examples.
 
 ## How the source is organized
 

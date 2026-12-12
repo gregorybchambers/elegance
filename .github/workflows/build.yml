@@ -15,4 +15,4 @@ jobs:
           python-version: "3.12"
       - run: python3 build.py
       - name: Fail if skills/ or pages/ were not rebuilt from source
-        run: git diff --exit-code -- skills pages
+        run: test -z "$(git status --porcelain -- skills pages)" || { git status --short -- skills pages; exit 1; }

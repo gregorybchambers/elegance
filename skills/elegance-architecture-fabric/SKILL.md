@@ -1,6 +1,6 @@
 ---
-name: elegance-architecture-fabric
-description: Use when designing or checking a Microsoft Fabric estate: workspaces, medallion lakehouses or warehouses, shortcuts, where the semantic model sits, access paths and dev-to-prod stages.
+name: "elegance-architecture-fabric"
+description: "Use when designing or checking a Microsoft Fabric estate: workspaces, medallion lakehouses or warehouses, shortcuts, where the semantic model sits, access paths and dev-to-prod stages."
 ---
 
 # Elegant Fabric analytics: architecture
@@ -163,13 +163,9 @@ For a new design, in this order, short enough to read in five minutes: one line 
 
 For a review of an existing design, list findings most valuable first, each as `Item or boundary · Principle`, then `Problem:` in one sentence and `Change:` the concrete move. Close with one line on the whole design: does its shape make the platform look simple, and if not, what single change would most help? If there are no findings, say so and give one sentence on why the design holds up.
 
-## References
+## Read more only when you need it
 
-- [Implement medallion lakehouse architecture in Fabric](https://learn.microsoft.com/fabric/onelake/onelake-medallion-lakehouse-architecture)
-- [Direct Lake overview](https://learn.microsoft.com/fabric/fundamentals/direct-lake-overview)
-- [Power BI implementation planning: workspace-level planning](https://learn.microsoft.com/power-bi/guidance/powerbi-implementation-planning-workspaces-workspace-level-planning)
-- [Choose a Microsoft Fabric deployment pattern](https://learn.microsoft.com/azure/architecture/data-guide/technology-choices/fabric-deployment-patterns)
-- [Decision guide: choose between Warehouse and Lakehouse](https://learn.microsoft.com/fabric/fundamentals/decision-guide-lakehouse-warehouse)
-- [OneLake shortcuts](https://learn.microsoft.com/fabric/onelake/onelake-shortcuts)
-- [Managed self-service BI: shared semantic models](https://learn.microsoft.com/power-bi/guidance/powerbi-implementation-planning-usage-scenario-managed-self-service-bi)
-- [Integrate Direct Lake security](https://learn.microsoft.com/fabric/fundamentals/direct-lake-security-integration)
+These files sit beside this one. If they are missing, carry on without them.
+
+- `references/examples.md`: a before and after for each principle. Read the one you need when a finding or recommendation would be clearer with a concrete change, or when you are unsure what a principle looks like in this kind of work.
+- `references/sources.md`: the official pages behind the platform guidance here. Read it when you cite a platform claim.
