@@ -153,7 +153,7 @@ Visuals that present measures.
 
 ## Output
 
-For a new design, in this order:
+For a new design, in this order, short enough to read in five minutes: one line per decision and per part left out, with more only where a choice is contested.
 
 1. **The design in one paragraph**: what goes where, and why, in plain words.
 2. **Layout**: a table with columns Workspace · Purpose · Items · Who has access, one row per workspace and stage.

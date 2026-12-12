@@ -121,7 +121,7 @@ Ask: *If a number here is incomplete, would the reader see it before acting on i
 
 Build the report-out in this order:
 
-1. **Bottom line** (the first markdown cell): two to four sentences saying what happened, what it means, and what you need from whom by when, with the as-of date.
+1. **Bottom line** (the first markdown cell): two to four sentences saying what happened, what it means, and what you need from whom by when, with the as-of date (write "as of [date to fill in]" when you were not given one).
 2. **Decisions**: one table, one row per ask, with columns Decision · Options · Recommendation · Owner · Due · Status (Open, Decided or Deferred). A decision already made stays as a Decided row so the record is in one place.
 3. **Findings**: one section per finding. The heading states the finding as a sentence. Beneath it: the evidence (one chart or small table) with a one-line "so what", then **Observed** (what the data shows), **Inferred** (what you conclude, and why), and any caveat that affects it.
 4. **Definitions**: each measure shown, with its name, its one-line meaning and where it is defined.
