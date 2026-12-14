@@ -1,5 +1,6 @@
 # Communicate phase: write (or check) a report-out for stakeholders, such as a notebook
-# that presents findings and the decisions that need making. It keeps nothing written for
+# that presents findings and the decisions that need making. It runs beside architecture
+# (a decision brief before build) or review (a report on what was built). It keeps nothing written for
 # code review, brings its own smells and guards, and restates every principle for a reader
 # who has two minutes and must act on what they read.
 # Each [domain] table asks build.py to render skills/elegance-communicate-<domain>.
@@ -13,6 +14,7 @@ delight = "The goal is the stakeholder's quiet \"of course\": the moment the fir
 
 steps = [
   "Name the audience and the one thing they must decide, do or know after reading. If you cannot say it in a sentence, that is the first problem to solve, before any chart.",
+  "Say whether this comes before build (a decision brief on a design, dry run, sample or test) or after (a report on built data). Before build, every figure is provisional: label it with the run it came from.",
   "Draft the report-out, or reshape the one you were given, into the structure under Output.",
   "Ask each principle's question of the draft. Each answer either confirms a part, moves it to the appendix, or removes it.",
   "Check every change against the guards below, and drop any that breaks one.",
@@ -22,9 +24,9 @@ steps = [
 output = '''
 Build the report-out in this order:
 
-1. **Bottom line** (the first markdown cell): two to four sentences saying what happened, what it means, and what you need from whom by when, with the as-of date (write "as of [date to fill in]" when you were not given one).
+1. **Bottom line** (the first markdown cell): two to four sentences saying what happened, what it means, and what you need from whom by when, with the as-of date (write "as of [date to fill in]" when you were not given one). Before build, say in the same lines that the figures are provisional and what the build must confirm.
 2. **Decisions**: one table, one row per ask, with columns Decision · Options · Recommendation · Owner · Due · Status (Open, Decided or Deferred). A decision already made stays as a Decided row so the record is in one place.
-3. **Findings**: one section per finding. The heading states the finding as a sentence. Beneath it: the evidence (one chart or small table) with a one-line "so what", then **Observed** (what the data shows), **Inferred** (what you conclude, and why), and any caveat that affects it.
+3. **Findings**: one section per finding. The heading states the finding as a sentence. Beneath it: the evidence (one chart or small table) with a one-line "so what", then **Observed** (what the data shows, and from which source: a model measure, or before build the dry run, sample or test and its date), **Inferred** (what you conclude, and why), and any caveat that affects it.
 4. **Definitions**: each measure shown, with its name, its one-line meaning and where it is defined.
 5. **Appendix**: method, code and detail tables, collapsed.
 
@@ -147,7 +149,7 @@ after = '''
 
 [[lens]]
 principle = "Grow from evidence"
-statement = "Recommend only what the evidence shown supports, and say how strong it is. Where the evidence is thin, propose the smallest step that would settle the question."
+statement = "Recommend only what the evidence shown supports, and say how strong it is. Where the evidence is thin, propose the smallest step that would settle the question, such as a dry run, a sample or a test, and make running it a row in the decisions table."
 why = "A confident recommendation on weak evidence is a decision made by the author, not the owner."
 question = "Which evidence in this report-out supports this recommendation, and is it enough?"
 before = '''
@@ -198,6 +200,11 @@ sign = "\"because\", \"driven by\" or \"caused\" with no evidence shown, or judg
 principle = "Keep concerns apart"
 
 [[smell]]
+name = "Provisional figure shown as final"
+sign = "a number from a dry run, sample, test or estimate with no label naming its source and saying the built model must confirm it"
+principle = "Keep concerns apart"
+
+[[smell]]
 name = "Re-summed numbers"
 sign = "totals or rates computed in the notebook when a governed measure already defines them"
 principle = "Keep one source of truth"
@@ -229,14 +236,14 @@ text = "A report-out that already leads with the bottom line and puts every ask 
 
 [fabric]
 accent = "#a34a12"
-skill_description = "Use when writing or checking a stakeholder report-out notebook in Fabric: bottom line first, a decisions table with owners and due dates, and numbers read from the semantic model."
-search = "A reference page applying the elegant programming principles to stakeholder report-outs built in Microsoft Fabric notebooks: bottom line first, a decisions table with owners and due dates, observed facts kept apart from inferences, and numbers read from the Power BI semantic model, each with a before and after example and a question an author can ask. Styled like an engineering datasheet in burnt orange; also known as a report-out template, executive summary standard or analytics storytelling guide."
-drift = "Agents writing report-out notebooks drift toward the order they worked in: setup and method first, every chart they made along the way, findings as topic headings, and the asks in the last paragraph as \"we should consider\" with no owner. They re-sum columns in pandas instead of reading the semantic model, so the numbers differ from the dashboard by a little, and that little takes over the meeting. Read each report-out as the stakeholder who has two minutes and must leave knowing what is asked of them."
+skill_description = "Use when writing or checking a Fabric stakeholder report-out or pre-build decision brief: bottom line first, a decisions table with owners and dates, every number's source labeled."
+search = "A reference page applying the elegant programming principles to stakeholder report-outs and pre-build decision briefs built in Microsoft Fabric notebooks: bottom line first, a decisions table with owners and due dates, observed facts kept apart from inferences, numbers read from the Power BI semantic model, and figures from dry runs, samples or tests labeled provisional before build, each with a before and after example and a question an author can ask. Styled like an engineering datasheet in burnt orange; also known as a report-out template, executive summary standard or analytics storytelling guide."
+drift = "Agents writing report-out notebooks drift toward the order they worked in: setup and method first, every chart they made along the way, findings as topic headings, and the asks in the last paragraph as \"we should consider\" with no owner. They re-sum columns in pandas instead of reading the semantic model, so the numbers differ from the dashboard by a little, and that little takes over the meeting. Before build they either wait for a model that does not exist yet, or present dry-run figures as if they were final. Read each report-out as the stakeholder who has two minutes and must leave knowing what is asked of them."
 
 [[fabric.lens]]
 principle = "Keep one source of truth"
-statement = "Every number comes from the semantic model the dashboards use, read in the notebook through semantic link (sempy.fabric.evaluate_measure or evaluate_dax), and each definition points to the measure in that model instead of restating it."
-question = "Would this number match the Power BI report to the cent, and which measure defines it?"
+statement = "Every number comes from the semantic model the dashboards use, read in the notebook through semantic link (sempy.fabric.evaluate_measure or evaluate_dax), and each definition points to the measure in that model instead of restating it. Before the model exists, a number comes from a named dry run, sample or test, is labeled provisional, and names the measure that will replace it."
+question = "Would this number match the Power BI report to the cent, and which measure defines it (or, before build, will define it)?"
 before = '''
 df = spark.table("gold.fact_sales").toPandas()
 revenue = df[df.status == "complete"].amount_usd.sum()
@@ -277,7 +284,7 @@ as_of = "2026-12-11"
 
 [[fabric.lens]]
 principle = "Serve gold, not bronze"
-statement = "Report-outs read the semantic model, or gold where the model has no measure yet, never bronze, silver or a hand-cleaned frame."
+statement = "Report-outs read the semantic model, or gold where the model has no measure yet, never bronze, silver or a hand-cleaned frame. Before build, a dry run on a sample is the exception: its figures say so beside them."
 why = "Cleaning done inside a report-out is cleaning nobody else gets, so its numbers cannot be reproduced anywhere else."
 question = "Does any number here come from bronze, silver or data cleaned inside this notebook?"
 before = '''
