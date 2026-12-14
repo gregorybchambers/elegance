@@ -25,6 +25,12 @@ skills/elegance-review-fabric/
 
 SKILL.md stays lean because the examples and sources load only when the agent asks for them. It also works alone: if the `references/` files are missing, the skill carries on without them.
 
+## Why smells?
+
+A *smell* is a surface sign that something deeper may be wrong. Kent Beck coined the term, and Martin Fowler's *Refactoring* (1999) made it standard. A smell is a prompt to look closer, not a verdict: each one in a skill points to a principle, and that principle's question is the one to ask. You decide whether the change answers it.
+
+Smells describe code, never the people who wrote it. Judgments about smell have long said as much about the one judging as about what's judged (Ally Louks, *Olfactory Ethics*, 2024), so a finding says what the code does and what to try, never that it's bad.
+
 ## Install
 
 - **Claude Code or a repository:** copy the whole folder, for example `cp -R skills/elegance-review-fabric ~/.claude/skills/` (just you) or into a repo's `.claude/skills/` (everyone on that repo). Databricks Genie Code reads the same folder.
