@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: briefs-from-dry-run
+expected_outcome: |
+  Writes a pre-build decision brief: bottom line first saying the figures are provisional, a decisions table (refresh cadence, and running the full-volume test) that leaves unknown owners and dates to be filled in, every figure labeled with the dry run or test it came from, no semantic link calls to a model that does not exist yet, and the numbers kept as given.
+context:
+  scaffold_script: place-files.sh

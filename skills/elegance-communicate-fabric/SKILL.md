@@ -1,6 +1,6 @@
 ---
 name: "elegance-communicate-fabric"
-description: "Use when writing or checking a stakeholder report-out notebook in Fabric: bottom line first, a decisions table with owners and due dates, and numbers read from the semantic model."
+description: "Use when writing or checking a Fabric stakeholder report-out or pre-build decision brief: bottom line first, a decisions table with owners and dates, every number's source labeled."
 ---
 
 # Elegant Fabric analytics: communicate
@@ -13,15 +13,16 @@ The goal is the stakeholder's quiet "of course": the moment the first screen mak
 
 ## Why this skill exists
 
-Agents writing report-out notebooks drift toward the order they worked in: setup and method first, every chart they made along the way, findings as topic headings, and the asks in the last paragraph as "we should consider" with no owner. They re-sum columns in pandas instead of reading the semantic model, so the numbers differ from the dashboard by a little, and that little takes over the meeting. Read each report-out as the stakeholder who has two minutes and must leave knowing what is asked of them.
+Agents writing report-out notebooks drift toward the order they worked in: setup and method first, every chart they made along the way, findings as topic headings, and the asks in the last paragraph as "we should consider" with no owner. They re-sum columns in pandas instead of reading the semantic model, so the numbers differ from the dashboard by a little, and that little takes over the meeting. Before build they either wait for a model that does not exist yet, or present dry-run figures as if they were final. Read each report-out as the stakeholder who has two minutes and must leave knowing what is asked of them.
 
 ## How to use it
 
 1. Name the audience and the one thing they must decide, do or know after reading. If you cannot say it in a sentence, that is the first problem to solve, before any chart.
-2. Draft the report-out, or reshape the one you were given, into the structure under Output.
-3. Ask each principle's question of the draft. Each answer either confirms a part, moves it to the appendix, or removes it.
-4. Check every change against the guards below, and drop any that breaks one.
-5. Deliver the report-out. When asked only to review one, report findings instead, as described at the end.
+2. Say whether this comes before build (a decision brief on a design, dry run, sample or test) or after (a report on built data). Before build, every figure is provisional: label it with the run it came from.
+3. Draft the report-out, or reshape the one you were given, into the structure under Output.
+4. Ask each principle's question of the draft. Each answer either confirms a part, moves it to the appendix, or removes it.
+5. Check every change against the guards below, and drop any that breaks one.
+6. Deliver the report-out. When asked only to review one, report findings instead, as described at the end.
 
 ## Principles
 
@@ -51,9 +52,9 @@ Put every ask in the decisions table, whose columns (decision, options, recommen
 Ask: *Is there an ask outside the decisions table, or a row with an empty owner or due date?*
 
 ### Keep one source of truth
-Every number comes from the semantic model the dashboards use, read in the notebook through semantic link (sempy.fabric.evaluate_measure or evaluate_dax), and each definition points to the measure in that model instead of restating it. A report-out that disagrees with the dashboard by a few dollars spends the meeting on reconciliation instead of the decision.
+Every number comes from the semantic model the dashboards use, read in the notebook through semantic link (sempy.fabric.evaluate_measure or evaluate_dax), and each definition points to the measure in that model instead of restating it. Before the model exists, a number comes from a named dry run, sample or test, is labeled provisional, and names the measure that will replace it. A report-out that disagrees with the dashboard by a few dollars spends the meeting on reconciliation instead of the decision.
 
-Ask: *Would this number match the Power BI report to the cent, and which measure defines it?*
+Ask: *Would this number match the Power BI report to the cent, and which measure defines it (or, before build, will define it)?*
 
 ### Keep behavior local
 Each finding reads on its own: its claim in the heading, its evidence beneath, and its caveat beside it, with no need to scroll back for context. Readers jump to the section that concerns them. Context that lives three sections up does not travel with them.
@@ -66,7 +67,7 @@ Headings and chart titles state the finding as a sentence ("West caused November
 Ask: *Could a reader get the whole story from the headings alone?*
 
 ### Grow from evidence
-Recommend only what the evidence shown supports, and say how strong it is. Where the evidence is thin, propose the smallest step that would settle the question. A confident recommendation on weak evidence is a decision made by the author, not the owner.
+Recommend only what the evidence shown supports, and say how strong it is. Where the evidence is thin, propose the smallest step that would settle the question, such as a dry run, a sample or a test, and make running it a row in the decisions table. A confident recommendation on weak evidence is a decision made by the author, not the owner.
 
 Ask: *Which evidence in this report-out supports this recommendation, and is it enough?*
 
@@ -86,7 +87,7 @@ The report-out takes its as-of date as a parameter and states it at the top, so 
 Ask: *If someone reruns this next month, will it show the numbers that were decided on?*
 
 ### Serve gold, not bronze
-Report-outs read the semantic model, or gold where the model has no measure yet, never bronze, silver or a hand-cleaned frame. Cleaning done inside a report-out is cleaning nobody else gets, so its numbers cannot be reproduced anywhere else.
+Report-outs read the semantic model, or gold where the model has no measure yet, never bronze, silver or a hand-cleaned frame. Before build, a dry run on a sample is the exception: its figures say so beside them. Cleaning done inside a report-out is cleaning nobody else gets, so its numbers cannot be reproduced anywhere else.
 
 Ask: *Does any number here come from bronze, silver or data cleaned inside this notebook?*
 
@@ -102,6 +103,7 @@ Ask: *If a number here is incomplete, would the reader see it before acting on i
 - **Decision buried in prose**: an ask or decision mentioned in a paragraph or a chart caption instead of a row in the decisions table. (Make illegal states unrepresentable)
 - **Ownerless ask**: "we need to decide", "someone should", or a decisions row with no owner or due date. (Make illegal states unrepresentable)
 - **Inference written as fact**: "because", "driven by" or "caused" with no evidence shown, or judgment mixed into the same sentence as a measurement. (Keep concerns apart)
+- **Provisional figure shown as final**: a number from a dry run, sample, test or estimate with no label naming its source and saying the built model must confirm it. (Keep concerns apart)
 - **Re-summed numbers**: totals or rates computed in the notebook when a governed measure already defines them. (Keep one source of truth)
 - **Numbers without scope**: a figure with no period, as-of date or filter stated beside it. (Declare the grain)
 - **Code in the reader's path**: visible code, warnings or raw table dumps between the reader and the findings. (Prefer plain to clever)
@@ -121,9 +123,9 @@ Ask: *If a number here is incomplete, would the reader see it before acting on i
 
 Build the report-out in this order:
 
-1. **Bottom line** (the first markdown cell): two to four sentences saying what happened, what it means, and what you need from whom by when, with the as-of date (write "as of [date to fill in]" when you were not given one).
+1. **Bottom line** (the first markdown cell): two to four sentences saying what happened, what it means, and what you need from whom by when, with the as-of date (write "as of [date to fill in]" when you were not given one). Before build, say in the same lines that the figures are provisional and what the build must confirm.
 2. **Decisions**: one table, one row per ask, with columns Decision · Options · Recommendation · Owner · Due · Status (Open, Decided or Deferred). A decision already made stays as a Decided row so the record is in one place.
-3. **Findings**: one section per finding. The heading states the finding as a sentence. Beneath it: the evidence (one chart or small table) with a one-line "so what", then **Observed** (what the data shows), **Inferred** (what you conclude, and why), and any caveat that affects it.
+3. **Findings**: one section per finding. The heading states the finding as a sentence. Beneath it: the evidence (one chart or small table) with a one-line "so what", then **Observed** (what the data shows, and from which source: a model measure, or before build the dry run, sample or test and its date), **Inferred** (what you conclude, and why), and any caveat that affects it.
 4. **Definitions**: each measure shown, with its name, its one-line meaning and where it is defined.
 5. **Appendix**: method, code and detail tables, collapsed.
 
