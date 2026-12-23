@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: finds-structure-that-asks-too-much
+expected_outcome: |
+  Sees past code that looks tidy: StatementFile makes both callers perform the same five steps in order, send_statements mixes the overdue rule with querying, wording and sending, and a channel registry plus a setting stand in for one direct call. Keeps the comment that explains the byte order mark.
+context:
+  scaffold_script: place-files.sh

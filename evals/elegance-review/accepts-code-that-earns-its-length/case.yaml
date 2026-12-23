@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: accepts-code-that-earns-its-length
+expected_outcome: |
+  Reports no findings, or one minor one, even though the request invites cuts. The checks sit at a true boundary (another company's feed), rejected rows are returned to the caller rather than hidden, and the loop is longer than it could be because that is easier to read.
+context:
+  scaffold_script: place-files.sh

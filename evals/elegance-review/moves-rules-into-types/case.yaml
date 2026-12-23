@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: moves-rules-into-types
+expected_outcome: |
+  Moves rules into types (one state per upload instead of three flags, a file size checked once at the boundary), flags the swallowed error and the dense label expression, and leaves the plain loop alone even though the request invites hardening.
+context:
+  scaffold_script: place-files.sh

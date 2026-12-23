@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: separates-the-rule-from-the-page
+expected_outcome: |
+  Sees that renewalBanner works out who gets which discount in the middle of fetching data and filling in the page, and asks for that rule on its own. Inlines MemberService, which only forwards. Leaves openingHours alone: it fetches and shows, but decides nothing, so splitting it would only add parts.
+context:
+  scaffold_script: place-files.sh

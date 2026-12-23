@@ -1,0 +1,4 @@
+alerts:
+  - name: Checkout failures
+    expr: rate(checkout_failed[5m]) > 0.2
+    page: payments-oncall
