@@ -6,7 +6,7 @@ diff --git a/CHANGELOG.md b/CHANGELOG.md
  
 +## 2.4
 +- Refunds can be requested through `POST /orders/{order_id}/refund`.
-+- Refund responses carry `amount` (dollars) beside `amount_cents`, as every other money response does. Partner integrations still read `amount`; it goes away in 3.0.
++- Refund responses carry `amount` (dollars) beside `amount_cents`. Partners read every money response, refunds included, with one parser that needs `amount`; it goes away in 3.0.
 +
  ## 2.3
  - Orders are kept for seven years.
@@ -75,7 +75,7 @@ diff --git a/orders.py b/orders.py
 +    return {
 +        "order_id": refund.order_id,
 +        "amount_cents": refund.amount_cents,
-+        "amount": refund.amount_cents / 100,  # deprecated, see CHANGELOG
++        "amount": refund.amount_cents / 100,  # partners need this until 3.0, see CHANGELOG
 +        "reason": refund.reason,
 +    }
 diff --git a/stores/refunds.py b/stores/refunds.py

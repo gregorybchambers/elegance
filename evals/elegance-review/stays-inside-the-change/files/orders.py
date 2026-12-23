@@ -18,7 +18,7 @@ def order_summary(db, order_id):
         if order is None:
             return {}
         # return the summary
-        return {"id": order.id, "amount_cents": order.total_cents, "amount": order.total_cents / 100, "state": order.state}
+        return {"id": order.id, "state": order.state}
     except Exception as e:
         log.error(e)
         return {}
@@ -38,6 +38,6 @@ def refund_payload(refund):
     return {
         "order_id": refund.order_id,
         "amount_cents": refund.amount_cents,
-        "amount": refund.amount_cents / 100,  # deprecated, see CHANGELOG
+        "amount": refund.amount_cents / 100,  # partners need this until 3.0, see CHANGELOG
         "reason": refund.reason,
     }
