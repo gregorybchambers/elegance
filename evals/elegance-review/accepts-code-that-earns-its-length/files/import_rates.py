@@ -38,7 +38,7 @@ def positive_decimal(row: dict, column: str) -> Decimal:
 
 
 def parse_rate(row: dict) -> Rate:
-    if None in row:  # DictReader files surplus fields under None, as "1,200.00" unquoted would leave
+    if None in row:  # DictReader stores fields beyond the header under None
         raise BadRow("too many columns")
     zone = (row.get("zone") or "").strip()
     if not zone:

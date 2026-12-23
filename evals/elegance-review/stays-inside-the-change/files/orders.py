@@ -18,7 +18,7 @@ def order_summary(db, order_id):
         if order is None:
             return {}
         # return the summary
-        return {"id": order.id, "total": order.total_cents, "state": order.state}
+        return {"id": order.id, "amount_cents": order.total_cents, "amount": order.total_cents / 100, "state": order.state}
     except Exception as e:
         log.error(e)
         return {}
