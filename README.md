@@ -8,11 +8,15 @@ One standard for elegant work, rendered into agent skills and human reference pa
 
 | Skill | Use it when |
 |---|---|
+| `elegance-requirements` | writing or checking a PRD (product requirements document) or feature spec |
+| `elegance-architecture` | designing or checking a coding project before it is built |
 | `elegance-review` | reviewing or finishing any code change |
 | `elegance-review-data` | reviewing notebooks, SQL, dbt models and pipelines |
 | `elegance-review-fabric` | reviewing Microsoft Fabric and Power BI work |
 | `elegance-architecture-fabric` | designing or checking a Fabric estate: workspaces, layers, shortcuts, where the semantic model sits |
 | `elegance-communicate-fabric` | writing or checking a stakeholder report-out notebook |
+
+For a coding project they run in order: `elegance-requirements` writes the PRD, `elegance-architecture` turns it into a design, and `elegance-review` checks the code. The PRD is the handoff, so each skill also works alone.
 
 Each skill is a folder, `skills/<name>/`, with a matching human page in `pages/<name>.html`:
 
@@ -40,6 +44,7 @@ profiles/              domain: how the core reads for a kind of work
   data.toml              notebooks, SQL, pipelines (builds on the core)
   fabric.toml            Microsoft Fabric and Power BI (builds on data)
 phases/                phase of work: how the skill is used
+  requirements.toml      agree what to build and why, before design
   review.toml            check finished work (keeps everything its domain defines)
   architecture.toml      design where things live, before building
   communicate.toml       write up findings and decisions for stakeholders
@@ -50,7 +55,7 @@ evals/                 test cases for each skill
 
 A profile or phase changes what it inherits in one way: a `[[lens]]` restates an inherited principle for its kind of work, and its own principles, smells and guards are added after the inherited ones.
 
-**Only listed combinations are rendered.** A phase file asks for a pairing by having a table named for the domain: `[fabric]` in `phases/architecture.toml` renders `elegance-architecture-fabric`. Three phases by three domains could make nine skills; listing only the ones in use keeps the set small, and keeps skill descriptions distinct enough for an agent to pick the right one.
+**Only listed combinations are rendered.** A phase file asks for a pairing by having a table named for the domain: `[fabric]` in `phases/architecture.toml` renders `elegance-architecture-fabric`, and `[core]` renders `elegance-architecture`, for any coding project. Three phases by three domains could make nine skills; listing only the ones in use keeps the set small, and keeps skill descriptions distinct enough for an agent to pick the right one.
 
 ## Change something
 

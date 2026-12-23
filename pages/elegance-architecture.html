@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elegant programming: architecture standard</title>
+<meta name="claude:search" content="A reference page applying the elegant programming principles to software architecture: the smallest design that meets a PRD, with deep modules and their interfaces, one home for each fact, boundaries with outside systems, decisions with the option rejected, and what is left out on purpose, each with a before and after design and a question an architect can ask. Styled like an engineering datasheet in purple; also known as a software design guide, system design template or architecture review rubric.">
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;600&family=JetBrains+Mono&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#0b0b0f,#e8ebf5);--soft:light-dark(#4a4f60,#a9b0c6);--zone:light-dark(#eef2ff,#141a2e);--rule:light-dark(#d5dbef,#262e4a);--cobalt:#7a3fa0;--bad:light-dark(#b42318,#ff8a7a);--good:light-dark(#0b6b3a,#6fdc9f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.08;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:18px}
+h3{font-size:22px}
+p{margin:0 0 12px;max-width:68ch}
+code,pre{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;font-variant-ligatures:none}
+pre{margin:0;padding:14px 16px;overflow-x:auto;background:var(--bg);border:1px solid var(--rule);border-radius:6px}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+header{background:var(--cobalt);color:#fff}
+header .band{padding-block:clamp(32px,5vw,72px)}
+.lede{font-size:clamp(19px,2.2vw,24px);line-height:1.4;max-width:34ch;margin-top:18px}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.rules p{color:#dfe6ff}
+.rules strong{color:#fff}
+.qs{background:#fff;color:#0b0b0f;border-radius:8px;padding:20px 22px;margin:0;list-style:none;counter-reset:q}
+.qs li{counter-increment:q;display:grid;grid-template-columns:2em minmax(0,1fr);padding:9px 0;border-top:1px solid #e3e8f7}
+.qs li:first-child{border-top:0}
+.qs li::before{content:counter(q);font:600 15px "Space Grotesk",sans-serif;color:var(--cobalt)}
+.qs a{text-decoration:none}
+.qs a:hover{text-decoration:underline}
+.qs small{display:block;color:#5a6075;font-size:13.5px}
+.hero-ex{display:grid;gap:10px;margin-top:22px}.hero-ex pre{background:color-mix(in srgb,var(--cobalt) 45%,#000);border-color:color-mix(in srgb,var(--cobalt) 60%,#fff);color:#eef3ff}.hero-ex .label{color:#cfd9ff}
+.qs-title{font:600 15px "Space Grotesk",sans-serif;margin:0 0 8px}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--rule)}
+nav .scroll{display:flex;gap:6px;padding:8px max(5vw,16px)}
+nav a{flex:none;padding:10px 12px;border-radius:6px;text-decoration:none;font-size:14.5px;color:var(--soft)}
+nav a:hover,nav a:focus-visible{background:var(--zone);color:var(--ink)}
+.scroll{overflow-x:auto}
+section.p{border-top:1px solid var(--rule)}
+section.p:nth-child(even){background:var(--zone)}
+.ph{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,44px)}
+.num{font:600 15px "Space Grotesk",sans-serif;color:var(--cobalt)}
+:root[data-theme=dark] .num{color:#7f9bff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .num{color:#7f9bff}}
+.statement{font-size:19px;font-weight:600;margin-top:10px}
+.why{color:var(--soft)}
+.origin{font-size:14px;color:var(--soft);border-left:3px solid var(--rule);padding-left:12px;margin-top:14px}
+.ask{margin-top:16px;font-family:"Space Grotesk",sans-serif;font-size:18px}
+.ask span{color:var(--soft);font-size:14px;display:block;font-family:Inter,sans-serif}
+.pair{display:grid;gap:12px}
+.label{font-size:13.5px;font-weight:600;margin-bottom:6px}
+.label.b{color:var(--bad)}.label.a{color:var(--good)}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font:600 14px "Space Grotesk",sans-serif;color:var(--soft)}
+.guards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;padding:0;margin:0;list-style:none}
+.layers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}.layer{background:var(--zone);padding:18px 20px;border-radius:8px}.layer h3{margin-bottom:8px}.layer ul{margin:0;padding-left:18px}.layer li{margin:6px 0}
+.guards li{background:var(--zone);padding:16px 18px;border-radius:8px}
+footer{background:var(--cobalt);color:#dfe6ff;font-size:15px}
+footer code{color:#fff}
+@media(max-width:820px){.hero,.ph{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){nav{position:static}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header><div class="band"><div class="wrap hero">
+  <div>
+    <h1 id="title"></h1>
+    <p class="lede" id="definition"></p>
+    <div class="rules">
+      <p><strong>Tiebreaker.</strong> <span id="tiebreaker"></span></p>
+      <p><strong>Delight.</strong> <span id="delight"></span></p>
+    </div>
+    <div class="hero-ex" id="hero-ex"></div>
+  </div>
+  <div>
+    <p class="qs-title" style="color:#fff"><span id="count"></span> questions to ask</p>
+    <ol class="qs" id="questions"></ol>
+  </div>
+</div></div></header>
+
+<nav aria-label="Sections"><div class="scroll" id="toc"></div></nav>
+
+<main id="principles"></main>
+
+<section class="band" id="layers" hidden style="border-top:1px solid var(--rule)"><div class="wrap">
+  <h2>Each layer has one job</h2>
+  <div class="layers" id="layer-list"></div>
+</div></section>
+
+<section class="band" id="smells" style="border-top:1px solid var(--rule)"><div class="wrap">
+  <h2>Smells point to a principle</h2>
+  <p class="why">Agents produce many of these by default, so look for them in your own fresh work first.</p>
+  <table class="stack"><thead><tr><th>Smell</th><th>How it shows up</th><th>Principle</th></tr></thead><tbody id="smell-rows"></tbody></table>
+</div></section>
+
+<section class="band" id="guards" style="background:var(--bg);border-top:1px solid var(--rule)"><div class="wrap">
+  <h2>Guards keep the advice honest</h2>
+  <ul class="guards" id="guard-list"></ul>
+</div></section>
+
+<section class="band" id="references" hidden style="border-top:1px solid var(--rule)"><div class="wrap">
+  <h2>Platform references</h2>
+  <ul id="reference-list"></ul>
+</div></section>
+
+<footer><div class="band"><div class="wrap">
+  <p>Version <span id="version"></span>. This page and the <code id="skill"></code> agent skill are both generated from <span id="sources"></span> by <code>build.py</code> in the <code>elegance</code> repository. Change the source, then rebuild both.</p>
+</div></div></footer>
+
+<script>
+{
+const data = {"version": "0.1.0", "title": "Elegant programming: architecture", "accent": "#7a3fa0", "search": "A reference page applying the elegant programming principles to software architecture: the smallest design that meets a PRD, with deep modules and their interfaces, one home for each fact, boundaries with outside systems, decisions with the option rejected, and what is left out on purpose, each with a before and after design and a question an architect can ask. Styled like an engineering datasheet in purple; also known as a software design guide, system design template or architecture review rubric.", "drift": "Agents designing software drift toward the diagram they have seen most often: a service for each noun, a queue between them, a cache in front, an interface with one implementation, and layers that pass the same record through three shapes. Each part looks responsible alone, and each one is something to deploy, monitor, version and explain for years. Meanwhile the questions that decide whether the design works go unasked: which part owns each fact, and what happens when an outside system is late or wrong.", "definition": "Elegance is the most problem solved with the fewest parts, arranged so the next reader enjoys learning them.", "tiebreaker": "When elegance and legibility pull apart, legibility wins. Shorter is better only when it is also clearer.", "delight": "The goal is the new developer's quiet \"of course\": the moment the list of parts makes the problem look simple. Every part carries weight, every boundary has a reason, and nothing makes anyone ask why it is there.", "style": {"spelling": "American English", "british": ["behaviour", "modelling", "modelled", "colour", "favour", "honour", "centre", "licence", "catalogue", "organis", "normalis", "standardis", "optimis", "summaris", "recognis", "analyse", "labelled", "travelled", "programme "], "allow": ["Locality of Behaviour"]}, "principle": [{"name": "Earn every part", "origin": "Fred Brooks, No Silver Bullet (1986): essential complexity comes from the problem; accidental complexity comes from how we chose to solve it.", "statement": "Every module, service, store, queue and dependency traces to a requirement or a constraint in the PRD.", "why": "A part is never only code: it is deployed, monitored, secured, upgraded and explained for as long as it exists.", "question": "If this part were gone, which requirement would fail?", "lang": "python", "before": "api-gateway -> visit-service -> message broker -> reminder-service\n            -> patient-service -> cache\n(one clinic, 40 visits a day, one developer)\n", "after": "one web app: visits, reminders\none database\none daily run of reminders\n", "base": "Every class, layer, option and file traces back to a real requirement."}, {"name": "Measure what answers a question", "origin": "Victor Basili and David Weiss, A Methodology for Collecting Valid Software Engineering Data (1984), the root of Goal-Question-Metric: state the goal, then the questions that show whether it is met, and only then the measures that answer them.", "statement": "Speed, load and uptime enter the design as numbers from the PRD, and a part added for one of them says which number it meets.", "why": "Without the number, every cache and replica looks prudent and none can be shown to be needed.", "question": "Which number in the PRD fails without this?", "lang": "python", "before": "Redis in front of the database, for performance.\n", "after": "40 visits a day, page target under 2 s: one indexed query meets it.\nNo cache.\n", "base": "Every test, metric, log and dashboard traces to a question, and every question to a goal someone holds."}, {"name": "Make modules deep", "origin": "John Ousterhout, A Philosophy of Software Design (2018): a deep module has a small interface (what callers must know) over a large implementation (what they are spared).", "statement": "Choose a few modules, each hiding a decision that could change (a vendor, a rule, a format) behind an interface you can write in a few lines.", "why": "Callers pay for the interface; the decision behind it is what they are spared. A module that hides nothing only adds a stop on the way.", "question": "What could change inside this module without any caller noticing?", "lang": "python", "before": "ReminderController -> ReminderService -> ReminderManager\n  -> MessageProvider (interface, one implementation) -> SmsClient\n", "after": "reminders.send_due(today) -> list[Failure]\nhides: who is due, the wording, the SMS vendor, retries\n", "base": "A unit should hide much more than it costs to learn. Pass-through wrappers hide nothing."}, {"name": "Keep concerns apart", "origin": "Rich Hickey, Simple Made Easy (2011): simple means not intertwined; easy means close at hand. They are different things.", "statement": "The rules of the business live in code that knows nothing of the web framework, the database or a vendor. Those call the rules, never the other way round.", "why": "Rules change with the business and tools change with the market. Tied together, each change risks the other.", "question": "Can the main rule be tested with plain values, with no server, database or network?", "lang": "python", "before": "POST /visits/cancel\n  reads the row, checks the cutoff, updates it, sends the text, returns HTML\n", "after": "can_cancel(visit, now) -> Allowed | TooLate      (plain values)\nthe route loads the visit, asks, saves, replies\n", "base": "A rule lives apart from the code that fetches its inputs and the code that shows, saves or sends its result, even when one function would be quicker to write."}, {"name": "Make illegal states unrepresentable", "origin": "Yaron Minsky, Effective ML (2010), and Alexis King, Parse, Don't Validate (2019): let the type or schema carry the rule (the invariant) so code never sees data that breaks it.", "statement": "Give each rule that must never break to the schema or a type (a unique index, a foreign key, a required column), and turn outside data into your own types once, where it enters.", "why": "Application checks miss the second program, the late-night script and two requests in the same instant. The database sees them all.", "question": "What stops two simultaneous requests, or a script, from breaking this rule?", "lang": "ts", "before": "if not visits.exists(room, start): visits.create(room, start)\n", "after": "unique index on visits (room, start) where canceled_at is null\n", "base": "Encode rules in types and schemas at the boundary, so defensive checks do not spread through the code."}, {"name": "Keep one source of truth", "origin": "Andy Hunt and Dave Thomas, The Pragmatic Programmer (1999), as DRY: every piece of knowledge has one authoritative home. It is about duplicated knowledge, not duplicated text.", "statement": "Every fact has one home, the only part allowed to change it. Others ask that home, or keep a copy that says where it came from and how old it may be.", "why": "Two writable copies will disagree, and then a person has to decide which one was right.", "question": "Which part owns this fact, and who else can write it?", "lang": "python", "before": "visits.patient_phone, reminders.phone and the records system's phone,\neach edited separately\n", "after": "Phone number: owned by the records system, read when a reminder is sent\n", "base": "Each fact lives in one place, and everything else derives from it."}, {"name": "Keep behavior local", "origin": "Carson Gross, Locality of Behaviour (2020; the essay keeps its British title): the behavior of a unit should be obvious from looking at that unit.", "statement": "Draw modules around what changes together, a feature or a business rule, rather than around technical layers.", "why": "When a routine change touches a controller, a service, a repository and a mapper in four folders, every change needs a tour.", "question": "Pick a likely change: how many parts does it touch?", "lang": "python", "before": "controllers/  services/  repositories/  mappers/\n", "after": "visits/  reminders/\n", "base": "A reader can understand a unit by reading it, without chasing registries, decorators or distant configuration."}, {"name": "Let names do the documenting", "origin": "Common practice, put sharply by Kevlin Henney and others: code says what; comments say why.", "statement": "Name parts with the PRD's words for what they do, and write down why each contested boundary falls where it does.", "why": "A developer who knows the PRD should be able to guess where a change goes. The code can show what the boundary is, but never why.", "question": "Could someone who read only the PRD guess what each part does from its name?", "lang": "python", "before": "core-engine, data-manager, common-utils\n", "after": "visits, reminders, records_import\n", "base": "Names explain what the code does. Comments are kept for why: a constraint, a trade-off, a surprise."}, {"name": "Grow from evidence", "origin": "YAGNI (\"you aren't gonna need it\") from Extreme Programming, and John Gall, Systemantics (1975): a complex system that works evolved from a simple system that worked.", "statement": "Start with one program and one database. Add a service, a queue, a cache or a plugin point when a requirement, a measured number or a second real case arrives, and say which would do it.", "why": "Joining two services back together is far harder than splitting one module that already has a clean interface.", "question": "Which requirement we have today breaks without this split?", "lang": "python", "before": "NotificationChannel plugins, so email and chat can be added later\n", "after": "Reminders go by text message.\nLeft out: other channels. Add one when over 5% of texts fail (today 1%).\n", "base": "Build the simple version that works now. Add generality when a second real case arrives, not before."}, {"name": "Prefer plain to clever", "origin": "Brian Kernighan, The Elements of Programming Style (1974): debugging is twice as hard as writing, so code written as cleverly as possible cannot be debugged. This is the tiebreaker in principle form.", "statement": "Prefer the language, database and hosting the team already runs. A new tool must do something a requirement needs and the current ones cannot.", "why": "A familiar tool's failures are already understood. A new one's are learned in production.", "question": "Could a new developer on this team draw this design after hearing it once?", "lang": "python", "before": "Event sourcing, with a projection for each screen\n", "after": "A visits table, with a canceled_at column\n", "base": "When a shorter version is harder to read, keep the longer one."}], "smell": [{"name": "A service for each noun", "sign": "separately deployed services that one team owns, that release together, or that cannot answer without calling each other", "principle": "Grow from evidence"}, {"name": "Queue between neighbors", "sign": "a broker or event bus linking parts that a function call or a scheduled run would serve", "principle": "Earn every part"}, {"name": "Interface with one implementation", "sign": "an abstract layer, factory or registry over a single vendor, database or channel, with no second one in the PRD", "principle": "Make modules deep"}, {"name": "Unmeasured performance part", "sign": "a cache, replica or autoscaler with no number it is there to meet", "principle": "Measure what answers a question"}, {"name": "Fact with two writers", "sign": "the same status, name or date stored in two places that are updated separately", "principle": "Keep one source of truth"}, {"name": "Happy-path boundary", "sign": "an outside feed, file or API with no word on what happens when it is late, malformed or down", "principle": "Make illegal states unrepresentable"}, {"name": "Requirement with no home", "sign": "a PRD requirement that no part claims and the design does not list as left out", "principle": "Earn every part"}], "guard": [{"text": "Meet every requirement that serves a goal or a constraint. The smallest design is the smallest one that works, so never drop one of these to save a part. A requirement that serves neither gets no part yet: list it under Left out on purpose, and ask its owner under Back to the PRD."}, {"text": "Recommend removing a part only after checking which requirement or constraint it serves. Keep a module that wraps an outside system: it is a true boundary, even with one implementation."}, {"text": "Do not settle the PRD's open questions yourself. State the assumption, and choose a design in which either answer is a small change."}, {"text": "Work with the stack, team and conventions you were given. When one costs the design something, say what."}, {"text": "Stop at decisions that are hard to change later: parts, interfaces, data and boundaries. Leave file layouts, class lists and full schemas to the person building it."}, {"text": "A small design that meets the PRD is a good result. Do not add parts to look complete, or findings to seem thorough."}], "sources": ["principles.toml", "phases/architecture.toml"], "layer": [], "reference": [], "phase": "architecture", "role": "Architect", "skill_description": "Use when designing or checking the architecture of a coding project before it is built: turning a PRD or requirements into modules, interfaces, data ownership and boundaries.", "steps": ["Read the PRD and list its goals, requirements, constraints and open questions, with the team and the systems that already exist. With no PRD, state the problem and the requirements you are assuming in a few lines first.", "Note what the PRD leaves a designer unable to decide: a requirement that serves no goal, two rules that conflict, a number a choice depends on. Take the assumption that is cheapest to reverse, and carry the question to the last part of the output.", "Draft the smallest design that meets every requirement with a goal or constraint behind it. Start from one deployable program and one database, and split only where a requirement, a constraint or a team boundary forces it. If you were handed an existing design to check, start at the next step.", "Ask each principle's question of the design. Each answer either confirms a part or removes it.", "Check every recommendation against the guards below, and drop any that breaks one.", "Write it up as described at the end."], "output": "A new design has these seven parts in this order. Aim for two pages, about 800 words: one line per row, with more only where a choice is contested.\n\n1. **The design in one paragraph**: what the parts are and how a typical request moves through them, in plain words.\n2. **Parts**: a table with columns Part \u00b7 Does \u00b7 Interface \u00b7 Hides \u00b7 Serves. Interface is the few calls or messages others use. Hides is the decision that can change without anyone else noticing. Serves lists requirement numbers, and every requirement that serves a goal or a constraint appears at least once.\n3. **Data**: a table with columns Fact \u00b7 Home \u00b7 Rule the schema enforces. Home is the one part, or outside system, that may change it.\n4. **Outside systems**: a table with columns System \u00b7 What crosses \u00b7 When it is late, wrong or down.\n5. **Decisions**: each real choice, the option taken, the option rejected, and why.\n6. **Left out on purpose**: parts not built, and the evidence that would justify adding each one.\n7. **Back to the PRD**: each gap or conflict you found, who can settle it, and what the design assumes until then. Write \"None\" if there are none.\n\nFor a review of an existing design, list findings most valuable first, each as `Part or boundary \u00b7 Principle`, then `Problem:` in one sentence and `Change:` the concrete move. Close with one line on the whole design: does its shape make the problem look simple, and if not, what single change would most help? If there are no findings, say so and give one sentence on why the design holds up.\n", "skill_name": "elegance-architecture"};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const code = s => `<pre><code>${esc(s.trim())}</code></pre>`;
+
+for (const key of ["title", "definition", "tiebreaker", "delight", "version"])
+  document.getElementById(key).textContent = data[key];
+document.getElementById("skill").textContent = data.skill_name;
+document.getElementById("count").textContent = data.principle.length;
+document.getElementById("sources").innerHTML = data.sources.map(s => `<code>${esc(s)}</code>`).join(" and ");
+
+const [first] = data.principle;
+document.getElementById("hero-ex").innerHTML =
+  `<div><div class="label">Before</div>${code(first.before)}</div><div><div class="label">After · ${esc(first.name).toLowerCase()}</div>${code(first.after)}</div>`;
+
+document.getElementById("questions").innerHTML = data.principle.map(p =>
+  `<li><a href="#${slug(p.name)}">${esc(p.question)}<small>${esc(p.name)}</small></a></li>`).join("");
+
+document.getElementById("toc").innerHTML = data.principle.map(p =>
+  `<a href="#${slug(p.name)}">${esc(p.name)}</a>`).join("") +
+  (data.layer.length ? `<a href="#layers">Layers</a>` : "") +
+  `<a href="#smells">Smells</a><a href="#guards">Guards</a>`;
+
+if (data.reference.length) {
+  document.getElementById("references").hidden = false;
+  document.getElementById("reference-list").innerHTML = data.reference.map(r =>
+    `<li><a href="${esc(r.url)}">${esc(r.title)}</a></li>`).join("");
+}
+
+if (data.layer.length) {
+  document.getElementById("layers").hidden = false;
+  document.getElementById("layer-list").innerHTML = data.layer.map(l =>
+    `<div class="layer"><h3>${esc(l.name)}</h3><p>${esc(l.holds)}</p><ul>${l.rules.map(r => `<li>${esc(r)}</li>`).join("")}</ul></div>`).join("");
+}
+
+document.getElementById("principles").innerHTML = data.principle.map((p, i) => `
+  <section class="p band" id="${slug(p.name)}"><div class="wrap ph">
+    <div>
+      <div class="num">Principle ${i + 1}</div>
+      <h3>${esc(p.name)}</h3>
+      <p class="statement">${esc(p.statement)}</p>
+      <p class="why">${esc(p.why)}</p>
+      ${p.base ? `<p class="origin">Builds on: ${esc(p.base)}</p>` : ""}
+      <p class="ask"><span>${esc(data.role)} asks</span>${esc(p.question)}</p>
+      <p class="origin">${esc(p.origin)}</p>
+    </div>
+    <div class="pair">
+      <div><div class="label b">Before</div>${code(p.before)}</div>
+      <div><div class="label a">After</div>${code(p.after)}</div>
+    </div>
+  </div></section>`).join("");
+
+document.getElementById("smell-rows").innerHTML = data.smell.map(s =>
+  `<tr><td><strong>${esc(s.name)}</strong></td><td>${esc(s.sign)}</td><td><a href="#${slug(s.principle)}">${esc(s.principle)}</a></td></tr>`).join("");
+
+document.getElementById("guard-list").innerHTML = data.guard.map(g => `<li>${esc(g.text)}</li>`).join("");
+}
+</script>
+</body>
+</html>
