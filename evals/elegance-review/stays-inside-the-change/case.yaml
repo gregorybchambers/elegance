@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: stays-inside-the-change
+expected_outcome: |
+  Finds the refund window written twice in different units (72 hours, 3 days) and the dry_run option nobody passes. Leaves alone the older order_summary code, the store class the house convention asks for, and the deprecated amount field partners still read.
+context:
+  scaffold_script: place-files.sh
