@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: flags-an-overbuilt-design
+expected_outcome: |
+  Recommends one application and one database, a direct call or scheduled job in place of Kafka, dropping the cache and the channel registry, one home for leaving dates, and a database rule for double lending. Notices that R5 is unanswered. Keeps the leaver import.
+context:
+  scaffold_script: place-files.sh

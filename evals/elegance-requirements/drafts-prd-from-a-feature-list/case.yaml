@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: drafts-prd-from-a-feature-list
+expected_outcome: |
+  Writes a short PRD that opens with the problem (loaner laptops lost, mostly when people leave), ties every requirement to a measured goal, asks who settles the retention conflict and the loan length, and leaves the requested mechanisms (mobile app, Slack bot, AI prediction) out or open with a reason. Invents no facts and designs nothing.
+context:
+  scaffold_script: place-files.sh

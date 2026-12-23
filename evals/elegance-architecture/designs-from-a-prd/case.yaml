@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: designs-from-a-prd
+expected_outcome: |
+  Proposes one Django app on PostgreSQL with a nightly job, a few modules with stated interfaces, a database rule against lending a laptop twice, and a plan for the night the HR file is missing or malformed. Sends R5 back as a requirement with no goal, leaves the retention period open, and lists what it left out.
+context:
+  scaffold_script: place-files.sh

@@ -1,13 +1,234 @@
-# Architecture phase: design (or check a design of) where data, models and reports live
-# before anything is built. It keeps its domain's layers, brings its own references,
-# smells and guards, and restates every principle for design decisions.
-# Each [domain] table asks build.py to render skills/elegance-architecture-<domain>.
+# Architecture phase: design (or check a design of) the parts and where they live, before
+# anything is built. For code, it takes a PRD (see requirements.toml) as its input.
+# It keeps its domain's layers and restates every principle for design decisions. Code and
+# Fabric draw different parts, so each domain brings its own steps, output, smells and guards.
+# Each [domain] table asks build.py to render skills/elegance-architecture[-domain].
 # Platform claims follow Microsoft Learn as checked on 2026-12-12; see the references.
 
 phase = "architecture"
 role = "Architect"
 keep = ["layer"]
 
+[core]
+accent = "#7a3fa0"
+skill_description = "Use when designing or checking the architecture of a coding project before it is built: turning a PRD or requirements into modules, interfaces, data ownership and boundaries."
+search = "A reference page applying the elegant programming principles to software architecture: the smallest design that meets a PRD, with deep modules and their interfaces, one home for each fact, boundaries with outside systems, decisions with the option rejected, and what is left out on purpose, each with a before and after design and a question an architect can ask. Styled like an engineering datasheet in purple; also known as a software design guide, system design template or architecture review rubric."
+definition = "Elegance is the most problem solved with the fewest parts, arranged so the next reader enjoys learning them."
+delight = "The goal is the new developer's quiet \"of course\": the moment the list of parts makes the problem look simple. Every part carries weight, every boundary has a reason, and nothing makes anyone ask why it is there."
+drift = "Agents designing software drift toward the diagram they have seen most often: a service for each noun, a queue between them, a cache in front, an interface with one implementation, and layers that pass the same record through three shapes. Each part looks responsible alone, and each one is something to deploy, monitor, version and explain for years. Meanwhile the questions that decide whether the design works go unasked: which part owns each fact, and what happens when an outside system is late or wrong."
+
+steps = [
+  "Read the PRD and list its goals, requirements, constraints and open questions, with the team and the systems that already exist. With no PRD, state the problem and the requirements you are assuming in a few lines first.",
+  "Note what the PRD leaves a designer unable to decide: a requirement that serves no goal, two rules that conflict, a number a choice depends on. Take the assumption that is cheapest to reverse, and carry the question to the last part of the output.",
+  "Draft the smallest design that meets every requirement with a goal or constraint behind it. Start from one deployable program and one database, and split only where a requirement, a constraint or a team boundary forces it. If you were handed an existing design to check, start at the next step.",
+  "Ask each principle's question of the design. Each answer either confirms a part or removes it.",
+  "Check every recommendation against the guards below, and drop any that breaks one.",
+  "Write it up as described at the end.",
+]
+
+output = '''
+A new design has these seven parts in this order. Aim for two pages, about 800 words: one line per row, with more only where a choice is contested.
+
+1. **The design in one paragraph**: what the parts are and how a typical request moves through them, in plain words.
+2. **Parts**: a table with columns Part · Does · Interface · Hides · Serves. Interface is the few calls or messages others use. Hides is the decision that can change without anyone else noticing. Serves lists requirement numbers, and every requirement that serves a goal or a constraint appears at least once.
+3. **Data**: a table with columns Fact · Home · Rule the schema enforces. Home is the one part, or outside system, that may change it.
+4. **Outside systems**: a table with columns System · What crosses · When it is late, wrong or down.
+5. **Decisions**: each real choice, the option taken, the option rejected, and why.
+6. **Left out on purpose**: parts not built, and the evidence that would justify adding each one.
+7. **Back to the PRD**: each gap or conflict you found, who can settle it, and what the design assumes until then. Write "None" if there are none.
+
+For a review of an existing design, list findings most valuable first, each as `Part or boundary · Principle`, then `Problem:` in one sentence and `Change:` the concrete move. Close with one line on the whole design: does its shape make the problem look simple, and if not, what single change would most help? If there are no findings, say so and give one sentence on why the design holds up.
+'''
+
+[[core.lens]]
+principle = "Earn every part"
+statement = "Every module, service, store, queue and dependency traces to a requirement or a constraint in the PRD."
+why = "A part is never only code: it is deployed, monitored, secured, upgraded and explained for as long as it exists."
+question = "If this part were gone, which requirement would fail?"
+before = '''
+api-gateway -> visit-service -> message broker -> reminder-service
+            -> patient-service -> cache
+(one clinic, 40 visits a day, one developer)
+'''
+after = '''
+one web app: visits, reminders
+one database
+one daily run of reminders
+'''
+
+[[core.lens]]
+principle = "Measure what answers a question"
+statement = "Speed, load and uptime enter the design as numbers from the PRD, and a part added for one of them says which number it meets."
+why = "Without the number, every cache and replica looks prudent and none can be shown to be needed."
+question = "Which number in the PRD fails without this?"
+before = '''
+Redis in front of the database, for performance.
+'''
+after = '''
+40 visits a day, page target under 2 s: one indexed query meets it.
+No cache.
+'''
+
+[[core.lens]]
+principle = "Make modules deep"
+statement = "Choose a few modules, each hiding a decision that could change (a vendor, a rule, a format) behind an interface you can write in a few lines."
+why = "Callers pay for the interface; the decision behind it is what they are spared. A module that hides nothing only adds a stop on the way."
+question = "What could change inside this module without any caller noticing?"
+before = '''
+ReminderController -> ReminderService -> ReminderManager
+  -> MessageProvider (interface, one implementation) -> SmsClient
+'''
+after = '''
+reminders.send_due(today) -> list[Failure]
+hides: who is due, the wording, the SMS vendor, retries
+'''
+
+[[core.lens]]
+principle = "Keep concerns apart"
+statement = "The rules of the business live in code that knows nothing of the web framework, the database or a vendor. Those call the rules, never the other way round."
+why = "Rules change with the business and tools change with the market. Tied together, each change risks the other."
+question = "Can the main rule be tested with plain values, with no server, database or network?"
+before = '''
+POST /visits/cancel
+  reads the row, checks the cutoff, updates it, sends the text, returns HTML
+'''
+after = '''
+can_cancel(visit, now) -> Allowed | TooLate      (plain values)
+the route loads the visit, asks, saves, replies
+'''
+
+[[core.lens]]
+principle = "Make illegal states unrepresentable"
+statement = "Give each rule that must never break to the schema or a type (a unique index, a foreign key, a required column), and turn outside data into your own types once, where it enters."
+why = "Application checks miss the second program, the late-night script and two requests in the same instant. The database sees them all."
+question = "What stops two simultaneous requests, or a script, from breaking this rule?"
+before = '''
+if not visits.exists(room, start): visits.create(room, start)
+'''
+after = '''
+unique index on visits (room, start) where canceled_at is null
+'''
+
+[[core.lens]]
+principle = "Keep one source of truth"
+statement = "Every fact has one home, the only part allowed to change it. Others ask that home, or keep a copy that says where it came from and how old it may be."
+why = "Two writable copies will disagree, and then a person has to decide which one was right."
+question = "Which part owns this fact, and who else can write it?"
+before = '''
+visits.patient_phone, reminders.phone and the records system's phone,
+each edited separately
+'''
+after = '''
+Phone number: owned by the records system, read when a reminder is sent
+'''
+
+[[core.lens]]
+principle = "Keep behavior local"
+statement = "Draw modules around what changes together, a feature or a business rule, rather than around technical layers."
+why = "When a routine change touches a controller, a service, a repository and a mapper in four folders, every change needs a tour."
+question = "Pick a likely change: how many parts does it touch?"
+before = '''
+controllers/  services/  repositories/  mappers/
+'''
+after = '''
+visits/  reminders/
+'''
+
+[[core.lens]]
+principle = "Let names do the documenting"
+statement = "Name parts with the PRD's words for what they do, and write down why each contested boundary falls where it does."
+why = "A developer who knows the PRD should be able to guess where a change goes. The code can show what the boundary is, but never why."
+question = "Could someone who read only the PRD guess what each part does from its name?"
+before = '''
+core-engine, data-manager, common-utils
+'''
+after = '''
+visits, reminders, records_import
+'''
+
+[[core.lens]]
+principle = "Grow from evidence"
+statement = "Start with one program and one database. Add a service, a queue, a cache or a plugin point when a requirement, a measured number or a second real case arrives, and say which would do it."
+why = "Joining two services back together is far harder than splitting one module that already has a clean interface."
+question = "Which requirement we have today breaks without this split?"
+before = '''
+NotificationChannel plugins, so email and chat can be added later
+'''
+after = '''
+Reminders go by text message.
+Left out: other channels. Add one when over 5% of texts fail (today 1%).
+'''
+
+[[core.lens]]
+principle = "Prefer plain to clever"
+statement = "Prefer the language, database and hosting the team already runs. A new tool must do something a requirement needs and the current ones cannot."
+why = "A familiar tool's failures are already understood. A new one's are learned in production."
+question = "Could a new developer on this team draw this design after hearing it once?"
+before = '''
+Event sourcing, with a projection for each screen
+'''
+after = '''
+A visits table, with a canceled_at column
+'''
+
+[[core.smell]]
+name = "A service for each noun"
+sign = "separately deployed services that one team owns, that release together, or that cannot answer without calling each other"
+principle = "Grow from evidence"
+
+[[core.smell]]
+name = "Queue between neighbors"
+sign = "a broker or event bus linking parts that a function call or a scheduled run would serve"
+principle = "Earn every part"
+
+[[core.smell]]
+name = "Interface with one implementation"
+sign = "an abstract layer, factory or registry over a single vendor, database or channel, with no second one in the PRD"
+principle = "Make modules deep"
+
+[[core.smell]]
+name = "Unmeasured performance part"
+sign = "a cache, replica or autoscaler with no number it is there to meet"
+principle = "Measure what answers a question"
+
+[[core.smell]]
+name = "Fact with two writers"
+sign = "the same status, name or date stored in two places that are updated separately"
+principle = "Keep one source of truth"
+
+[[core.smell]]
+name = "Happy-path boundary"
+sign = "an outside feed, file or API with no word on what happens when it is late, malformed or down"
+principle = "Make illegal states unrepresentable"
+
+[[core.smell]]
+name = "Requirement with no home"
+sign = "a PRD requirement that no part claims and the design does not list as left out"
+principle = "Earn every part"
+
+[[core.guard]]
+text = "Meet every requirement that serves a goal or a constraint. The smallest design is the smallest one that works, so never drop one of these to save a part. A requirement that serves neither gets no part yet: list it under Left out on purpose, and ask its owner under Back to the PRD."
+
+[[core.guard]]
+text = "Recommend removing a part only after checking which requirement or constraint it serves. Keep a module that wraps an outside system: it is a true boundary, even with one implementation."
+
+[[core.guard]]
+text = "Do not settle the PRD's open questions yourself. State the assumption, and choose a design in which either answer is a small change."
+
+[[core.guard]]
+text = "Work with the stack, team and conventions you were given. When one costs the design something, say what."
+
+[[core.guard]]
+text = "Stop at decisions that are hard to change later: parts, interfaces, data and boundaries. Leave file layouts, class lists and full schemas to the person building it."
+
+[[core.guard]]
+text = "A small design that meets the PRD is a good result. Do not add parts to look complete, or findings to seem thorough."
+
+[fabric]
+accent = "#3d4fb8"
+skill_description = "Use when designing or checking a Microsoft Fabric estate: workspaces, medallion lakehouses or warehouses, shortcuts, where the semantic model sits, access paths and dev-to-prod stages."
+search = "A reference page applying the elegant programming principles to Microsoft Fabric architecture: workspace boundaries, medallion layers in lakehouses and warehouses, shortcuts, shared Direct Lake semantic models, access paths and development stages, each with a before and after layout and a question an architect can ask. Styled like an engineering datasheet in indigo; also known as a Fabric architecture guide, workspace design standard or medallion design rubric."
+drift = "Agents designing Fabric solutions drift toward completeness: a workspace for every layer and every team, a semantic model for every report, a copy of each table so each engine has its own, row-level security in the model while users can still reach the lakehouse, and a metadata-driven framework before the second source exists. Each part looks responsible alone, and each one adds roles, groups, Git connections and deployment rules that someone must run for years. Draw a boundary only where security, ownership, release stage, capacity or region actually differ."
 delight = "The goal is the newcomer's quiet \"of course\": the moment the list of workspaces and the path data takes make the platform look simple. Every item carries weight, every boundary has a reason, and nothing makes anyone ask why it is there."
 
 steps = [
@@ -29,59 +250,6 @@ For a new design, in this order, short enough to read in five minutes: one line 
 
 For a review of an existing design, list findings most valuable first, each as `Item or boundary · Principle`, then `Problem:` in one sentence and `Change:` the concrete move. Close with one line on the whole design: does its shape make the platform look simple, and if not, what single change would most help? If there are no findings, say so and give one sentence on why the design holds up.
 '''
-
-[[smell]]
-name = "Boundaries without a reason"
-sign = "workspaces split by layer or item type although the same people build, own and see all of them"
-principle = "Earn every part"
-
-[[smell]]
-name = "A model per report"
-sign = "a new semantic model, or a new copy of the data, for each report instead of reports on a shared model"
-principle = "Make modules deep"
-
-[[smell]]
-name = "Copies instead of shortcuts"
-sign = "pipelines that copy a table from another lakehouse, workspace or cloud store only so it can be read here"
-principle = "Keep one source of truth"
-
-[[smell]]
-name = "Rules a side door can skip"
-sign = "row-level security only in the semantic model while users can also query the lakehouse or SQL analytics endpoint"
-principle = "Make illegal states unrepresentable"
-
-[[smell]]
-name = "Workspaces named for the org chart"
-sign = "a workspace per department that mixes unrelated subjects, instead of one per business activity or subject"
-principle = "Keep behavior local"
-
-[[smell]]
-name = "One stage for everything"
-sign = "authors develop in the same workspace consumers read from, with no test or development stage"
-principle = "Keep concerns apart"
-
-[[smell]]
-name = "Framework before the second source"
-sign = "a metadata-driven ingestion framework, control tables or a custom orchestration layer for one or two sources"
-principle = "Grow from evidence"
-
-[[guard]]
-text = "Recommend a split only together with the boundary it serves (security, ownership, release stage, capacity or region), and name its cost: more workspaces, groups, Git connections and deployment rules to run."
-
-[[guard]]
-text = "Work within the constraints you were given (tenant settings, capacity, region, licensing, team structure). When one costs the design something, say what, rather than designing around it silently."
-
-[[guard]]
-text = "Ground every platform claim in official documentation, name the page, and say when a feature is in preview."
-
-[[guard]]
-text = "A small design that serves its users is a good result. Do not add layers, workspaces or stages to look complete."
-
-[fabric]
-accent = "#3d4fb8"
-skill_description = "Use when designing or checking a Microsoft Fabric estate: workspaces, medallion lakehouses or warehouses, shortcuts, where the semantic model sits, access paths and dev-to-prod stages."
-search = "A reference page applying the elegant programming principles to Microsoft Fabric architecture: workspace boundaries, medallion layers in lakehouses and warehouses, shortcuts, shared Direct Lake semantic models, access paths and development stages, each with a before and after layout and a question an architect can ask. Styled like an engineering datasheet in indigo; also known as a Fabric architecture guide, workspace design standard or medallion design rubric."
-drift = "Agents designing Fabric solutions drift toward completeness: a workspace for every layer and every team, a semantic model for every report, a copy of each table so each engine has its own, row-level security in the model while users can still reach the lakehouse, and a metadata-driven framework before the second source exists. Each part looks responsible alone, and each one adds roles, groups, Git connections and deployment rules that someone must run for years. Draw a boundary only where security, ownership, release stage, capacity or region actually differ."
 
 [[fabric.lens]]
 principle = "Earn every part"
@@ -263,6 +431,53 @@ question = "Does any model, report, notebook or user path read bronze or silver 
 principle = "Fail loudly, not slowly"
 statement = "Choose Direct Lake on OneLake for new semantic models, with Delta tables underneath and no SQL views or SQL endpoint security in the serving path, so problems surface as errors instead of a silent fall back to DirectQuery."
 question = "If a query in this design could not be served from memory, would it fail visibly or quietly get slow?"
+
+[[fabric.smell]]
+name = "Boundaries without a reason"
+sign = "workspaces split by layer or item type although the same people build, own and see all of them"
+principle = "Earn every part"
+
+[[fabric.smell]]
+name = "A model per report"
+sign = "a new semantic model, or a new copy of the data, for each report instead of reports on a shared model"
+principle = "Make modules deep"
+
+[[fabric.smell]]
+name = "Copies instead of shortcuts"
+sign = "pipelines that copy a table from another lakehouse, workspace or cloud store only so it can be read here"
+principle = "Keep one source of truth"
+
+[[fabric.smell]]
+name = "Rules a side door can skip"
+sign = "row-level security only in the semantic model while users can also query the lakehouse or SQL analytics endpoint"
+principle = "Make illegal states unrepresentable"
+
+[[fabric.smell]]
+name = "Workspaces named for the org chart"
+sign = "a workspace per department that mixes unrelated subjects, instead of one per business activity or subject"
+principle = "Keep behavior local"
+
+[[fabric.smell]]
+name = "One stage for everything"
+sign = "authors develop in the same workspace consumers read from, with no test or development stage"
+principle = "Keep concerns apart"
+
+[[fabric.smell]]
+name = "Framework before the second source"
+sign = "a metadata-driven ingestion framework, control tables or a custom orchestration layer for one or two sources"
+principle = "Grow from evidence"
+
+[[fabric.guard]]
+text = "Recommend a split only together with the boundary it serves (security, ownership, release stage, capacity or region), and name its cost: more workspaces, groups, Git connections and deployment rules to run."
+
+[[fabric.guard]]
+text = "Work within the constraints you were given (tenant settings, capacity, region, licensing, team structure). When one costs the design something, say what, rather than designing around it silently."
+
+[[fabric.guard]]
+text = "Ground every platform claim in official documentation, name the page, and say when a feature is in preview."
+
+[[fabric.guard]]
+text = "A small design that serves its users is a good result. Do not add layers, workspaces or stages to look complete."
 
 [[fabric.guard]]
 text = "Keep a Direct Lake semantic model in the same region as the lakehouse or warehouse it reads; a model in another region is not supported."

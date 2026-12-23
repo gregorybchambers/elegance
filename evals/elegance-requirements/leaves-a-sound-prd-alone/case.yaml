@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: leaves-a-sound-prd-alone
+expected_outcome: |
+  Reports no findings, or at most small optional remarks, and says why the PRD holds up.
+context:
+  scaffold_script: place-files.sh
