@@ -81,9 +81,9 @@ data = fetch_json(url)
 [[principle]]
 name = "Keep concerns apart"
 origin = "Rich Hickey, Simple Made Easy (2011): simple means not intertwined; easy means close at hand. They are different things."
-statement = "Fetching, deciding and presenting live in separate places, even when one function would be quicker to write."
+statement = "A rule lives apart from the code that fetches its inputs and the code that shows, saves or sends its result, even when one function would be quicker to write."
 why = "Intertwined concerns cannot be changed, tested or reused one at a time."
-question = "Can I change one concern here without touching another?"
+question = "Can I test each decision here without fetching or sending anything?"
 lang = "python"
 before = '''
 def monthly_report(month):

@@ -41,9 +41,9 @@ A unit should hide much more than it costs to learn. Pass-through wrappers hide 
 Ask: *Does this interface spare its callers more than it asks of them?*
 
 ### Keep concerns apart
-Fetching, deciding and presenting live in separate places, even when one function would be quicker to write. Intertwined concerns cannot be changed, tested or reused one at a time.
+A rule lives apart from the code that fetches its inputs and the code that shows, saves or sends its result, even when one function would be quicker to write. Intertwined concerns cannot be changed, tested or reused one at a time.
 
-Ask: *Can I change one concern here without touching another?*
+Ask: *Can I test each decision here without fetching or sending anything?*
 
 ### Make illegal states unrepresentable
 Encode rules in types and schemas at the boundary, so defensive checks do not spread through the code. A check repeated in ten places is a rule stated ten times, and one of them will drift.
