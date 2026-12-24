@@ -96,7 +96,7 @@ The version in `principles.toml` matches the Git tag (`v0.1.0`). Consumers can p
 
 ## License
 
-Copyright 2026 gregorybchambers.
+Copyright 2026 Gregory B. Chambers.
 
 - **Code** is under [Apache 2.0](LICENSE): `build.py`, `templates/`, `evals/` and `.github/`.
-- **Text** is under [CC BY 4.0](LICENSE-CC-BY-4.0): everything else, including the principles, `profiles/`, `phases/`, `skills/` and `pages/`. If you share it or a version of it, credit gregorybchambers, link to this repository and the license, and say what you changed.
+- **Text** is under [CC BY 4.0](LICENSE-CC-BY-4.0): everything else, including the principles, `profiles/`, `phases/`, `skills/` and `pages/`. If you share it or a version of it, credit Gregory B. Chambers, link to this repository and the license, and say what you changed.
