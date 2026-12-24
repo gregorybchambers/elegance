@@ -1,8 +1,10 @@
 # Elegance
 
-One standard for elegant work, rendered into agent skills and human reference pages.
-
 > Elegance is the most problem solved with the least mechanism, written so the next reader enjoys reading it. When elegance and legibility pull apart, legibility wins.
+
+Code written by agents tends to arrive with extras: checks for states that cannot happen, layers that forward one call, options nobody asked for. Each looks harmless alone, but together they bury the problem the code solves, and a person still has to read it all.
+
+This repository is a standard for keeping that from happening. It is a short set of principles, each with a question to ask of the work, such as "If I delete this, which requirement breaks?" The principles are written once and rendered twice: as skills that agents follow and as pages that people read. They cover work from requirements through design, code review and reporting to stakeholders, with versions for data engineering and Microsoft Fabric.
 
 ## What it renders
 
