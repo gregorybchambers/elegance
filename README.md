@@ -93,3 +93,10 @@ Each folder in `evals/<skill>/` is one test case in the layout `claude plugin ev
 ## Versions
 
 The version in `principles.toml` matches the Git tag (`v0.1.0`). Consumers can pin a tag and copy the skill folders they need.
+
+## License
+
+Copyright 2026 gregorybchambers.
+
+- **Code** is under [Apache 2.0](LICENSE): `build.py`, `templates/`, `evals/` and `.github/`.
+- **Text** is under [CC BY 4.0](LICENSE-CC-BY-4.0): everything else, including the principles, `profiles/`, `phases/`, `skills/` and `pages/`. If you share it or a version of it, credit gregorybchambers, link to this repository and the license, and say what you changed.
