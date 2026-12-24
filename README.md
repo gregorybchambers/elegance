@@ -93,3 +93,7 @@ Each folder in `evals/<skill>/` is one test case in the layout `claude plugin ev
 ## Versions
 
 The version in `principles.toml` matches the Git tag (`v0.1.0`). Consumers can pin a tag and copy the skill folders they need.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
