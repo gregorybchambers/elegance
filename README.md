@@ -96,4 +96,4 @@ The version in `principles.toml` matches the Git tag (`v0.1.0`). Consumers can p
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+Copyright (c) 2026 gregorybchambers. Licensed under the GNU Affero General Public License, version 3 (AGPL-3.0). See [LICENSE](LICENSE).
