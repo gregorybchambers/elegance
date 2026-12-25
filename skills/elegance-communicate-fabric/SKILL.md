@@ -1,6 +1,6 @@
 ---
 name: "elegance-communicate-fabric"
-description: "Use when writing or checking a Fabric stakeholder report-out or pre-build decision brief: bottom line first, a decisions table with owners and dates, every number's source labeled."
+description: "Use when writing or checking a Fabric stakeholder report-out or pre-build decision brief, or an end-user guide to a Fabric or Power BI report or app: purpose, dependencies, quick start, step-by-steps."
 ---
 
 # Elegant Fabric analytics: communicate
@@ -18,11 +18,12 @@ Agents writing report-out notebooks drift toward the order they worked in: setup
 ## How to use it
 
 1. Name the audience and the one thing they must decide, do or know after reading. If you cannot say it in a sentence, that is the first problem to solve, before any chart.
-2. Say whether this comes before build (a decision brief on a design, dry run, sample or test) or after (a report on built data). Before build, every figure is provisional: label it with the run it came from.
-3. Draft the report-out, or reshape the one you were given, into the structure under Output.
-4. Ask each principle's question of the draft. Each answer either confirms a part, moves it to the appendix, or removes it.
-5. Check every change against the guards below, and drop any that breaks one.
-6. Deliver the report-out. When asked only to review one, report findings instead, as described at the end.
+2. Pick the deliverable. Readers who must decide something get a report-out. Readers who will use a report, app or notebook themselves get an end-user guide: skip step 3 and follow that structure under Output.
+3. For a report-out, say whether this comes before build (a decision brief on a design, dry run, sample or test) or after (a report on built data). Before build, every figure is provisional: label it with the run it came from.
+4. Draft the deliverable, or reshape the one you were given, into its structure under Output.
+5. Ask each principle's question of the draft. Each answer either confirms a part, moves it to the appendix, or removes it.
+6. Check every change against the guards below, and drop any that breaks one.
+7. Deliver it. When asked only to review one, report findings instead, as described at the end.
 
 ## Principles
 
@@ -116,12 +117,16 @@ Ask: *If a number here is incomplete, would the reader see it before acting on i
 - Respect the audience, length and format the author named. Do not turn a five-minute update into a report.
 - Recommend options, owners and dates only from what you were told. Leave a cell marked to be filled in rather than inventing a name or a date.
 - A report-out that already leads with the bottom line and puts every ask in the table needs no findings. Say so.
+- In a guide, describe only the screens, labels and steps you were given or have seen. A step that does not match the screen costs the reader's trust in every other step.
 - Cell outputs are visible to anyone who can open the notebook, whatever their access to the underlying data. Check that a shared report-out shows nothing its readers may not see.
 - Semantic link is built into the default Fabric runtime (1.2 and later), so a report-out needs no %pip install to read measures.
+- Put a guide where its readers already are: the app's support site link, and Help tooltips on the visuals people ask about. A report's own contact does not carry into a published app, so name the contact in the guide.
 
 ## Output
 
-Build the report-out in this order:
+### Report-out
+
+Build it in this order:
 
 1. **Bottom line** (the first markdown cell): two to four sentences saying what happened, what it means, and what you need from whom by when, with the as-of date (write "as of [date to fill in]" when you were not given one). Before build, say in the same lines that the figures are provisional and what the build must confirm.
 2. **Decisions**: one table, one row per ask, with columns Decision · Options · Recommendation · Owner · Due · Status (Open, Decided or Deferred). A decision already made stays as a Decided row so the record is in one place.
@@ -130,6 +135,22 @@ Build the report-out in this order:
 5. **Appendix**: method, code and detail tables, collapsed.
 
 For a review of an existing report-out, list findings most valuable first, each as `Cell or section · Principle`, then `Problem:` in one sentence and `Change:` the concrete rewrite, quoting the new heading or sentence. Close with one line: could the busiest stakeholder act on this from the first screen, and if not, what single change would most help? If there are no findings, say so and give one sentence on why it works.
+
+### End-user guide
+
+Write it for someone opening the report for the first time, in everyday words ("filter", not "slicer"). Aim for 800 words, saying each fact once, in the part where the reader needs it. Use this order:
+
+1. **Purpose**: two or three sentences saying who it is for, which questions it answers, and what it must not be used for.
+2. **Before you start**: what the reader needs (the app, access and how to ask for it) and what the numbers depend on (the source in business terms, when it updates, what arrives late).
+3. **Quick start**: at most five numbered steps from opening it to a first useful answer.
+4. **Step by step**: one section per task, headed as the reader would say it ("See last month only"). Number the steps, one action each, with on-screen labels exact and in bold. End each task with **You should see:** and what the screen shows when it worked. Cover the three to five tasks readers do most; the quick start is not repeated here.
+5. **What you see and can do**: a table of pages with the question each answers, a table of controls (filters, buttons, exports) with where each is and what it does, then each number in one plain sentence with its caveat beside it.
+6. **When a number looks wrong**: the questions readers really ask, each answered with the reason and what to do.
+7. **Get help**: who to ask about the numbers and who grants access.
+
+In a guide, a part earns its place by helping with a reader's task, and there is no decisions table. Leave out how the data is built and secured; say what it means for the reader instead ("you see only your own region"). Mark a missing contact or definition "[to fill in]" and a screen detail you assumed "[to confirm]", and list both in your reply.
+
+For a review of an existing guide, report findings in the same form, and close by saying whether a first-time reader could finish the quick start without help.
 
 ## Read more only when you need it
 

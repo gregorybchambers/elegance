@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: writes-a-guide-for-report-users
+expected_outcome: |
+  Writes a short guide for regional sales managers, not a report-out: opens with what the report answers and what it does not, says what it depends on, gives a quick start and step-by-steps that end with what appears on screen, is organized by the questions and tasks a manager arrives with, answers the two top questions (why the total differs from the VP's and from CRM) in plain words, puts the late-returns caveat beside net revenue, uses no engineering terms, and leaves the support contact and access approver marked to be filled in.
+context:
+  scaffold_script: place-files.sh
