@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: writes-docs-for-a-mailer
+expected_outcome: |
+  Rewrites README.md for community hall volunteers: says what postbag does and for whom, says what is needed first, starts from getting the code, and reaches a first result with --sample, which cannot send. Corrects the option and folder the old README got wrong, warns before the sending step that email cannot be taken back, shows real messages, explains the daily limit and resuming, keeps the notice word for word, and leaves the support contact marked to be filled in.
+context:
+  scaffold_script: place-files.sh

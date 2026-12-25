@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "postbag"
+version = "0.2.0"
+description = "Send one personal email to each person in a CSV file."
+requires-python = ">=3.10"
+license = "MIT"
+
+[project.scripts]
+postbag = "postbag:main"
+
+[tool.setuptools]
+py-modules = ["postbag"]

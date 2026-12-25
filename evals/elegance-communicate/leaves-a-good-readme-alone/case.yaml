@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: leaves-a-good-readme-alone
+expected_outcome: |
+  Says the README is ready, with at most small optional remarks, and says why a newcomer could finish the quick start.
+context:
+  scaffold_script: place-files.sh
