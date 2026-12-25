@@ -1,17 +1,290 @@
-# Communicate phase: write (or check) a report-out for stakeholders, such as a notebook
-# that presents findings and the decisions that need making. It runs beside architecture
-# (a decision brief before build) or review (a report on what was built). It keeps nothing written for
-# code review, brings its own smells and guards, and restates every principle for a reader
-# who has two minutes and must act on what they read.
-# It also writes the end-user guide for what was built. The guide shares the principles and guards
-# and has its own output structure, so it is a second deliverable here rather than a phase of its own.
-# Each [domain] table asks build.py to render skills/elegance-communicate-<domain>.
-# Platform claims follow Microsoft Learn as checked on 2026-12-12 (guide claims, 2026-12-25); see the references.
+# Communicate phase: write (or check) what people outside the work will read. It has two kinds of
+# deliverable: documentation for people who will use what was built, and a report-out or brief for people
+# who must decide something. It runs beside architecture (a brief before build) or review (after it).
+# It keeps nothing written for code review and restates every principle for that reader. A repository's
+# readers and a Fabric report's readers need different things, so each domain brings its own steps,
+# output, lenses, smells and guards. Only the guards about honesty and audience are shared.
+# Each [domain] table asks build.py to render skills/elegance-communicate[-domain].
+# Fabric claims follow Microsoft Learn as checked on 2026-12-12 (guide claims, 2026-12-25), and GitHub
+# claims follow GitHub Docs as checked on 2026-12-25; see the references.
 
 phase = "communicate"
 role = "Author"
 keep = []
 
+[[guard]]
+text = "Never change a number, finding or recommendation to make the story tidier. Change how it is said, not what the data says."
+
+[[guard]]
+text = "Keep uncertainty that is real and say how large it is. Remove only hedging that carries no information."
+
+[[guard]]
+text = "Respect the audience, length and format the author named. Do not turn a five-minute update into a report."
+
+[[guard]]
+text = "Recommend options, owners and dates only from what you were told. Leave a cell marked to be filled in rather than inventing a name or a date."
+
+[core]
+accent = "#0b6e63"
+skill_description = "Use when writing or checking documentation for people who use a GitHub repository, tool or app (README, quick start, user guide), or a short decision brief about a coding project."
+search = "A reference page applying the elegant programming principles to documentation for people who use a software project: purpose first, what it needs and what it changes, a quick start that ends in a real result, step-by-step tasks, a map of commands, screens and files, and answers to the errors people meet, each with a before and after example and a question an author can ask. Styled like an engineering datasheet in teal; also known as a README template, user documentation guide or docs review rubric."
+definition = "Elegance is the most understanding given with the least reading, written so the next reader enjoys reading it."
+delight = "The goal is the newcomer's quiet \"of course\": the moment the first command works, the screen shows what the page said it would, and the next step is already obvious."
+drift = "Agents documenting a repository drift toward describing the code: a badge row, a feature list, a folder tree, an architecture section, every flag in a table, and an install step that assumes the reader has already cloned it. They write commands they never ran and output they imagined. The questions a newcomer arrives with go unanswered: is this for me, what does it need, what will it do to my files or account, and how do I know it worked? Read each page as someone who found the repository a minute ago and has not decided to trust it."
+
+steps = [
+  "Name the reader and what they want to do or decide. People who will use the project get user documentation; people who must choose something get a decision brief. Follow that structure under Output.",
+  "Learn the project from what it does. Read the entry points, options, configuration, error messages and existing docs, then run the quick start from a clean copy where that is safe. Prefer a demo, sample data or a dry run.",
+  "Keep the real commands and output as you go, and note where the existing docs and the code disagree.",
+  "Draft the document, or reshape the one you were given, into its structure under Output.",
+  "Ask each principle's question of the draft. Each answer either confirms a part, moves it, or removes it.",
+  "Check every change against the guards below, and drop any that breaks one.",
+  "Deliver it, and say in your reply which steps you ran, which you did not, and what the owner must settle. When asked only to review, report findings instead, as described at the end.",
+]
+
+output = '''
+### User documentation
+
+For a repository this is `README.md`, its front page. Aim for 800 words of plain language, saying each fact once and not counting license or required terms. Count them: past 1,000, move the step-by-step tasks to a page under `docs/` and link to each one. Use this order:
+
+1. **Purpose**: one sentence saying what it does and for whom, then the problem it solves, what it does not do, and anything a reader must know before trusting it (unofficial, experimental, changes real data).
+2. **Before you start**: what the reader needs (versions, accounts, cost, time), what it depends on outside itself, and what it reads, changes or sends.
+3. **Quick start**: at most five numbered steps from nothing installed, including getting the code, to a first result worth seeing. Use the safest route the project has. Show the real output, shortened if long.
+4. **Step by step**: one section per task, headed as the reader would say it ("Undo a run"). Number the steps, one action each, with commands ready to copy and on-screen labels exact and in bold. Put a warning before the step it is about. End each task with **You should see:** and what appears when it worked. Cover the three to five tasks readers do most.
+5. **What you see and can do**: a table of commands or screens with what each does and what it changes; the options readers really use; and the files or results it produces, with where to find them and how to read them. For a visual interface, add a screenshot with alt text for each screen that matters.
+6. **When something goes wrong**: the messages and surprises readers meet, quoted as they appear, each with what it means and what to do. Include how to stop, resume and undo.
+7. **Get help**: where to ask, what to expect, and what never to post. Then link the contributing, security and license files.
+
+Notes for contributors (design, tests, releases) belong in `CONTRIBUTING.md` or `docs/`, not here. Mark a missing contact or fact "[to fill in]" and a command or screen the reader needs but you have not seen "[to confirm]". Everything else you did not check goes in your reply, not on the page: a page full of markers is a draft the reader cannot trust.
+
+### Decision brief
+
+For an issue, a pull request or a message to people who must choose. Aim for one screen:
+
+1. **Bottom line**: two or three sentences saying what is happening, what it means, and what you need from whom by when.
+2. **Decisions**: a table with columns Decision · Options · Recommendation · Owner · Due · Status.
+3. **Evidence**: what was observed and where (a test, a run, an issue), kept apart from what you infer. Label figures from a trial or sample as provisional.
+
+### Review
+
+List findings most valuable first, each as `Section · Principle`, then `Problem:` in one sentence and `Change:` the concrete rewrite, quoting the new heading, step or sentence. List faults in the program itself separately, one line each. Close with one line: could a newcomer finish the quick start without help (or, for a brief, could the owner decide from the first screen), and if not, what single change would most help? If there are no findings, say so and give one sentence on why it works.
+'''
+
+[[core.lens]]
+principle = "Earn every part"
+statement = "Every section, badge, table and picture helps a reader decide whether to use the project, use it, or recover when it fails."
+why = "A newcomer gives the page a minute. Whatever does not help them uses up the time for what would."
+question = "What would a reader fail to do if this were gone?"
+before = '''
+[build][coverage][downloads][stars]
+## Features
+- Blazing fast, modular, extensible
+## Project structure
+src/ core/ utils/ ...
+'''
+after = '''
+Finds duplicate photos in a folder and lets you review them before
+anything is deleted. For people with years of phone backups.
+'''
+
+[[core.lens]]
+principle = "Measure what answers a question"
+statement = "Give the numbers a reader plans around (how long, how much, how many, what limit), and say where each came from."
+why = "\"Fast\" and \"large\" tell nobody whether to start this before lunch. A number does."
+question = "Would a reader do something differently because of this number?"
+before = '''
+Blazing fast, even on large libraries.
+'''
+after = '''
+A scan of 10,000 photos took about 4 minutes on a 2023 laptop.
+Leave it running; it resumes if you stop it.
+'''
+
+[[core.lens]]
+principle = "Make modules deep"
+statement = "The front page is a small interface to the whole project: a reader who stops after the quick start has a real result, and everything deeper is one link away."
+why = "Most readers never get past the first page. It has to be useful to them alone."
+question = "If a reader stops after the quick start, what do they have?"
+before = '''
+## Installation
+## Configuration (42 settings)
+## Architecture
+## Usage: see the wiki
+'''
+after = '''
+## Quick start
+(four commands, ending in a list of duplicates from the sample photos)
+## Step by step
+All settings: docs/settings.md
+'''
+
+[[core.lens]]
+principle = "Keep concerns apart"
+statement = "Keep learning (quick start), doing (step by step), looking up (tables) and background (why it works this way) in separate places, and keep notes for contributors out of notes for users."
+why = "Someone in the middle of a task has to climb over an explanation; someone curious loses the thread among commands."
+question = "Does this section serve one reader doing one thing?"
+before = '''
+2. Run `photosift scan`. This uses a perceptual hash, which we chose over
+   SHA-256 because re-encoded images differ byte for byte, and ...
+'''
+after = '''
+2. Run `photosift scan ~/Pictures`.
+
+(why it finds edited copies too: docs/matching.md)
+'''
+
+[[core.lens]]
+principle = "Make illegal states unrepresentable"
+statement = "Order and word the steps so the safe path is the only one a reader can follow by copying: practice before real data, the warning before the command, and no placeholder that runs as typed."
+why = "People copy the first command they see and read the paragraph after it later, if at all."
+question = "What happens if someone copies only the commands, in order?"
+before = '''
+photosift clean ~/Pictures
+Note: this deletes files. Use --dry-run first.
+'''
+after = '''
+1. See what would go: `photosift clean ~/Pictures --dry-run`
+2. This step deletes files. When the list looks right:
+   `photosift clean ~/Pictures`
+'''
+
+[[core.lens]]
+principle = "Keep one source of truth"
+statement = "Take commands, options, defaults and messages from the code or a real run, state each once, and link to its home instead of copying it."
+why = "The code changes and the copy does not, and the reader finds out at the worst step."
+question = "Did this come from running the project, or from memory?"
+before = '''
+Results are saved to output/ by default.
+(the code writes to ./photosift-report/)
+'''
+after = '''
+Results are saved to `photosift-report/`.
+(copied from a run)
+'''
+
+[[core.lens]]
+principle = "Keep behavior local"
+statement = "Each task reads on its own: what it needs, its steps, its warning and what success looks like are together."
+why = "Readers arrive from a search result or a link, in the middle of the page, with something half done."
+question = "Could someone land on this section from a search and finish it?"
+before = '''
+Repeat the setup above with the flag from the options section.
+'''
+after = '''
+## Scan an external drive
+1. Plug in the drive.
+2. `photosift scan /Volumes/Backup --keep-cache`
+**You should see:** `Scanned 8,120 photos, 312 duplicates`
+'''
+
+[[core.lens]]
+principle = "Let names do the documenting"
+statement = "Headings say what the reader wants in the reader's words (\"Undo a run\"), and labels, commands and messages match the screen exactly."
+why = "Readers scan headings for their own problem, then scan the screen for the word you used."
+question = "Could a reader find their task from the headings alone?"
+before = '''
+## Snapshot restoration subsystem
+'''
+after = '''
+## Get deleted photos back
+'''
+
+[[core.lens]]
+principle = "Grow from evidence"
+statement = "Document what the project does today and the tasks people do now. Answer the errors that really occur, and leave plans to the issue tracker."
+why = "A promised feature reads as a present one, and each imagined question hides a real one."
+question = "Who needs this today, and have I seen it work?"
+before = '''
+Supports local folders, S3 (coming soon) and Google Photos (planned).
+'''
+after = '''
+Works on folders on your computer.
+'''
+
+[[core.lens]]
+principle = "Prefer plain to clever"
+statement = "Everyday words, short sentences and one action per step. Explain a term the first time a reader cannot avoid it."
+why = "The reader may be new to the terminal, tired, or reading in a second language, and the page has no one to ask."
+question = "Could someone who has never seen this project follow it without asking anyone?"
+before = '''
+Hydrate the venv, export your creds and invoke the CLI entrypoint.
+'''
+after = '''
+1. Install it: `pip install photosift`
+2. Check that it works: `photosift --version`
+'''
+
+[[core.smell]]
+name = "No way in"
+sign = "the first command assumes the reader has already cloned, installed or configured something the page has not mentioned"
+principle = "Make modules deep"
+
+[[core.smell]]
+name = "Warning after the command"
+sign = "a step that deletes, pays, sends or overwrites, with its caution beneath it or in another section"
+principle = "Make illegal states unrepresentable"
+
+[[core.smell]]
+name = "Steps with no sign of success"
+sign = "a command with nothing saying what appears when it worked"
+principle = "Keep behavior local"
+
+[[core.smell]]
+name = "Imagined output"
+sign = "sample output, flags, paths or defaults that the code does not produce"
+principle = "Keep one source of truth"
+
+[[core.smell]]
+name = "The code tour"
+sign = "folder trees, class names or design notes between the reader and their first result"
+principle = "Keep concerns apart"
+
+[[core.smell]]
+name = "Praise in place of purpose"
+sign = "\"powerful\", \"seamless\" or \"blazing fast\" where the page should say what it does and for whom"
+principle = "Earn every part"
+
+[[core.smell]]
+name = "Hidden cost"
+sign = "a paid account, a daily limit, a long wait or a change to real data that the reader meets partway through"
+principle = "Keep behavior local"
+
+[[core.smell]]
+name = "Ask without an owner"
+sign = "in a brief, \"we should decide\" or a decision with no owner or due date"
+principle = "Make illegal states unrepresentable"
+
+[[core.guard]]
+text = "Describe only commands, screens and output you ran, read in the code or were given. Never present imagined output as real."
+
+[[core.guard]]
+text = "Run only what is safe: a demo, a dry run or a throwaway copy. Never log in, pay, publish, or change a real account or real files just to document a step. Mark that step \"[to confirm]\" instead."
+
+[[core.guard]]
+text = "Keep license text, disclaimers, required terms, security notices and credits word for word. Move them only if they stay as easy to find."
+
+[[core.guard]]
+text = "Where the docs and the code disagree, describe what the code does and report the mismatch. Do not change the code to match the page."
+
+[[core.guard]]
+text = "Keep tokens, private names, personal paths and real user data out of examples and screenshots."
+
+[[core.guard]]
+text = "Keep the project's own voice, and any section its readers rely on. The structure is a guide, not a checklist: a small project needs fewer parts, so report a missing one only when a reader would get stuck without it. A page that already gets a newcomer to a first result needs no findings. Say so."
+
+[[core.reference]]
+title = "GitHub Docs: about READMEs (what to include, where GitHub looks, relative links)"
+url = "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes"
+
+[[core.reference]]
+title = "Diátaxis: tutorials, how-to guides, reference and explanation as four separate needs"
+url = "https://diataxis.fr/"
+
+[fabric]
+accent = "#a34a12"
+skill_description = "Use when writing or checking a Fabric stakeholder report-out or pre-build decision brief, or an end-user guide to a Fabric or Power BI report or app: purpose, dependencies, quick start, step-by-steps."
+search = "A reference page applying the elegant programming principles to stakeholder report-outs and pre-build decision briefs built in Microsoft Fabric notebooks: bottom line first, a decisions table with owners and due dates, observed facts kept apart from inferences, numbers read from the Power BI semantic model, and figures from dry runs, samples or tests labeled provisional before build, each with a before and after example and a question an author can ask. Styled like an engineering datasheet in burnt orange; also known as a report-out template, executive summary standard or analytics storytelling guide."
+drift = "Agents writing report-out notebooks drift toward the order they worked in: setup and method first, every chart they made along the way, findings as topic headings, and the asks in the last paragraph as \"we should consider\" with no owner. They re-sum columns in pandas instead of reading the semantic model, so the numbers differ from the dashboard by a little, and that little takes over the meeting. Before build they either wait for a model that does not exist yet, or present dry-run figures as if they were final. Read each report-out as the stakeholder who has two minutes and must leave knowing what is asked of them."
 delight = "The goal is the stakeholder's quiet \"of course\": the moment the first screen makes the situation look simple and the ask look obvious. Every chart carries weight, every ask has an owner, and nothing makes the reader hunt for what you need from them."
 
 steps = [
@@ -54,7 +327,7 @@ In a guide, a part earns its place by helping with a reader's task, and there is
 For a review of an existing guide, report findings in the same form, and close by saying whether a first-time reader could finish the quick start without help.
 '''
 
-[[lens]]
+[[fabric.lens]]
 principle = "Earn every part"
 statement = "Every chart, table and paragraph supports a finding or a decision. Anything that supports neither moves to the appendix or goes."
 why = "Each extra chart spends the reader's attention, and attention runs out before the asks are reached."
@@ -73,7 +346,7 @@ after = '''
 So what: the West promotion ended Oct 31; renewing it is decision 1.
 '''
 
-[[lens]]
+[[fabric.lens]]
 principle = "Measure what answers a question"
 statement = "Every number shown answers a question that one of the decisions raises, and the report-out says which."
 why = "Numbers without a question invite the reader to find their own story in them, and the meeting goes there instead."
@@ -87,7 +360,7 @@ do trial users convert later, or not at all?
 32% of conversions arrive after day 14 (Jun to Nov).
 '''
 
-[[lens]]
+[[fabric.lens]]
 principle = "Make modules deep"
 statement = "The first screen is a small interface over a large analysis: a reader who stops after the bottom line and the decisions table still knows what happened and what is asked of them."
 why = "Most stakeholders read the top and skim the rest. Whatever they need must be where they actually read."
@@ -105,7 +378,7 @@ As of Dec 11. Pipeline coverage fell from 3.1x to 2.4x ...
 | Decision | Options | Recommendation | Owner | Due | Status |
 '''
 
-[[lens]]
+[[fabric.lens]]
 principle = "Keep concerns apart"
 statement = "Keep what was observed (the data shows) apart from what is inferred (we conclude, because) and from what is recommended (we propose)."
 why = "When measurement and judgment are mixed, readers either trust the judgment as fact or distrust the facts as opinion."
@@ -119,7 +392,7 @@ Inferred: the price change is the likeliest cause; no other change shipped then,
 Recommended: see decision 1.
 '''
 
-[[lens]]
+[[fabric.lens]]
 principle = "Make illegal states unrepresentable"
 statement = "Put every ask in the decisions table, whose columns (decision, options, recommendation, owner, due, status) make an ownerless or undated ask impossible to write."
 why = "An ask in prose has no owner by default, and an ask with no owner is not made."
@@ -134,13 +407,25 @@ after = '''
 | Re-forecast West Q1 | Re-forecast; keep plan | Re-forecast | Sam Lee | Jan 5 | Open |
 '''
 
-[[lens]]
+[[fabric.lens]]
 principle = "Keep one source of truth"
-statement = "Every number comes from the governed metric definition the dashboards use, and each definition is linked, not restated in different words."
+statement = "Every number comes from the semantic model the dashboards use, read in the notebook through semantic link (sempy.fabric.evaluate_measure or evaluate_dax), and each definition points to the measure in that model instead of restating it. Before the model exists, a number comes from a named dry run, sample or test, is labeled provisional, and names the measure that will replace it."
 why = "A report-out that disagrees with the dashboard by a few dollars spends the meeting on reconciliation instead of the decision."
-question = "Would this number match the dashboard, and where is its definition?"
+question = "Would this number match the Power BI report to the cent, and which measure defines it (or, before build, will define it)?"
+before = '''
+df = spark.table("gold.fact_sales").toPandas()
+revenue = df[df.status == "complete"].amount_usd.sum()
+'''
+after = '''
+import sempy.fabric as fabric
 
-[[lens]]
+revenue = fabric.evaluate_measure(
+    "Sales model", "Net Revenue",
+    groupby_columns=["Region[Region]"],
+    filters={"Date[Fiscal Quarter]": ["FY26 Q2"]})
+'''
+
+[[fabric.lens]]
 principle = "Keep behavior local"
 statement = "Each finding reads on its own: its claim in the heading, its evidence beneath, and its caveat beside it, with no need to scroll back for context."
 why = "Readers jump to the section that concerns them. Context that lives three sections up does not travel with them."
@@ -154,7 +439,7 @@ after = '''
 Excludes the two accounts still in legal review (about 3% of value).
 '''
 
-[[lens]]
+[[fabric.lens]]
 principle = "Let names do the documenting"
 statement = "Headings and chart titles state the finding as a sentence (\"West caused November's drop\"), not the topic (\"Regional revenue\"). Labels use business terms, not column names."
 why = "Readers skim headings. A topic heading makes them read the chart to learn what you already know."
@@ -168,7 +453,7 @@ after = '''
 [chart: net revenue change by region]
 '''
 
-[[lens]]
+[[fabric.lens]]
 principle = "Grow from evidence"
 statement = "Recommend only what the evidence shown supports, and say how strong it is. Where the evidence is thin, propose the smallest step that would settle the question, such as a dry run, a sample or a test, and make running it a row in the decisions table."
 why = "A confident recommendation on weak evidence is a decision made by the author, not the owner."
@@ -182,7 +467,7 @@ Recommendation: extend the onboarding test to two more regions for four weeks;
 one region over three weeks is too little to call.
 '''
 
-[[lens]]
+[[fabric.lens]]
 principle = "Prefer plain to clever"
 statement = "Plain words and plain charts: a sorted bar or a line beats a dual axis, a gauge or a pie with eight slices, and a sentence beats a symbol."
 why = "The busiest stakeholder reads this between meetings. Anything they must decode, they skip."
@@ -193,92 +478,6 @@ before = '''
 after = '''
 [two small line charts, one above the other, sharing the month axis]
 Margin held at 31% while revenue fell, so the drop is volume, not price.
-'''
-
-[[smell]]
-name = "Chart without a so what"
-sign = "a chart or table with a topic title and no sentence saying what it shows or why it matters"
-principle = "Earn every part"
-
-[[smell]]
-name = "Bottom line at the bottom"
-sign = "the report-out opens with setup, imports, method or exploration before the conclusion and the asks"
-principle = "Make modules deep"
-
-[[smell]]
-name = "Decision buried in prose"
-sign = "an ask or decision mentioned in a paragraph or a chart caption instead of a row in the decisions table"
-principle = "Make illegal states unrepresentable"
-
-[[smell]]
-name = "Ownerless ask"
-sign = "\"we need to decide\", \"someone should\", or a decisions row with no owner or due date"
-principle = "Make illegal states unrepresentable"
-
-[[smell]]
-name = "Inference written as fact"
-sign = "\"because\", \"driven by\" or \"caused\" with no evidence shown, or judgment mixed into the same sentence as a measurement"
-principle = "Keep concerns apart"
-
-[[smell]]
-name = "Provisional figure shown as final"
-sign = "a number from a dry run, sample, test or estimate with no label naming its source and saying the built model must confirm it"
-principle = "Keep concerns apart"
-
-[[smell]]
-name = "Re-summed numbers"
-sign = "totals or rates computed in the notebook when a governed measure already defines them"
-principle = "Keep one source of truth"
-
-[[smell]]
-name = "Numbers without scope"
-sign = "a figure with no period, as-of date or filter stated beside it"
-principle = "Declare the grain"
-
-[[smell]]
-name = "Code in the reader's path"
-sign = "visible code, warnings or raw table dumps between the reader and the findings"
-principle = "Prefer plain to clever"
-
-[[guard]]
-text = "Never change a number, finding or recommendation to make the story tidier. Change how it is said, not what the data says."
-
-[[guard]]
-text = "Keep uncertainty that is real and say how large it is. Remove only hedging that carries no information."
-
-[[guard]]
-text = "Respect the audience, length and format the author named. Do not turn a five-minute update into a report."
-
-[[guard]]
-text = "Recommend options, owners and dates only from what you were told. Leave a cell marked to be filled in rather than inventing a name or a date."
-
-[[guard]]
-text = "A report-out that already leads with the bottom line and puts every ask in the table needs no findings. Say so."
-
-[[guard]]
-text = "In a guide, describe only the screens, labels and steps you were given or have seen. A step that does not match the screen costs the reader's trust in every other step."
-
-[fabric]
-accent = "#a34a12"
-skill_description = "Use when writing or checking a Fabric stakeholder report-out or pre-build decision brief, or an end-user guide to a Fabric or Power BI report or app: purpose, dependencies, quick start, step-by-steps."
-search = "A reference page applying the elegant programming principles to stakeholder report-outs and pre-build decision briefs built in Microsoft Fabric notebooks: bottom line first, a decisions table with owners and due dates, observed facts kept apart from inferences, numbers read from the Power BI semantic model, and figures from dry runs, samples or tests labeled provisional before build, each with a before and after example and a question an author can ask. Styled like an engineering datasheet in burnt orange; also known as a report-out template, executive summary standard or analytics storytelling guide."
-drift = "Agents writing report-out notebooks drift toward the order they worked in: setup and method first, every chart they made along the way, findings as topic headings, and the asks in the last paragraph as \"we should consider\" with no owner. They re-sum columns in pandas instead of reading the semantic model, so the numbers differ from the dashboard by a little, and that little takes over the meeting. Before build they either wait for a model that does not exist yet, or present dry-run figures as if they were final. Read each report-out as the stakeholder who has two minutes and must leave knowing what is asked of them."
-
-[[fabric.lens]]
-principle = "Keep one source of truth"
-statement = "Every number comes from the semantic model the dashboards use, read in the notebook through semantic link (sempy.fabric.evaluate_measure or evaluate_dax), and each definition points to the measure in that model instead of restating it. Before the model exists, a number comes from a named dry run, sample or test, is labeled provisional, and names the measure that will replace it."
-question = "Would this number match the Power BI report to the cent, and which measure defines it (or, before build, will define it)?"
-before = '''
-df = spark.table("gold.fact_sales").toPandas()
-revenue = df[df.status == "complete"].amount_usd.sum()
-'''
-after = '''
-import sempy.fabric as fabric
-
-revenue = fabric.evaluate_measure(
-    "Sales model", "Net Revenue",
-    groupby_columns=["Region[Region]"],
-    filters={"Date[Fiscal Quarter]": ["FY26 Q2"]})
 '''
 
 [[fabric.lens]]
@@ -333,9 +532,60 @@ are about 10% low until the Dec 12 refresh.
 '''
 
 [[fabric.smell]]
+name = "Chart without a so what"
+sign = "a chart or table with a topic title and no sentence saying what it shows or why it matters"
+principle = "Earn every part"
+
+[[fabric.smell]]
+name = "Bottom line at the bottom"
+sign = "the report-out opens with setup, imports, method or exploration before the conclusion and the asks"
+principle = "Make modules deep"
+
+[[fabric.smell]]
+name = "Decision buried in prose"
+sign = "an ask or decision mentioned in a paragraph or a chart caption instead of a row in the decisions table"
+principle = "Make illegal states unrepresentable"
+
+[[fabric.smell]]
+name = "Ownerless ask"
+sign = "\"we need to decide\", \"someone should\", or a decisions row with no owner or due date"
+principle = "Make illegal states unrepresentable"
+
+[[fabric.smell]]
+name = "Inference written as fact"
+sign = "\"because\", \"driven by\" or \"caused\" with no evidence shown, or judgment mixed into the same sentence as a measurement"
+principle = "Keep concerns apart"
+
+[[fabric.smell]]
+name = "Provisional figure shown as final"
+sign = "a number from a dry run, sample, test or estimate with no label naming its source and saying the built model must confirm it"
+principle = "Keep concerns apart"
+
+[[fabric.smell]]
+name = "Re-summed numbers"
+sign = "totals or rates computed in the notebook when a governed measure already defines them"
+principle = "Keep one source of truth"
+
+[[fabric.smell]]
+name = "Numbers without scope"
+sign = "a figure with no period, as-of date or filter stated beside it"
+principle = "Declare the grain"
+
+[[fabric.smell]]
+name = "Code in the reader's path"
+sign = "visible code, warnings or raw table dumps between the reader and the findings"
+principle = "Prefer plain to clever"
+
+[[fabric.smell]]
 name = "Notebook shared as the report"
 sign = "stakeholders given the working notebook with code cells expanded, instead of inputs hidden or the notebook published in an org app"
 principle = "Prefer plain to clever"
+
+[[fabric.guard]]
+text = "A report-out that already leads with the bottom line and puts every ask in the table needs no findings. Say so."
+
+[[fabric.guard]]
+text = "In a guide, describe only the screens, labels and steps you were given or have seen. A step that does not match the screen costs the reader's trust in every other step."
 
 [[fabric.guard]]
 text = "Cell outputs are visible to anyone who can open the notebook, whatever their access to the underlying data. Check that a shared report-out shows nothing its readers may not see."

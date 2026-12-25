@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elegant programming: communicate standard</title>
+<meta name="claude:search" content="A reference page applying the elegant programming principles to documentation for people who use a software project: purpose first, what it needs and what it changes, a quick start that ends in a real result, step-by-step tasks, a map of commands, screens and files, and answers to the errors people meet, each with a before and after example and a question an author can ask. Styled like an engineering datasheet in teal; also known as a README template, user documentation guide or docs review rubric.">
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;600&family=JetBrains+Mono&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#0b0b0f,#e8ebf5);--soft:light-dark(#4a4f60,#a9b0c6);--zone:light-dark(#eef2ff,#141a2e);--rule:light-dark(#d5dbef,#262e4a);--cobalt:#0b6e63;--bad:light-dark(#b42318,#ff8a7a);--good:light-dark(#0b6b3a,#6fdc9f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.08;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:18px}
+h3{font-size:22px}
+p{margin:0 0 12px;max-width:68ch}
+code,pre{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;font-variant-ligatures:none}
+pre{margin:0;padding:14px 16px;overflow-x:auto;background:var(--bg);border:1px solid var(--rule);border-radius:6px}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+header{background:var(--cobalt);color:#fff}
+header .band{padding-block:clamp(32px,5vw,72px)}
+.lede{font-size:clamp(19px,2.2vw,24px);line-height:1.4;max-width:34ch;margin-top:18px}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.rules p{color:#dfe6ff}
+.rules strong{color:#fff}
+.qs{background:#fff;color:#0b0b0f;border-radius:8px;padding:20px 22px;margin:0;list-style:none;counter-reset:q}
+.qs li{counter-increment:q;display:grid;grid-template-columns:2em minmax(0,1fr);padding:9px 0;border-top:1px solid #e3e8f7}
+.qs li:first-child{border-top:0}
+.qs li::before{content:counter(q);font:600 15px "Space Grotesk",sans-serif;color:var(--cobalt)}
+.qs a{text-decoration:none}
+.qs a:hover{text-decoration:underline}
+.qs small{display:block;color:#5a6075;font-size:13.5px}
+.hero-ex{display:grid;gap:10px;margin-top:22px}.hero-ex pre{background:color-mix(in srgb,var(--cobalt) 45%,#000);border-color:color-mix(in srgb,var(--cobalt) 60%,#fff);color:#eef3ff}.hero-ex .label{color:#cfd9ff}
+.qs-title{font:600 15px "Space Grotesk",sans-serif;margin:0 0 8px}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--rule)}
+nav .scroll{display:flex;gap:6px;padding:8px max(5vw,16px)}
+nav a{flex:none;padding:10px 12px;border-radius:6px;text-decoration:none;font-size:14.5px;color:var(--soft)}
+nav a:hover,nav a:focus-visible{background:var(--zone);color:var(--ink)}
+.scroll{overflow-x:auto}
+section.p{border-top:1px solid var(--rule)}
+section.p:nth-child(even){background:var(--zone)}
+.ph{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,44px)}
+.num{font:600 15px "Space Grotesk",sans-serif;color:var(--cobalt)}
+:root[data-theme=dark] .num{color:#7f9bff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .num{color:#7f9bff}}
+.statement{font-size:19px;font-weight:600;margin-top:10px}
+.why{color:var(--soft)}
+.origin{font-size:14px;color:var(--soft);border-left:3px solid var(--rule);padding-left:12px;margin-top:14px}
+.ask{margin-top:16px;font-family:"Space Grotesk",sans-serif;font-size:18px}
+.ask span{color:var(--soft);font-size:14px;display:block;font-family:Inter,sans-serif}
+.pair{display:grid;gap:12px}
+.label{font-size:13.5px;font-weight:600;margin-bottom:6px}
+.label.b{color:var(--bad)}.label.a{color:var(--good)}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font:600 14px "Space Grotesk",sans-serif;color:var(--soft)}
+.guards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;padding:0;margin:0;list-style:none}
+.layers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}.layer{background:var(--zone);padding:18px 20px;border-radius:8px}.layer h3{margin-bottom:8px}.layer ul{margin:0;padding-left:18px}.layer li{margin:6px 0}
+.guards li{background:var(--zone);padding:16px 18px;border-radius:8px}
+footer{background:var(--cobalt);color:#dfe6ff;font-size:15px}
+footer code{color:#fff}
+@media(max-width:820px){.hero,.ph{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){nav{position:static}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header><div class="band"><div class="wrap hero">
+  <div>
+    <h1 id="title"></h1>
+    <p class="lede" id="definition"></p>
+    <div class="rules">
+      <p><strong>Tiebreaker.</strong> <span id="tiebreaker"></span></p>
+      <p><strong>Delight.</strong> <span id="delight"></span></p>
+    </div>
+    <div class="hero-ex" id="hero-ex"></div>
+  </div>
+  <div>
+    <p class="qs-title" style="color:#fff"><span id="count"></span> questions to ask</p>
+    <ol class="qs" id="questions"></ol>
+  </div>
+</div></div></header>
+
+<nav aria-label="Sections"><div class="scroll" id="toc"></div></nav>
+
+<main id="principles"></main>
+
+<section class="band" id="layers" hidden style="border-top:1px solid var(--rule)"><div class="wrap">
+  <h2>Each layer has one job</h2>
+  <div class="layers" id="layer-list"></div>
+</div></section>
+
+<section class="band" id="smells" style="border-top:1px solid var(--rule)"><div class="wrap">
+  <h2>Smells point to a principle</h2>
+  <p class="why">A smell is a surface sign that something deeper may be wrong (Kent Beck; Martin Fowler, <cite>Refactoring</cite>, 1999). It is a prompt to look closer, not a verdict: ask the question of the principle it points to. Smells describe code, never the people who wrote it (Ally Louks, <cite>Olfactory Ethics</cite>, 2024).</p>
+  <p class="why">Agents produce many of these by default, so look for them in your own fresh work first.</p>
+  <table class="stack"><thead><tr><th>Smell</th><th>How it shows up</th><th>Principle</th></tr></thead><tbody id="smell-rows"></tbody></table>
+</div></section>
+
+<section class="band" id="guards" style="background:var(--bg);border-top:1px solid var(--rule)"><div class="wrap">
+  <h2>Guards keep the advice honest</h2>
+  <ul class="guards" id="guard-list"></ul>
+</div></section>
+
+<section class="band" id="references" hidden style="border-top:1px solid var(--rule)"><div class="wrap">
+  <h2>Platform references</h2>
+  <ul id="reference-list"></ul>
+</div></section>
+
+<footer><div class="band"><div class="wrap">
+  <p>Version <span id="version"></span>. This page and the <code id="skill"></code> agent skill are both generated from <span id="sources"></span> by <code>build.py</code> in the <code>elegance</code> repository. Change the source, then rebuild both.</p>
+</div></div></footer>
+
+<script>
+{
+const data = {"version": "0.1.0", "title": "Elegant programming: communicate", "accent": "#0b6e63", "search": "A reference page applying the elegant programming principles to documentation for people who use a software project: purpose first, what it needs and what it changes, a quick start that ends in a real result, step-by-step tasks, a map of commands, screens and files, and answers to the errors people meet, each with a before and after example and a question an author can ask. Styled like an engineering datasheet in teal; also known as a README template, user documentation guide or docs review rubric.", "drift": "Agents documenting a repository drift toward describing the code: a badge row, a feature list, a folder tree, an architecture section, every flag in a table, and an install step that assumes the reader has already cloned it. They write commands they never ran and output they imagined. The questions a newcomer arrives with go unanswered: is this for me, what does it need, what will it do to my files or account, and how do I know it worked? Read each page as someone who found the repository a minute ago and has not decided to trust it.", "definition": "Elegance is the most understanding given with the least reading, written so the next reader enjoys reading it.", "tiebreaker": "When elegance and legibility pull apart, legibility wins. Shorter is better only when it is also clearer.", "delight": "The goal is the newcomer's quiet \"of course\": the moment the first command works, the screen shows what the page said it would, and the next step is already obvious.", "style": {"spelling": "American English", "british": ["behaviour", "modelling", "modelled", "colour", "favour", "honour", "centre", "licence", "catalogue", "organis", "normalis", "standardis", "optimis", "summaris", "recognis", "analyse", "labelled", "travelled", "programme "], "allow": ["Locality of Behaviour"]}, "principle": [{"name": "Earn every part", "origin": "Fred Brooks, No Silver Bullet (1986): essential complexity comes from the problem; accidental complexity comes from how we chose to solve it.", "statement": "Every section, badge, table and picture helps a reader decide whether to use the project, use it, or recover when it fails.", "why": "A newcomer gives the page a minute. Whatever does not help them uses up the time for what would.", "question": "What would a reader fail to do if this were gone?", "lang": "python", "before": "[build][coverage][downloads][stars]\n## Features\n- Blazing fast, modular, extensible\n## Project structure\nsrc/ core/ utils/ ...\n", "after": "Finds duplicate photos in a folder and lets you review them before\nanything is deleted. For people with years of phone backups.\n", "base": "Every class, layer, option and file traces back to a real requirement."}, {"name": "Measure what answers a question", "origin": "Victor Basili and David Weiss, A Methodology for Collecting Valid Software Engineering Data (1984), the root of Goal-Question-Metric: state the goal, then the questions that show whether it is met, and only then the measures that answer them.", "statement": "Give the numbers a reader plans around (how long, how much, how many, what limit), and say where each came from.", "why": "\"Fast\" and \"large\" tell nobody whether to start this before lunch. A number does.", "question": "Would a reader do something differently because of this number?", "lang": "python", "before": "Blazing fast, even on large libraries.\n", "after": "A scan of 10,000 photos took about 4 minutes on a 2023 laptop.\nLeave it running; it resumes if you stop it.\n", "base": "Every test, metric, log and dashboard traces to a question, and every question to a goal someone holds."}, {"name": "Make modules deep", "origin": "John Ousterhout, A Philosophy of Software Design (2018): a deep module has a small interface (what callers must know) over a large implementation (what they are spared).", "statement": "The front page is a small interface to the whole project: a reader who stops after the quick start has a real result, and everything deeper is one link away.", "why": "Most readers never get past the first page. It has to be useful to them alone.", "question": "If a reader stops after the quick start, what do they have?", "lang": "python", "before": "## Installation\n## Configuration (42 settings)\n## Architecture\n## Usage: see the wiki\n", "after": "## Quick start\n(four commands, ending in a list of duplicates from the sample photos)\n## Step by step\nAll settings: docs/settings.md\n", "base": "A unit should hide much more than it costs to learn. Pass-through wrappers hide nothing."}, {"name": "Keep concerns apart", "origin": "Rich Hickey, Simple Made Easy (2011): simple means not intertwined; easy means close at hand. They are different things.", "statement": "Keep learning (quick start), doing (step by step), looking up (tables) and background (why it works this way) in separate places, and keep notes for contributors out of notes for users.", "why": "Someone in the middle of a task has to climb over an explanation; someone curious loses the thread among commands.", "question": "Does this section serve one reader doing one thing?", "lang": "python", "before": "2. Run `photosift scan`. This uses a perceptual hash, which we chose over\n   SHA-256 because re-encoded images differ byte for byte, and ...\n", "after": "2. Run `photosift scan ~/Pictures`.\n\n(why it finds edited copies too: docs/matching.md)\n", "base": "A rule lives apart from the code that fetches its inputs and the code that shows, saves or sends its result, even when one function would be quicker to write."}, {"name": "Make illegal states unrepresentable", "origin": "Yaron Minsky, Effective ML (2010), and Alexis King, Parse, Don't Validate (2019): let the type or schema carry the rule (the invariant) so code never sees data that breaks it.", "statement": "Order and word the steps so the safe path is the only one a reader can follow by copying: practice before real data, the warning before the command, and no placeholder that runs as typed.", "why": "People copy the first command they see and read the paragraph after it later, if at all.", "question": "What happens if someone copies only the commands, in order?", "lang": "ts", "before": "photosift clean ~/Pictures\nNote: this deletes files. Use --dry-run first.\n", "after": "1. See what would go: `photosift clean ~/Pictures --dry-run`\n2. This step deletes files. When the list looks right:\n   `photosift clean ~/Pictures`\n", "base": "Encode rules in types and schemas at the boundary, so defensive checks do not spread through the code."}, {"name": "Keep one source of truth", "origin": "Andy Hunt and Dave Thomas, The Pragmatic Programmer (1999), as DRY: every piece of knowledge has one authoritative home. It is about duplicated knowledge, not duplicated text.", "statement": "Take commands, options, defaults and messages from the code or a real run, state each once, and link to its home instead of copying it.", "why": "The code changes and the copy does not, and the reader finds out at the worst step.", "question": "Did this come from running the project, or from memory?", "lang": "python", "before": "Results are saved to output/ by default.\n(the code writes to ./photosift-report/)\n", "after": "Results are saved to `photosift-report/`.\n(copied from a run)\n", "base": "Each fact lives in one place, and everything else derives from it."}, {"name": "Keep behavior local", "origin": "Carson Gross, Locality of Behaviour (2020; the essay keeps its British title): the behavior of a unit should be obvious from looking at that unit.", "statement": "Each task reads on its own: what it needs, its steps, its warning and what success looks like are together.", "why": "Readers arrive from a search result or a link, in the middle of the page, with something half done.", "question": "Could someone land on this section from a search and finish it?", "lang": "python", "before": "Repeat the setup above with the flag from the options section.\n", "after": "## Scan an external drive\n1. Plug in the drive.\n2. `photosift scan /Volumes/Backup --keep-cache`\n**You should see:** `Scanned 8,120 photos, 312 duplicates`\n", "base": "A reader can understand a unit by reading it, without chasing registries, decorators or distant configuration."}, {"name": "Let names do the documenting", "origin": "Common practice, put sharply by Kevlin Henney and others: code says what; comments say why.", "statement": "Headings say what the reader wants in the reader's words (\"Undo a run\"), and labels, commands and messages match the screen exactly.", "why": "Readers scan headings for their own problem, then scan the screen for the word you used.", "question": "Could a reader find their task from the headings alone?", "lang": "python", "before": "## Snapshot restoration subsystem\n", "after": "## Get deleted photos back\n", "base": "Names explain what the code does. Comments are kept for why: a constraint, a trade-off, a surprise."}, {"name": "Grow from evidence", "origin": "YAGNI (\"you aren't gonna need it\") from Extreme Programming, and John Gall, Systemantics (1975): a complex system that works evolved from a simple system that worked.", "statement": "Document what the project does today and the tasks people do now. Answer the errors that really occur, and leave plans to the issue tracker.", "why": "A promised feature reads as a present one, and each imagined question hides a real one.", "question": "Who needs this today, and have I seen it work?", "lang": "python", "before": "Supports local folders, S3 (coming soon) and Google Photos (planned).\n", "after": "Works on folders on your computer.\n", "base": "Build the simple version that works now. Add generality when a second real case arrives, not before."}, {"name": "Prefer plain to clever", "origin": "Brian Kernighan, The Elements of Programming Style (1974): debugging is twice as hard as writing, so code written as cleverly as possible cannot be debugged. This is the tiebreaker in principle form.", "statement": "Everyday words, short sentences and one action per step. Explain a term the first time a reader cannot avoid it.", "why": "The reader may be new to the terminal, tired, or reading in a second language, and the page has no one to ask.", "question": "Could someone who has never seen this project follow it without asking anyone?", "lang": "python", "before": "Hydrate the venv, export your creds and invoke the CLI entrypoint.\n", "after": "1. Install it: `pip install photosift`\n2. Check that it works: `photosift --version`\n", "base": "When a shorter version is harder to read, keep the longer one."}], "smell": [{"name": "No way in", "sign": "the first command assumes the reader has already cloned, installed or configured something the page has not mentioned", "principle": "Make modules deep"}, {"name": "Warning after the command", "sign": "a step that deletes, pays, sends or overwrites, with its caution beneath it or in another section", "principle": "Make illegal states unrepresentable"}, {"name": "Steps with no sign of success", "sign": "a command with nothing saying what appears when it worked", "principle": "Keep behavior local"}, {"name": "Imagined output", "sign": "sample output, flags, paths or defaults that the code does not produce", "principle": "Keep one source of truth"}, {"name": "The code tour", "sign": "folder trees, class names or design notes between the reader and their first result", "principle": "Keep concerns apart"}, {"name": "Praise in place of purpose", "sign": "\"powerful\", \"seamless\" or \"blazing fast\" where the page should say what it does and for whom", "principle": "Earn every part"}, {"name": "Hidden cost", "sign": "a paid account, a daily limit, a long wait or a change to real data that the reader meets partway through", "principle": "Keep behavior local"}, {"name": "Ask without an owner", "sign": "in a brief, \"we should decide\" or a decision with no owner or due date", "principle": "Make illegal states unrepresentable"}], "guard": [{"text": "Never change a number, finding or recommendation to make the story tidier. Change how it is said, not what the data says."}, {"text": "Keep uncertainty that is real and say how large it is. Remove only hedging that carries no information."}, {"text": "Respect the audience, length and format the author named. Do not turn a five-minute update into a report."}, {"text": "Recommend options, owners and dates only from what you were told. Leave a cell marked to be filled in rather than inventing a name or a date."}, {"text": "Describe only commands, screens and output you ran, read in the code or were given. Never present imagined output as real."}, {"text": "Run only what is safe: a demo, a dry run or a throwaway copy. Never log in, pay, publish, or change a real account or real files just to document a step. Mark that step \"[to confirm]\" instead."}, {"text": "Keep license text, disclaimers, required terms, security notices and credits word for word. Move them only if they stay as easy to find."}, {"text": "Where the docs and the code disagree, describe what the code does and report the mismatch. Do not change the code to match the page."}, {"text": "Keep tokens, private names, personal paths and real user data out of examples and screenshots."}, {"text": "Keep the project's own voice, and any section its readers rely on. The structure is a guide, not a checklist: a small project needs fewer parts, so report a missing one only when a reader would get stuck without it. A page that already gets a newcomer to a first result needs no findings. Say so."}], "sources": ["principles.toml", "phases/communicate.toml"], "layer": [], "reference": [{"title": "GitHub Docs: about READMEs (what to include, where GitHub looks, relative links)", "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes"}, {"title": "Di\u00e1taxis: tutorials, how-to guides, reference and explanation as four separate needs", "url": "https://diataxis.fr/"}], "phase": "communicate", "role": "Author", "skill_description": "Use when writing or checking documentation for people who use a GitHub repository, tool or app (README, quick start, user guide), or a short decision brief about a coding project.", "steps": ["Name the reader and what they want to do or decide. People who will use the project get user documentation; people who must choose something get a decision brief. Follow that structure under Output.", "Learn the project from what it does. Read the entry points, options, configuration, error messages and existing docs, then run the quick start from a clean copy where that is safe. Prefer a demo, sample data or a dry run.", "Keep the real commands and output as you go, and note where the existing docs and the code disagree.", "Draft the document, or reshape the one you were given, into its structure under Output.", "Ask each principle's question of the draft. Each answer either confirms a part, moves it, or removes it.", "Check every change against the guards below, and drop any that breaks one.", "Deliver it, and say in your reply which steps you ran, which you did not, and what the owner must settle. When asked only to review, report findings instead, as described at the end."], "output": "### User documentation\n\nFor a repository this is `README.md`, its front page. Aim for 800 words of plain language, saying each fact once and not counting license or required terms. Count them: past 1,000, move the step-by-step tasks to a page under `docs/` and link to each one. Use this order:\n\n1. **Purpose**: one sentence saying what it does and for whom, then the problem it solves, what it does not do, and anything a reader must know before trusting it (unofficial, experimental, changes real data).\n2. **Before you start**: what the reader needs (versions, accounts, cost, time), what it depends on outside itself, and what it reads, changes or sends.\n3. **Quick start**: at most five numbered steps from nothing installed, including getting the code, to a first result worth seeing. Use the safest route the project has. Show the real output, shortened if long.\n4. **Step by step**: one section per task, headed as the reader would say it (\"Undo a run\"). Number the steps, one action each, with commands ready to copy and on-screen labels exact and in bold. Put a warning before the step it is about. End each task with **You should see:** and what appears when it worked. Cover the three to five tasks readers do most.\n5. **What you see and can do**: a table of commands or screens with what each does and what it changes; the options readers really use; and the files or results it produces, with where to find them and how to read them. For a visual interface, add a screenshot with alt text for each screen that matters.\n6. **When something goes wrong**: the messages and surprises readers meet, quoted as they appear, each with what it means and what to do. Include how to stop, resume and undo.\n7. **Get help**: where to ask, what to expect, and what never to post. Then link the contributing, security and license files.\n\nNotes for contributors (design, tests, releases) belong in `CONTRIBUTING.md` or `docs/`, not here. Mark a missing contact or fact \"[to fill in]\" and a command or screen the reader needs but you have not seen \"[to confirm]\". Everything else you did not check goes in your reply, not on the page: a page full of markers is a draft the reader cannot trust.\n\n### Decision brief\n\nFor an issue, a pull request or a message to people who must choose. Aim for one screen:\n\n1. **Bottom line**: two or three sentences saying what is happening, what it means, and what you need from whom by when.\n2. **Decisions**: a table with columns Decision \u00b7 Options \u00b7 Recommendation \u00b7 Owner \u00b7 Due \u00b7 Status.\n3. **Evidence**: what was observed and where (a test, a run, an issue), kept apart from what you infer. Label figures from a trial or sample as provisional.\n\n### Review\n\nList findings most valuable first, each as `Section \u00b7 Principle`, then `Problem:` in one sentence and `Change:` the concrete rewrite, quoting the new heading, step or sentence. List faults in the program itself separately, one line each. Close with one line: could a newcomer finish the quick start without help (or, for a brief, could the owner decide from the first screen), and if not, what single change would most help? If there are no findings, say so and give one sentence on why it works.\n", "skill_name": "elegance-communicate"};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const code = s => `<pre><code>${esc(s.trim())}</code></pre>`;
+
+for (const key of ["title", "definition", "tiebreaker", "delight", "version"])
+  document.getElementById(key).textContent = data[key];
+document.getElementById("skill").textContent = data.skill_name;
+document.getElementById("count").textContent = data.principle.length;
+document.getElementById("sources").innerHTML = data.sources.map(s => `<code>${esc(s)}</code>`).join(" and ");
+
+const [first] = data.principle;
+document.getElementById("hero-ex").innerHTML =
+  `<div><div class="label">Before</div>${code(first.before)}</div><div><div class="label">After · ${esc(first.name).toLowerCase()}</div>${code(first.after)}</div>`;
+
+document.getElementById("questions").innerHTML = data.principle.map(p =>
+  `<li><a href="#${slug(p.name)}">${esc(p.question)}<small>${esc(p.name)}</small></a></li>`).join("");
+
+document.getElementById("toc").innerHTML = data.principle.map(p =>
+  `<a href="#${slug(p.name)}">${esc(p.name)}</a>`).join("") +
+  (data.layer.length ? `<a href="#layers">Layers</a>` : "") +
+  `<a href="#smells">Smells</a><a href="#guards">Guards</a>`;
+
+if (data.reference.length) {
+  document.getElementById("references").hidden = false;
+  document.getElementById("reference-list").innerHTML = data.reference.map(r =>
+    `<li><a href="${esc(r.url)}">${esc(r.title)}</a></li>`).join("");
+}
+
+if (data.layer.length) {
+  document.getElementById("layers").hidden = false;
+  document.getElementById("layer-list").innerHTML = data.layer.map(l =>
+    `<div class="layer"><h3>${esc(l.name)}</h3><p>${esc(l.holds)}</p><ul>${l.rules.map(r => `<li>${esc(r)}</li>`).join("")}</ul></div>`).join("");
+}
+
+document.getElementById("principles").innerHTML = data.principle.map((p, i) => `
+  <section class="p band" id="${slug(p.name)}"><div class="wrap ph">
+    <div>
+      <div class="num">Principle ${i + 1}</div>
+      <h3>${esc(p.name)}</h3>
+      <p class="statement">${esc(p.statement)}</p>
+      <p class="why">${esc(p.why)}</p>
+      ${p.base ? `<p class="origin">Builds on: ${esc(p.base)}</p>` : ""}
+      <p class="ask"><span>${esc(data.role)} asks</span>${esc(p.question)}</p>
+      <p class="origin">${esc(p.origin)}</p>
+    </div>
+    <div class="pair">
+      <div><div class="label b">Before</div>${code(p.before)}</div>
+      <div><div class="label a">After</div>${code(p.after)}</div>
+    </div>
+  </div></section>`).join("");
+
+document.getElementById("smell-rows").innerHTML = data.smell.map(s =>
+  `<tr><td><strong>${esc(s.name)}</strong></td><td>${esc(s.sign)}</td><td><a href="#${slug(s.principle)}">${esc(s.principle)}</a></td></tr>`).join("");
+
+document.getElementById("guard-list").innerHTML = data.guard.map(g => `<li>${esc(g.text)}</li>`).join("");
+}
+</script>
+</body>
+</html>
