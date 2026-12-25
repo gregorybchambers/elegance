@@ -16,7 +16,7 @@ This repository is a standard for keeping that from happening. It is a short set
 | `elegance-review-data` | reviewing notebooks, SQL, dbt models and pipelines |
 | `elegance-review-fabric` | reviewing Microsoft Fabric and Power BI work |
 | `elegance-architecture-fabric` | designing or checking a Fabric estate: workspaces, layers, shortcuts, where the semantic model sits |
-| `elegance-communicate-fabric` | writing or checking a stakeholder report-out notebook |
+| `elegance-communicate-fabric` | writing or checking a stakeholder report-out notebook, or an end-user guide to a report or app |
 
 For a coding project they run in order: `elegance-requirements` writes the PRD, `elegance-architecture` turns it into a design, and `elegance-review` checks the code. The PRD is the handoff, so each skill also works alone.
 
@@ -55,7 +55,7 @@ phases/                phase of work: how the skill is used
   requirements.toml      agree what to build and why, before design
   review.toml            check finished work (keeps everything its domain defines)
   architecture.toml      design where things live, before building
-  communicate.toml       write up findings and decisions for stakeholders
+  communicate.toml       write up findings and decisions for stakeholders, and guides for end users
 templates/             the page and SKILL.md layouts
 build.py               renders skills/ and pages/ from the above
 evals/                 test cases for each skill

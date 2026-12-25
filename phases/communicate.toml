@@ -3,8 +3,10 @@
 # (a decision brief before build) or review (a report on what was built). It keeps nothing written for
 # code review, brings its own smells and guards, and restates every principle for a reader
 # who has two minutes and must act on what they read.
+# It also writes the end-user guide for what was built. The guide shares the principles and guards
+# and has its own output structure, so it is a second deliverable here rather than a phase of its own.
 # Each [domain] table asks build.py to render skills/elegance-communicate-<domain>.
-# Platform claims follow Microsoft Learn as checked on 2026-12-12; see the references.
+# Platform claims follow Microsoft Learn as checked on 2026-12-12 (guide claims, 2026-12-25); see the references.
 
 phase = "communicate"
 role = "Author"
@@ -14,15 +16,18 @@ delight = "The goal is the stakeholder's quiet \"of course\": the moment the fir
 
 steps = [
   "Name the audience and the one thing they must decide, do or know after reading. If you cannot say it in a sentence, that is the first problem to solve, before any chart.",
-  "Say whether this comes before build (a decision brief on a design, dry run, sample or test) or after (a report on built data). Before build, every figure is provisional: label it with the run it came from.",
-  "Draft the report-out, or reshape the one you were given, into the structure under Output.",
+  "Pick the deliverable. Readers who must decide something get a report-out. Readers who will use a report, app or notebook themselves get an end-user guide: skip step 3 and follow that structure under Output.",
+  "For a report-out, say whether this comes before build (a decision brief on a design, dry run, sample or test) or after (a report on built data). Before build, every figure is provisional: label it with the run it came from.",
+  "Draft the deliverable, or reshape the one you were given, into its structure under Output.",
   "Ask each principle's question of the draft. Each answer either confirms a part, moves it to the appendix, or removes it.",
   "Check every change against the guards below, and drop any that breaks one.",
-  "Deliver the report-out. When asked only to review one, report findings instead, as described at the end.",
+  "Deliver it. When asked only to review one, report findings instead, as described at the end.",
 ]
 
 output = '''
-Build the report-out in this order:
+### Report-out
+
+Build it in this order:
 
 1. **Bottom line** (the first markdown cell): two to four sentences saying what happened, what it means, and what you need from whom by when, with the as-of date (write "as of [date to fill in]" when you were not given one). Before build, say in the same lines that the figures are provisional and what the build must confirm.
 2. **Decisions**: one table, one row per ask, with columns Decision · Options · Recommendation · Owner · Due · Status (Open, Decided or Deferred). A decision already made stays as a Decided row so the record is in one place.
@@ -31,6 +36,22 @@ Build the report-out in this order:
 5. **Appendix**: method, code and detail tables, collapsed.
 
 For a review of an existing report-out, list findings most valuable first, each as `Cell or section · Principle`, then `Problem:` in one sentence and `Change:` the concrete rewrite, quoting the new heading or sentence. Close with one line: could the busiest stakeholder act on this from the first screen, and if not, what single change would most help? If there are no findings, say so and give one sentence on why it works.
+
+### End-user guide
+
+Write it for someone opening the report for the first time, in everyday words ("filter", not "slicer"). Aim for 800 words, saying each fact once, in the part where the reader needs it. Use this order:
+
+1. **Purpose**: two or three sentences saying who it is for, which questions it answers, and what it must not be used for.
+2. **Before you start**: what the reader needs (the app, access and how to ask for it) and what the numbers depend on (the source in business terms, when it updates, what arrives late).
+3. **Quick start**: at most five numbered steps from opening it to a first useful answer.
+4. **Step by step**: one section per task, headed as the reader would say it ("See last month only"). Number the steps, one action each, with on-screen labels exact and in bold. End each task with **You should see:** and what the screen shows when it worked. Cover the three to five tasks readers do most; the quick start is not repeated here.
+5. **What you see and can do**: a table of pages with the question each answers, a table of controls (filters, buttons, exports) with where each is and what it does, then each number in one plain sentence with its caveat beside it.
+6. **When a number looks wrong**: the questions readers really ask, each answered with the reason and what to do.
+7. **Get help**: who to ask about the numbers and who grants access.
+
+In a guide, a part earns its place by helping with a reader's task, and there is no decisions table. Leave out how the data is built and secured; say what it means for the reader instead ("you see only your own region"). Mark a missing contact or definition "[to fill in]" and a screen detail you assumed "[to confirm]", and list both in your reply.
+
+For a review of an existing guide, report findings in the same form, and close by saying whether a first-time reader could finish the quick start without help.
 '''
 
 [[lens]]
@@ -234,9 +255,12 @@ text = "Recommend options, owners and dates only from what you were told. Leave 
 [[guard]]
 text = "A report-out that already leads with the bottom line and puts every ask in the table needs no findings. Say so."
 
+[[guard]]
+text = "In a guide, describe only the screens, labels and steps you were given or have seen. A step that does not match the screen costs the reader's trust in every other step."
+
 [fabric]
 accent = "#a34a12"
-skill_description = "Use when writing or checking a Fabric stakeholder report-out or pre-build decision brief: bottom line first, a decisions table with owners and dates, every number's source labeled."
+skill_description = "Use when writing or checking a Fabric stakeholder report-out or pre-build decision brief, or an end-user guide to a Fabric or Power BI report or app: purpose, dependencies, quick start, step-by-steps."
 search = "A reference page applying the elegant programming principles to stakeholder report-outs and pre-build decision briefs built in Microsoft Fabric notebooks: bottom line first, a decisions table with owners and due dates, observed facts kept apart from inferences, numbers read from the Power BI semantic model, and figures from dry runs, samples or tests labeled provisional before build, each with a before and after example and a question an author can ask. Styled like an engineering datasheet in burnt orange; also known as a report-out template, executive summary standard or analytics storytelling guide."
 drift = "Agents writing report-out notebooks drift toward the order they worked in: setup and method first, every chart they made along the way, findings as topic headings, and the asks in the last paragraph as \"we should consider\" with no owner. They re-sum columns in pandas instead of reading the semantic model, so the numbers differ from the dashboard by a little, and that little takes over the meeting. Before build they either wait for a model that does not exist yet, or present dry-run figures as if they were final. Read each report-out as the stakeholder who has two minutes and must leave knowing what is asked of them."
 
@@ -319,6 +343,9 @@ text = "Cell outputs are visible to anyone who can open the notebook, whatever t
 [[fabric.guard]]
 text = "Semantic link is built into the default Fabric runtime (1.2 and later), so a report-out needs no %pip install to read measures."
 
+[[fabric.guard]]
+text = "Put a guide where its readers already are: the app's support site link, and Help tooltips on the visuals people ask about. A report's own contact does not carry into a published app, so name the contact in the guide."
+
 [[fabric.reference]]
 title = "Read from semantic models with semantic link (SemPy)"
 url = "https://learn.microsoft.com/fabric/data-science/read-write-power-bi-python"
@@ -334,3 +361,15 @@ url = "https://learn.microsoft.com/fabric/data-engineering/author-execute-notebo
 [[fabric.reference]]
 title = "Notebooks in org apps (preview)"
 url = "https://learn.microsoft.com/fabric/data-engineering/notebook-in-app"
+
+[[fabric.reference]]
+title = "Publish an app: support site link and contact information"
+url = "https://learn.microsoft.com/power-bi/collaborate-share/service-create-distribute-apps"
+
+[[fabric.reference]]
+title = "Report contact information, and why it does not reach apps"
+url = "https://learn.microsoft.com/power-bi/create-reports/service-item-contact"
+
+[[fabric.reference]]
+title = "Add Help tooltips to visuals"
+url = "https://learn.microsoft.com/power-bi/visuals/power-bi-visualization-help-tooltips"
