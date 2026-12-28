@@ -1,0 +1,23 @@
+# Checks every folder in skills/ with NVIDIA SkillSpector's fixed rules; no AI model is called.
+# To use it in another repository, copy this file there.
+name: scan-skills
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  no-findings:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install skillspector==2.14.0
+      - name: Fail on any finding, or any file the scanner could not fully read
+        run: skillspector scan skills --recursive --no-llm --fail-on-findings --fail-on-incomplete

@@ -81,6 +81,13 @@ The build stops with an error if:
 
 GitHub Actions runs the same build on every pull request and fails if the committed `skills/` or `pages/` differ from what the source renders.
 
+A second check scans every skill with [SkillSpector](https://github.com/NVIDIA/SkillSpector), NVIDIA's open-source scanner for unsafe agent skills, and fails on any finding. It matches literal phrases, so it can flag harmless text: "without asking" reads to it as acting without permission. Reword the source when that happens. To run it yourself:
+
+```bash
+pip install skillspector==2.14.0   # needs Python 3.12 or later
+skillspector scan skills --recursive --no-llm --fail-on-findings --fail-on-incomplete
+```
+
 ## Add a pairing
 
 To add, say, `elegance-architecture-data`: add a `[data]` table to `phases/architecture.toml` with a `skill_description` and a `[[data.lens]]` for any principle whose wording should change, then build. Add test cases under `evals/elegance-architecture-data/`.
