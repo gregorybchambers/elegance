@@ -205,7 +205,7 @@ Works on folders on your computer.
 principle = "Prefer plain to clever"
 statement = "Everyday words, short sentences and one action per step. Explain a term the first time a reader cannot avoid it."
 why = "The reader may be new to the terminal, tired, or reading in a second language, and the page has no one to ask."
-question = "Could someone who has never seen this project follow it without asking anyone?"
+question = "Could someone who has never seen this project follow it on their own?"
 before = '''
 Hydrate the venv, export your creds and invoke the CLI entrypoint.
 '''

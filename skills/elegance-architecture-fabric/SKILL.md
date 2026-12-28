@@ -5,7 +5,7 @@ description: "Use when designing or checking a Microsoft Fabric estate: workspac
 
 # Elegant Fabric analytics: architecture
 
-<!-- Generated from principles.toml + profiles/data.toml + profiles/fabric.toml + phases/architecture.toml v0.1.0 by build.py. Edit the source, not this file. -->
+<!-- Generated from principles.toml + profiles/data.toml + profiles/fabric.toml + phases/architecture.toml v0.1.1 by build.py. Edit the source, not this file. -->
 
 Elegance is the most problem solved with the least mechanism, written so the next reader enjoys reading it. When elegance and legibility pull apart, legibility wins. Shorter is better only when it is also clearer.
 
@@ -58,7 +58,7 @@ Ask: *If this table changes, how many copies must be reloaded before everyone ag
 ### Keep behavior local
 Each workspace has one stated purpose and one owner, visible in its name and description, and holds only the items that serve that purpose. A workspace is the unit people find, secure and deploy. When its purpose is unclear, everything in it gets the widest access anyone needed.
 
-Ask: *Could someone tell what this workspace is for, and who owns it, without asking?*
+Ask: *Could someone tell from the workspace alone what it is for and who owns it?*
 
 ### Let names do the documenting
 Names carry subject, layer and stage (Sales Data [Prod], silver_lh, gold.fact_sales, Sales model), so an item can be placed in the architecture from its name. A short decision record says why the boundaries fall where they do. People meet items in search results and lineage views, far from any diagram.

@@ -347,7 +347,7 @@ finance_ws/gold_lh/fact_sales   -> shortcut to sales_ws/gold_lh/fact_sales
 principle = "Keep behavior local"
 statement = "Each workspace has one stated purpose and one owner, visible in its name and description, and holds only the items that serve that purpose."
 why = "A workspace is the unit people find, secure and deploy. When its purpose is unclear, everything in it gets the widest access anyone needed."
-question = "Could someone tell what this workspace is for, and who owns it, without asking?"
+question = "Could someone tell from the workspace alone what it is for and who owns it?"
 before = '''
 Marketing     campaign lakehouse, web analytics notebooks,
               budget workbook model, events report, sandbox notebooks

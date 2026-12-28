@@ -5,7 +5,7 @@ description: "Use when writing or checking documentation for people who use a Gi
 
 # Elegant programming: communicate
 
-<!-- Generated from principles.toml + phases/communicate.toml v0.1.0 by build.py. Edit the source, not this file. -->
+<!-- Generated from principles.toml + phases/communicate.toml v0.1.1 by build.py. Edit the source, not this file. -->
 
 Elegance is the most understanding given with the least reading, written so the next reader enjoys reading it. When elegance and legibility pull apart, legibility wins. Shorter is better only when it is also clearer.
 
@@ -75,7 +75,7 @@ Ask: *Who needs this today, and have I seen it work?*
 ### Prefer plain to clever
 Everyday words, short sentences and one action per step. Explain a term the first time a reader cannot avoid it. The reader may be new to the terminal, tired, or reading in a second language, and the page has no one to ask.
 
-Ask: *Could someone who has never seen this project follow it without asking anyone?*
+Ask: *Could someone who has never seen this project follow it on their own?*
 
 ## Smells to look for
 
