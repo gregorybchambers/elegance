@@ -63,7 +63,7 @@ Each finding reads on its own: its claim in the heading, its evidence beneath, a
 Ask: *Could a reader jump straight to this section and understand it?*
 
 ### Let names do the documenting
-Headings and chart titles state the finding as a sentence ("West caused November's drop"), not the topic ("Regional revenue"). Labels use business terms, not column names. Readers skim headings. A topic heading makes them read the chart to learn what you already know.
+Headings and chart titles state the finding as a sentence ("West caused November's decline"), not the topic ("Regional revenue"). Labels use business terms, not column names. Readers skim headings. A topic heading makes them read the chart to learn what you already know.
 
 Ask: *Could a reader get the whole story from the headings alone?*
 

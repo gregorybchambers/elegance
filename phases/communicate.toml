@@ -441,7 +441,7 @@ Excludes the two accounts still in legal review (about 3% of value).
 
 [[fabric.lens]]
 principle = "Let names do the documenting"
-statement = "Headings and chart titles state the finding as a sentence (\"West caused November's drop\"), not the topic (\"Regional revenue\"). Labels use business terms, not column names."
+statement = "Headings and chart titles state the finding as a sentence (\"West caused November's decline\"), not the topic (\"Regional revenue\"). Labels use business terms, not column names."
 why = "Readers skim headings. A topic heading makes them read the chart to learn what you already know."
 question = "Could a reader get the whole story from the headings alone?"
 before = '''
