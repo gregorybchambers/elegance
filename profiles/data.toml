@@ -5,7 +5,7 @@
 title = "Elegant data engineering"
 accent = "#0b5f6b"
 search = "A reference page setting out the principles of elegant data analytics engineering, for notebooks, SQL, pipelines and metric definitions, each with a statement, a before and after example and a question a reviewer can ask. It lists notebook and SQL smells and the guards that keep the review from hurting legibility. Styled like an engineering datasheet in deep teal; also known as a data style guide, analytics review rubric or notebook standards."
-drift = "Agents writing data code drift in their own ways: SELECT * to be safe, DISTINCT to make duplicates disappear without asking why they appeared, a fresh copy of a metric's logic in every notebook, the clock read inside transforms, and a framework for a single table. Data code adds a danger ordinary code lacks: numbers can look right while being wrong. Read each change as the analyst who must defend its totals."
+drift = "Agents writing data code drift in their own ways: SELECT * to be safe, DISTINCT to hide duplicates instead of finding their cause, a fresh copy of a metric's logic in every notebook, the clock read inside transforms, and a framework for a single table. Data code adds a danger ordinary code lacks: numbers can look right while being wrong. Read each change as the analyst who must defend its totals."
 
 [[lens]]
 principle = "Earn every part"

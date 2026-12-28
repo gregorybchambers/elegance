@@ -5,7 +5,7 @@ description: "Use when reviewing or finishing data engineering work (notebooks, 
 
 # Elegant data engineering: review
 
-<!-- Generated from principles.toml + profiles/data.toml + phases/review.toml v0.1.0 by build.py. Edit the source, not this file. -->
+<!-- Generated from principles.toml + profiles/data.toml + phases/review.toml v0.1.1 by build.py. Edit the source, not this file. -->
 
 Elegance is the most problem solved with the least mechanism, written so the next reader enjoys reading it. When elegance and legibility pull apart, legibility wins. Shorter is better only when it is also clearer.
 
@@ -13,7 +13,7 @@ The goal is the reader's quiet "of course": the moment the shape of the code mak
 
 ## Why this skill exists
 
-Agents writing data code drift in their own ways: SELECT * to be safe, DISTINCT to make duplicates disappear without asking why they appeared, a fresh copy of a metric's logic in every notebook, the clock read inside transforms, and a framework for a single table. Data code adds a danger ordinary code lacks: numbers can look right while being wrong. Read each change as the analyst who must defend its totals.
+Agents writing data code drift in their own ways: SELECT * to be safe, DISTINCT to hide duplicates instead of finding their cause, a fresh copy of a metric's logic in every notebook, the clock read inside transforms, and a framework for a single table. Data code adds a danger ordinary code lacks: numbers can look right while being wrong. Read each change as the analyst who must defend its totals.
 
 ## How to use it
 
