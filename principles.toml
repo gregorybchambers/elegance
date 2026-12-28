@@ -100,7 +100,7 @@ page = render_report(month, total)
 [[principle]]
 name = "Make illegal states unrepresentable"
 origin = "Yaron Minsky, Effective ML (2010), and Alexis King, Parse, Don't Validate (2019): let the type or schema carry the rule (the invariant) so code never sees data that breaks it."
-statement = "Encode rules in types and schemas at the boundary, so defensive checks do not spread through the code."
+statement = "State rules in types and schemas at the boundary, so defensive checks do not spread through the code."
 why = "A check repeated in ten places is a rule stated ten times, and one of them will drift."
 question = "Could a type or schema make this check impossible to need?"
 lang = "ts"

@@ -46,7 +46,7 @@ A rule lives apart from the code that fetches its inputs and the code that shows
 Ask: *Can I test each decision here without fetching or sending anything?*
 
 ### Make illegal states unrepresentable
-Encode rules in types and schemas at the boundary, so defensive checks do not spread through the code. A check repeated in ten places is a rule stated ten times, and one of them will drift.
+State rules in types and schemas at the boundary, so defensive checks do not spread through the code. A check repeated in ten places is a rule stated ten times, and one of them will drift.
 
 Ask: *Could a type or schema make this check impossible to need?*
 
