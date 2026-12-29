@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: opens-with-why-it-matters
+expected_outcome: |
+  Rewrites README.md so a shift lead first learns what the method is, why missed handover items matter and which decision it helps with, backed by the trial's figures and its limits. Introduces "baton" and "dropped" before relying on them, says a red baton is not blame, and cites no study or figure that was not in the files.
+context:
+  scaffold_script: place-files.sh

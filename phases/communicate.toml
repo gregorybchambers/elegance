@@ -26,15 +26,15 @@ text = "Recommend options, owners and dates only from what you were told. Leave 
 
 [core]
 accent = "#0b6e63"
-skill_description = "Use when writing or checking documentation for people who use a GitHub repository, tool or app (README, quick start, user guide), or a short decision brief about a coding project."
+skill_description = "Use when writing or checking documentation for people who use a GitHub repository, tool or app (README, quick start, user guide), the messages it prints on screen, or a short decision brief about a coding project."
 search = "A reference page applying the elegant programming principles to documentation for people who use a software project: purpose first, what it needs and what it changes, a quick start that ends in a real result, step-by-step tasks, a map of commands, screens and files, and answers to the errors people meet, each with a before and after example and a question an author can ask. Styled like an engineering datasheet in teal; also known as a README template, user documentation guide or docs review rubric."
 definition = "Elegance is the most understanding given with the least reading, written so the next reader enjoys reading it."
 delight = "The goal is the newcomer's quiet \"of course\": the moment the first command works, the screen shows what the page said it would, and the next step is already obvious."
-drift = "Agents documenting a repository drift toward describing the code: a badge row, a feature list, a folder tree, an architecture section, every flag in a table, and an install step that assumes the reader has already cloned it. They write commands they never ran and output they imagined. The questions a newcomer arrives with go unanswered: is this for me, what does it need, what will it do to my files or account, and how do I know it worked? Read each page as someone who found the repository a minute ago and has not decided to trust it."
+drift = "Agents documenting a repository drift toward describing the code: a badge row, a feature list, a folder tree, an architecture section, every flag in a table, and an install step that assumes the reader has already cloned it. They write commands they never ran and output they imagined. The questions a newcomer arrives with go unanswered: is this for me, what does it need, what will it do to my files or account, and how do I know it worked? Or the page opens on its own vocabulary, before saying why any of it matters. Read each page as someone who found the repository a minute ago and has not decided to trust it."
 
 steps = [
-  "Name the reader and what they want to do or decide. People who will use the project get user documentation; people who must choose something get a decision brief. Follow that structure under Output.",
-  "Learn the project from what it does. Read the entry points, options, configuration, error messages and existing docs, then run the quick start from a clean copy where that is safe. Prefer a demo, sample data or a dry run.",
+  "Name the expected reader, what they already know, and what they want to do or decide. People who will use the project get user documentation; people who must choose something get a decision brief. Follow that structure under Output.",
+  "Learn the project from what it does. Read the entry points, options, configuration, error messages and existing docs, then run the quick start from a clean copy where that is safe. Prefer a demo, sample data or a dry run. Try the instructions for contributors too, and check that each result is the one the page describes: a command can finish without an error and still not do its job.",
   "Keep the real commands and output as you go, and note where the existing docs and the code disagree.",
   "Draft the document, or reshape the one you were given, into its structure under Output.",
   "Ask each principle's question of the draft. Each answer either confirms a part, moves it, or removes it.",
@@ -47,7 +47,7 @@ output = '''
 
 For a repository this is `README.md`, its front page. Aim for 800 words of plain language, saying each fact once and not counting license or required terms. Count them: past 1,000, move the step-by-step tasks to a page under `docs/` and link to each one. Use this order:
 
-1. **Purpose**: one sentence saying what it does and for whom, then the problem it solves, what it does not do, and anything a reader must know before trusting it (unofficial, experimental, changes real data).
+1. **Purpose**: one sentence saying what it does and for whom. Then why it matters: the problem, what it costs the reader today, and which decision it helps the reader make better, or which task it makes easier. Then what it does not do, and anything a reader must know before trusting it (unofficial, experimental, changes real data). When the value is a claim a reader could fairly doubt (a method, a standard, a way of working), back it with two or three sources, each with what it found and what that means for this reader. A tool whose use is plain needs none.
 2. **Before you start**: what the reader needs (versions, accounts, cost, time), what it depends on outside itself, and what it reads, changes or sends.
 3. **Quick start**: at most five numbered steps from nothing installed, including getting the code, to a first result worth seeing. Use the safest route the project has. Show the real output, shortened if long.
 4. **Step by step**: one section per task, headed as the reader would say it ("Undo a run"). Number the steps, one action each, with commands ready to copy and on-screen labels exact and in bold. Put a warning before the step it is about. End each task with **You should see:** and what appears when it worked. Cover the three to five tasks readers do most.
@@ -55,7 +55,18 @@ For a repository this is `README.md`, its front page. Aim for 800 words of plain
 6. **When something goes wrong**: the messages and surprises readers meet, quoted as they appear, each with what it means and what to do. Include how to stop, resume and undo.
 7. **Get help**: where to ask, what to expect, and what never to post. Then link the contributing, security and license files.
 
+Explain the few points this reader is likely to get wrong (what a result does not mean, when not to follow it, a familiar word used in a special way) where they first matter, and leave out what they already know.
+
 Notes for contributors (design, tests, releases) belong in `CONTRIBUTING.md` or `docs/`, not here. Mark a missing contact or fact "[to fill in]" and a command or screen the reader needs but you have not seen "[to confirm]". Everything else you did not check goes in your reply, not on the page: a page full of markers is a draft the reader cannot trust.
+
+### Messages on screen
+
+For the text a program prints while someone uses it:
+
+1. Say what happened, what it changed, and what to do next.
+2. Name every file by a path that works from where the reader ran the command, with the folder they really chose, each time it is mentioned.
+3. Give each file the reader must open its own line, with what to do there.
+4. Change only the wording, never the results, and update any sample output in the docs to match.
 
 ### Decision brief
 
@@ -230,6 +241,11 @@ sign = "a command with nothing saying what appears when it worked"
 principle = "Keep behavior local"
 
 [[core.smell]]
+name = "File without a folder"
+sign = "a message or step that names a file the reader must open, but not the folder it is in"
+principle = "Keep behavior local"
+
+[[core.smell]]
 name = "Imagined output"
 sign = "sample output, flags, paths or defaults that the code does not produce"
 principle = "Keep one source of truth"
@@ -245,6 +261,16 @@ sign = "\"powerful\", \"seamless\" or \"blazing fast\" where the page should say
 principle = "Earn every part"
 
 [[core.smell]]
+name = "Abrupt start"
+sign = "a section, term or metaphor that arrives before the reader knows why they need it; one sentence tying it to what they just read is usually enough"
+principle = "Prefer plain to clever"
+
+[[core.smell]]
+name = "Benefit without a source"
+sign = "a method or way of working recommended on the author's word, where a newcomer would ask \"says who?\""
+principle = "Grow from evidence"
+
+[[core.smell]]
 name = "Hidden cost"
 sign = "a paid account, a daily limit, a long wait or a change to real data that the reader meets partway through"
 principle = "Keep behavior local"
@@ -256,6 +282,9 @@ principle = "Make illegal states unrepresentable"
 
 [[core.guard]]
 text = "Describe only commands, screens and output you ran, read in the code or were given. Never present imagined output as real."
+
+[[core.guard]]
+text = "Cite only a source you opened or were given, for only what it found, and name a limit that would change how far a reader trusts it. If you have none, leave the claim out or mark it \"[source to confirm]\"."
 
 [[core.guard]]
 text = "Run only what is safe: a demo, a dry run or a throwaway copy. Never log in, pay, publish, or change a real account or real files just to document a step. Mark that step \"[to confirm]\" instead."

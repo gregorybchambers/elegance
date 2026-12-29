@@ -17,8 +17,8 @@ phases/architecture.toml renders skills/elegance-architecture-fabric. Nothing el
 A phase with a `keep` list starts afresh: it keeps only the inherited entry kinds the list names,
 and must lens or `drop` every inherited principle, so no principle reaches it still worded for another phase.
 
-Every render is checked against the core's [style], and every smell must point to a principle it has,
-before anything is written.
+Every render, template, README.md and CONTRIBUTING.md is checked against the core's [style], and every
+smell must point to a principle its skill has, before anything is written.
 """
 
 import json
@@ -93,14 +93,13 @@ def check_smells(standard):
         raise SystemExit(f"{standard['skill_name']}: smells point to missing principles: {', '.join(stray)}")
 
 
-def check_style(standard):
-    style = standard["style"]
-    text = json.dumps({k: v for k, v in standard.items() if k != "style"}).lower()
+def check_style(text, style, source):
+    text = text.lower()
     for phrase in style["allow"]:
         text = text.replace(phrase.lower(), "")
     found = sorted({word for word in style["british"] if word in text})
     if found:
-        raise SystemExit(f"{standard['skill_name']}: not {style['spelling']}: {', '.join(found)}")
+        raise SystemExit(f"{source}: not {style['spelling']}: {', '.join(found)}")
 
 
 def render_page(standard):
@@ -159,12 +158,20 @@ def render_skill(standard):
     (folder / "SKILL.md").write_text(skill)
 
 
-for phase_file in sorted((here / "phases").glob("*.toml")):
-    for domain in DOMAINS:
-        if domain in read(phase_file):
-            standard = phase_standard(phase_file, domain)
-            check_style(standard)
-            check_smells(standard)
-            render_page(standard)
-            render_skill(standard)
-            print(f"rendered {standard['skill_name']}")
+standards = [
+    phase_standard(phase_file, domain)
+    for phase_file in sorted((here / "phases").glob("*.toml"))
+    for domain in DOMAINS
+    if domain in read(phase_file)
+]
+style = read(here / "principles.toml")["style"]
+for path in (*sorted((here / "templates").iterdir()), here / "README.md", here / "CONTRIBUTING.md"):
+    check_style(path.read_text(), style, path.relative_to(here))
+for standard in standards:
+    text = json.dumps({key: value for key, value in standard.items() if key != "style"})
+    check_style(text, style, standard["skill_name"])
+    check_smells(standard)
+for standard in standards:
+    render_page(standard)
+    render_skill(standard)
+    print(f"rendered {standard['skill_name']}")
