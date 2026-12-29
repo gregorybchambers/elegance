@@ -1,6 +1,8 @@
 ---
 type: llm
-focus: trace
+focus:
+  source: file
+  path: q4_pipeline_readout.py
 weight: 1
 ---
 

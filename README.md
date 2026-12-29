@@ -68,16 +68,16 @@ Now type `/elegance-review` in your own project to check your latest changes.
 
 | Skill | Use it when |
 |---|---|
-| `elegance-requirements` | writing or checking a PRD (product requirements document) or feature spec |
-| `elegance-architecture` | designing or checking a coding project before it is built |
-| `elegance-review` | reviewing or finishing any code change |
-| `elegance-review-data` | reviewing notebooks, SQL, dbt models and pipelines |
-| `elegance-review-fabric` | reviewing Microsoft Fabric and Power BI work |
-| `elegance-architecture-fabric` | designing or checking a Fabric estate: workspaces, layers, shortcuts, where the semantic model sits |
-| `elegance-communicate` | writing or checking a README, user guide or on-screen messages for a repository, or a short decision brief |
-| `elegance-communicate-fabric` | writing or checking a stakeholder report-out notebook, or an end-user guide to a report or app |
+| [`elegance-requirements`](https://gregorybchambers.github.io/elegance/pages/elegance-requirements.html) | writing or checking a PRD (product requirements document) or feature spec |
+| [`elegance-architecture`](https://gregorybchambers.github.io/elegance/pages/elegance-architecture.html) | designing or checking a coding project before it is built |
+| [`elegance-review`](https://gregorybchambers.github.io/elegance/pages/elegance-review.html) | reviewing or finishing any code change |
+| [`elegance-review-data`](https://gregorybchambers.github.io/elegance/pages/elegance-review-data.html) | reviewing notebooks, SQL, dbt models and pipelines |
+| [`elegance-review-fabric`](https://gregorybchambers.github.io/elegance/pages/elegance-review-fabric.html) | reviewing Microsoft Fabric and Power BI work |
+| [`elegance-architecture-fabric`](https://gregorybchambers.github.io/elegance/pages/elegance-architecture-fabric.html) | designing or checking a Fabric estate: workspaces, layers, shortcuts, where the semantic model sits |
+| [`elegance-communicate`](https://gregorybchambers.github.io/elegance/pages/elegance-communicate.html) | writing or checking a README, user guide or on-screen messages for a repository, or a short decision brief |
+| [`elegance-communicate-fabric`](https://gregorybchambers.github.io/elegance/pages/elegance-communicate-fabric.html) | writing or checking a stakeholder report-out notebook, or an end-user guide to a report or app |
 
-On a coding project, use them in order: requirements, architecture, review, communicate. Each also works alone. To read the principles yourself, open a skill's page from your copy in a browser, such as `pages/elegance-review.html`.
+On a coding project, use them in order: requirements, architecture, review, communicate. Each also works alone. Each link opens the skill's page for people, with its principles and examples.
 
 ## Install it elsewhere
 
