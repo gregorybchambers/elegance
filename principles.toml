@@ -27,7 +27,6 @@ origin = "Fred Brooks, No Silver Bullet (1986): essential complexity comes from 
 statement = "Every class, layer, option and file traces back to a real requirement."
 why = "Accidental complexity is paid for by every future reader and every future change, long after the author has forgotten why it was added."
 question = "If I delete this, which requirement breaks?"
-lang = "python"
 before = '''
 class EmailSenderFactory:
     def create(self, config: SenderConfig) -> EmailSender:
@@ -46,7 +45,6 @@ origin = "Victor Basili and David Weiss, A Methodology for Collecting Valid Soft
 statement = "Every test, metric, log and dashboard traces to a question, and every question to a goal someone holds."
 why = "A measure nobody would act on costs effort to collect, attention to read, and trust when it disagrees with one that matters."
 question = "Which question does this test or metric answer, and whose goal does it serve?"
-lang = "python"
 before = '''
 def test_report_builder_init():
     builder = ReportBuilder()
@@ -64,7 +62,6 @@ origin = "John Ousterhout, A Philosophy of Software Design (2018): a deep module
 statement = "A unit should hide much more than it costs to learn. Pass-through wrappers hide nothing."
 why = "The interface is the part everyone pays for. Depth is what they get in return."
 question = "Does this interface spare its callers more than it asks of them?"
-lang = "python"
 before = '''
 client = HttpClient()
 client.set_retries(3)
@@ -84,7 +81,6 @@ origin = "Rich Hickey, Simple Made Easy (2011): simple means not intertwined; ea
 statement = "A rule lives apart from the code that fetches its inputs and the code that shows, saves or sends its result, even when one function would be quicker to write."
 why = "Intertwined concerns cannot be changed, tested or reused one at a time."
 question = "Can I test each decision here without fetching or sending anything?"
-lang = "python"
 before = '''
 def monthly_report(month):
     rows = db.query("SELECT amount FROM invoices WHERE month = ?", month)
@@ -103,7 +99,6 @@ origin = "Yaron Minsky, Effective ML (2010), and Alexis King, Parse, Don't Valid
 statement = "State rules in types and schemas at the boundary, so defensive checks do not spread through the code."
 why = "A check repeated in ten places is a rule stated ten times, and one of them will drift."
 question = "Could a type or schema make this check impossible to need?"
-lang = "ts"
 before = '''
 type Request = {
   status: "loading" | "ok" | "error";
@@ -124,7 +119,6 @@ origin = "Andy Hunt and Dave Thomas, The Pragmatic Programmer (1999), as DRY: ev
 statement = "Each fact lives in one place, and everything else derives from it."
 why = "Two copies of a fact are a future disagreement."
 question = "If this fact changes, how many places must change with it?"
-lang = "python"
 before = '''
 ROLES = ["admin", "editor", "viewer"]
 
@@ -147,7 +141,6 @@ origin = "Carson Gross, Locality of Behaviour (2020; the essay keeps its British
 statement = "A reader can understand a unit by reading it, without chasing registries, decorators or distant configuration."
 why = "Every hop to another file costs attention, and attention is what reviews run out of first."
 question = "Can I understand this without opening another file?"
-lang = "python"
 before = '''
 # rules.py
 RULES = {"signup": [not_empty("email"), max_length("name", 80)]}
@@ -168,7 +161,6 @@ origin = "Common practice, put sharply by Kevlin Henney and others: code says wh
 statement = "Names explain what the code does. Comments are kept for why: a constraint, a trade-off, a surprise."
 why = "A comment that restates the code doubles the reading and will go stale first."
 question = "Does any comment here say what the code already says?"
-lang = "python"
 before = '''
 # check if the event id is in the seen set
 if e.id in seen:  # already processed
@@ -186,7 +178,6 @@ origin = "YAGNI (\"you aren't gonna need it\") from Extreme Programming, and Joh
 statement = "Build the simple version that works now. Add generality when a second real case arrives, not before."
 why = "Speculative options are guesses about the future, and each one is a branch every reader must hold in mind."
 question = "Which caller needs this option today?"
-lang = "python"
 before = '''
 def export(data, fmt="csv", delimiter=",", encoding="utf-8",
            compress=False, plugin=None, on_progress=None):
@@ -203,7 +194,6 @@ origin = "Brian Kernighan, The Elements of Programming Style (1974): debugging i
 statement = "When a shorter version is harder to read, keep the longer one."
 why = "Code is read far more often than it is written, frequently by someone tired or new."
 question = "Could someone new to this code explain it back after one read?"
-lang = "python"
 before = '''
 flags = {k.lstrip("-"): v for k, v in (a.split("=") for a in args if "=" in a)} | {a.lstrip("-"): True for a in args if "=" not in a}
 '''
