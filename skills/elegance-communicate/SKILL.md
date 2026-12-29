@@ -5,7 +5,7 @@ description: "Use when writing or checking documentation for people who use a Gi
 
 # Elegant programming: communicate
 
-<!-- Generated from principles.toml + phases/communicate.toml v0.2.0 by build.py. Edit the source, not this file. -->
+<!-- Generated from principles.toml + phases/communicate.toml v0.2.1 by build.py. Edit the source, not this file. -->
 
 Elegance is the most understanding given with the least reading, written so the next reader enjoys reading it. When elegance and legibility pull apart, legibility wins. Shorter is better only when it is also clearer.
 
@@ -142,7 +142,9 @@ For an issue, a pull request or a message to people who must choose. Aim for one
 
 ### Review
 
-List findings most valuable first, each as `Section · Principle`, then `Problem:` in one sentence and `Change:` the concrete rewrite, quoting the new heading, step or sentence. List faults in the program itself separately, one line each. Close with one line: could a newcomer finish the quick start without help (or, for a brief, could the owner decide from the first screen), and if not, what single change would most help? If there are no findings, say so and give one sentence on why it works.
+Open with the verdict in one sentence: ready, or what must change first. A finding names the step where this reader, following the page as written, gets stuck, is misled or loses something. A tip the page could also give, or a point it already answers elsewhere, is not a finding.
+
+List findings most valuable first, each as `Section · Principle`, then `Problem:` in one sentence and `Change:` the concrete rewrite, quoting the new heading, step or sentence. List faults in the program itself separately, one line each. Close with one line: could a newcomer finish the quick start without help (or, for a brief, could the owner decide from the first screen), and if not, what single change would most help? If there are no findings, say so and give one sentence on why it works. Then at most one sentence naming what you could not check.
 
 ## Read more only when you need it
 

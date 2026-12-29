@@ -11,12 +11,14 @@ table Sales
 		formatString: 0.0%
 
 	measure 'Revenue LY' = CALCULATE([Revenue], SAMEPERIODLASTYEAR('Date'[Date]))
+		formatString: \$#,0
 
-	/// Year-over-year growth; BLANK when there is no prior-year revenue.
+	/// Year-over-year growth; BLANK when either year has no revenue, so future months do not show -100%.
 	measure 'Revenue YoY %' =
 			VAR current = [Revenue]
 			VAR prior = [Revenue LY]
-			RETURN DIVIDE(current - prior, prior)
+			RETURN IF(NOT ISBLANK(current), DIVIDE(current - prior, prior))
 		formatString: 0.0%
 
 	measure 'West Revenue' = CALCULATE([Revenue], KEEPFILTERS(Region[Region] = "West"))
+		formatString: \$#,0

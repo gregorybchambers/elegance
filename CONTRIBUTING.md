@@ -81,7 +81,7 @@ claude plugin eval . --scaffold --allow-tools Write Edit --judge-model sonnet --
 
 **You should see** `Plugin under test: "elegance"` and a score with the skill and without it. `--scaffold` copies each case's input files into place; without it the agent has nothing to work on. Leave out `--case` and `--runs` to run everything, which is three runs of every case with the skill and three without.
 
-One run says little, because the same case can score differently each time. Keep `--judge-model sonnet`: the smaller default grader has marked several correct answers wrong. Read the output before trusting a low score.
+One run says little, because the same case can score differently each time. Keep `--judge-model sonnet`: the smaller default grader has marked several correct answers wrong. Read the output before trusting a low score. When a skill reports findings on a case meant to be good, check them against the files first: if they are right, correct the case, not the skill.
 
 Point each grader at the thing it judges:
 

@@ -29,9 +29,10 @@ It only reads your file. It changes nothing, saves nothing and sends nothing any
 ## Count your own writing
 
 1. Copy your `.txt` file into the same folder.
-2. Type `python3 tally.py story.txt`, with your file's name. If the name has spaces, put it in quotes: `"my story.txt"`.
+2. If you have opened a new terminal since the quick start, repeat its step 2.
+3. Type `python3 tally.py story.txt`, with your file's name. Include `.txt` even if your computer hides it. If the name has spaces, put it in quotes: `"my story.txt"`.
 
-**You should see** the total, how many different words there are, and your ten most common words with the count beside each. Capital letters make no difference: "The" and "the" are one word.
+**You should see** the total, how many different words there are, and your ten most common words with the count beside each. Capital letters make no difference: "The" and "the" are one word. Expect everyday words such as "the" and "and" near the top, and look past them for your own.
 
 ## When something goes wrong
 
