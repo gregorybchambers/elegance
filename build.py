@@ -110,28 +110,24 @@ def render_page(standard):
         .replace("__ACCENT__", standard["accent"])
         .replace("__DATA__", json.dumps(standard).replace("</", "<\\/"))
     )
-    out = here / "pages" / f"{standard['skill_name']}.html"
-    out.parent.mkdir(exist_ok=True)
-    out.write_text(page)
+    return {f"pages/{standard['skill_name']}.html": page}
 
 
 def render_skill(standard):
-    """Write a lean SKILL.md, plus reference files an agent reads only when it needs them."""
-    folder = here / "skills" / standard["skill_name"]
-    shutil.rmtree(folder / "references", ignore_errors=True)
-    (folder / "references").mkdir(parents=True)
-
+    """A lean SKILL.md, plus reference files an agent reads only when it needs them."""
+    folder = f"skills/{standard['skill_name']}"
     examples = "".join(
         f"\n## {p['name']}\n\nBefore:\n\n```\n{p['before'].strip()}\n```\n\nAfter:\n\n```\n{p['after'].strip()}\n```\n"
         for p in standard["principle"]
     )
-    (folder / "references" / "examples.md").write_text(
-        f"# Examples for {standard['skill_name']}\n\nOne before and after for each principle in SKILL.md.\n{examples}"
-    )
+    files = {
+        f"{folder}/references/examples.md":
+            f"# Examples for {standard['skill_name']}\n\nOne before and after for each principle in SKILL.md.\n{examples}"
+    }
     reading = ["- `references/examples.md`: a before and after for each principle. Read the one you need when a finding or recommendation would be clearer with a concrete change, or when you are unsure what a principle looks like in this kind of work."]
     if standard["reference"]:
         sources = "".join(f"- [{r['title']}]({r['url']})\n" for r in standard["reference"])
-        (folder / "references" / "sources.md").write_text(f"# Sources for {standard['skill_name']}\n\n{sources}")
+        files[f"{folder}/references/sources.md"] = f"# Sources for {standard['skill_name']}\n\n{sources}"
         reading.append("- `references/sources.md`: the official pages behind the platform guidance here. Read it when you cite a platform claim.")
 
     steps = "\n".join(f"{i}. {step}" for i, step in enumerate(standard["steps"], 1))
@@ -147,15 +143,19 @@ def render_skill(standard):
         f"- **{s['name']}**: {s['sign']}. ({s['principle']})" for s in standard["smell"]
     )
     guards = "\n".join(f"- {g['text']}" for g in standard["guard"])
-    skill = (here / "templates" / "skill.md").read_text().format_map(
-        standard
-        | {"sources": " + ".join(standard["sources"])}
-        | {"steps": steps, "principles": principles, "smells": smells, "guards": guards}
-        | {"layers": f"## Layers\n\n{layers}" if layers else ""}
-        | {"reading": "\n".join(reading)}
-        | {"frontmatter_name": json.dumps(standard["skill_name"]), "frontmatter_description": json.dumps(standard["skill_description"])}
-    )
-    (folder / "SKILL.md").write_text(skill)
+    files[f"{folder}/SKILL.md"] = (here / "templates" / "skill.md").read_text().format_map({
+        **standard,
+        "sources": " + ".join(standard["sources"]),
+        "steps": steps,
+        "principles": principles,
+        "layers": f"## Layers\n\n{layers}" if layers else "",
+        "smells": smells,
+        "guards": guards,
+        "reading": "\n".join(reading),
+        "frontmatter_name": json.dumps(standard["skill_name"]),
+        "frontmatter_description": json.dumps(standard["skill_description"]),
+    })
+    return files
 
 
 standards = [
@@ -171,7 +171,16 @@ for standard in standards:
     text = json.dumps({key: value for key, value in standard.items() if key != "style"})
     check_style(text, style, standard["skill_name"])
     check_smells(standard)
+
+files = {}
 for standard in standards:
-    render_page(standard)
-    render_skill(standard)
+    files |= render_page(standard) | render_skill(standard)
+
+# Start empty, so a pairing removed from the source is removed here too.
+for folder in ("skills", "pages"):
+    shutil.rmtree(here / folder, ignore_errors=True)
+for name, text in files.items():
+    (here / name).parent.mkdir(parents=True, exist_ok=True)
+    (here / name).write_text(text)
+for standard in standards:
     print(f"rendered {standard['skill_name']}")
