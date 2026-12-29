@@ -87,4 +87,11 @@ Cases that ask for `Bash` run without it here. To grant it, add `Bash` to `--all
 
 ## Versions
 
-The version in `principles.toml` matches the Git tag, with a `v` in front of the tag. Raise it in the pull request that changes a skill, and tag the release after merging.
+Version numbers follow [Semantic Versioning](https://semver.org). The version in `principles.toml` matches the Git tag, which adds a `v` in front. Raise it in the pull request that changes a skill, and tag the release after merging.
+
+While the version is below 1.0, choose the number by what changed for someone using the skills:
+
+- **Raise the middle number** (0.1.1 to 0.2.0) for a new skill, new guidance in a skill, or a change that could break how someone uses one, such as a renamed skill.
+- **Raise the last number** (0.2.0 to 0.2.1) for a fix that adds no guidance, such as a corrected fact or clearer wording.
+
+Never change a release after it is published. Give any later change, however small, a new number.
