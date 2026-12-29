@@ -76,12 +76,19 @@ Each folder in `evals/<skill>/` is one test case: [`prompt.md`](https://code.cla
 Tests run on your own Claude account and use up its allowance. Start with one case, run once:
 
 ```bash
-claude plugin eval . --scaffold --allow-tools Write Edit --case leaves-clean-code-alone --runs 1
+claude plugin eval . --scaffold --allow-tools Write Edit --judge-model sonnet --case leaves-clean-code-alone --runs 1
 ```
 
 **You should see** `Plugin under test: "elegance"` and a score with the skill and without it. `--scaffold` copies each case's input files into place; without it the agent has nothing to work on. Leave out `--case` and `--runs` to run everything, which is three runs of every case with the skill and three without.
 
-One run says little, because the same case can score differently each time. The grader is a small model that can misread a good answer, so read the output before trusting a low score, or add `--judge-model sonnet`. When a grader checks a file the agent wrote, point it at the file with `focus: {source: file, path: README.md}`; with `focus: trace` it sees only the start and end of the session.
+One run says little, because the same case can score differently each time. Keep `--judge-model sonnet`: the smaller default grader has marked several correct answers wrong. Read the output before trusting a low score.
+
+Point each grader at the thing it judges:
+
+- an answer in chat: `focus: last_message`
+- a file the agent wrote: `focus: {source: file, path: README.md}`, with the file named in `prompt.md` so the agent saves it there
+
+Avoid `focus: trace`, which shows the grader only the start and end of the session.
 
 Cases that ask for `Bash` run without it here. To grant it, add `Bash` to `--allow-tools`; on Linux that also needs `bubblewrap` and `socat`.
 

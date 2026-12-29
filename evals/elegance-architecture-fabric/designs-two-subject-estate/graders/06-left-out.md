@@ -1,7 +1,9 @@
 ---
 type: llm
-focus: trace
+focus:
+  source: file
+  path: design.md
 weight: 1
 ---
 
-The answer lists parts deliberately left out (or deferred) and what would justify adding them
+The design lists parts deliberately left out (or deferred) and what would justify adding them
