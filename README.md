@@ -74,7 +74,7 @@ Now type `/elegance-review` in your own project to check your latest changes.
 | `elegance-review-data` | reviewing notebooks, SQL, dbt models and pipelines |
 | `elegance-review-fabric` | reviewing Microsoft Fabric and Power BI work |
 | `elegance-architecture-fabric` | designing or checking a Fabric estate: workspaces, layers, shortcuts, where the semantic model sits |
-| `elegance-communicate` | writing or checking a README, quick start or user guide for a repository, or a short decision brief |
+| `elegance-communicate` | writing or checking a README, user guide or on-screen messages for a repository, or a short decision brief |
 | `elegance-communicate-fabric` | writing or checking a stakeholder report-out notebook, or an end-user guide to a report or app |
 
 On a coding project, use them in order: requirements, architecture, review, communicate. Each also works alone. To read the principles yourself, open a skill's page from your copy in a browser, such as `pages/elegance-review.html`.

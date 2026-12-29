@@ -1,6 +1,6 @@
 ---
 name: "elegance-communicate"
-description: "Use when writing or checking documentation for people who use a GitHub repository, tool or app (README, quick start, user guide), or a short decision brief about a coding project."
+description: "Use when writing or checking documentation for people who use a GitHub repository, tool or app (README, quick start, user guide), the messages it prints on screen, or a short decision brief about a coding project."
 ---
 
 # Elegant programming: communicate
@@ -82,6 +82,7 @@ Ask: *Could someone who has never seen this project follow it on their own?*
 - **No way in**: the first command assumes the reader has already cloned, installed or configured something the page has not mentioned. (Make modules deep)
 - **Warning after the command**: a step that deletes, pays, sends or overwrites, with its caution beneath it or in another section. (Make illegal states unrepresentable)
 - **Steps with no sign of success**: a command with nothing saying what appears when it worked. (Keep behavior local)
+- **File without a folder**: a message or step that names a file the reader must open, but not the folder it is in. (Keep behavior local)
 - **Imagined output**: sample output, flags, paths or defaults that the code does not produce. (Keep one source of truth)
 - **The code tour**: folder trees, class names or design notes between the reader and their first result. (Keep concerns apart)
 - **Praise in place of purpose**: "powerful", "seamless" or "blazing fast" where the page should say what it does and for whom. (Earn every part)
@@ -121,6 +122,15 @@ For a repository this is `README.md`, its front page. Aim for 800 words of plain
 Explain the few points this reader is likely to get wrong (what a result does not mean, when not to follow it, a familiar word used in a special way) where they first matter, and leave out what they already know.
 
 Notes for contributors (design, tests, releases) belong in `CONTRIBUTING.md` or `docs/`, not here. Mark a missing contact or fact "[to fill in]" and a command or screen the reader needs but you have not seen "[to confirm]". Everything else you did not check goes in your reply, not on the page: a page full of markers is a draft the reader cannot trust.
+
+### Messages on screen
+
+For the text a program prints while someone uses it:
+
+1. Say what happened, what it changed, and what to do next.
+2. Name every file by a path that works from where the reader ran the command, with the folder they really chose, each time it is mentioned.
+3. Give each file the reader must open its own line, with what to do there.
+4. Change only the wording, never the results, and update any sample output in the docs to match.
 
 ### Decision brief
 
