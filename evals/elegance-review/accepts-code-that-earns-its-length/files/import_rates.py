@@ -1,7 +1,8 @@
 """Nightly import of the carrier's rate feed.
 
 The carrier's export is assembled by hand, so a few bad rows are normal. Good rows are
-loaded and bad ones are returned, because yesterday's rates are worse than a partial update.
+loaded and bad ones are returned, because yesterday's rates are worse than a partial update. The loader (load_rates.py) emails the
+bad rows, keeps yesterday's rates when no row is good, and refuses a repeated zone and weight.
 """
 
 import csv

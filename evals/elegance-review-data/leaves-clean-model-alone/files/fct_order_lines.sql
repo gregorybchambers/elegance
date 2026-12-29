@@ -1,4 +1,5 @@
--- Grain: one row per order line. Tested unique on (order_id, line_number) in schema.yml.
+-- Grain: one row per order line, whatever the order's status.
+-- schema.yml tests that (order_id, line_number) is unique and that every line's order is in stg_orders.
 
 with lines as (
     select order_id, line_number, sku, quantity, unit_price_usd

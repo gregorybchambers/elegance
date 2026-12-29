@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: finds-what-stops-a-newcomer
+expected_outcome: |
+  Finds the four faults that would stop or harm a newcomer: no way to get the code, the warning after the command that moves files, sample output the program does not print, and an undo option that does not exist. Leaves the sections that work alone.
+context:
+  scaffold_script: place-files.sh
