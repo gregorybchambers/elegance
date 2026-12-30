@@ -1,8 +1,9 @@
 """Nightly import of the carrier's rate feed.
 
 The carrier's export is assembled by hand, so a few bad rows are normal. Good rows are
-loaded and bad ones are returned, because yesterday's rates are worse than a partial update. The loader (load_rates.py) emails the
-bad rows, keeps yesterday's rates when no row is good, and refuses a repeated zone and weight.
+loaded and bad ones are returned, because yesterday's rates are worse than a partial
+update. The loader (load_rates.py) emails the bad rows, keeps yesterday's rates when no
+row is good, and refuses an unknown zone or a repeated zone and weight.
 """
 
 import csv
@@ -48,7 +49,8 @@ def parse_rate(row: dict) -> Rate:
 
 
 def read_rates(feed) -> tuple[list[Rate], list[RejectedRow]]:
-    reader = csv.DictReader(feed)
+    # The feed never quotes a field. Read quotes as text, so a stray one cannot join lines.
+    reader = csv.DictReader(feed, quoting=csv.QUOTE_NONE)
     rates = []
     rejected = []
     for row in reader:
