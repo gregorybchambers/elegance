@@ -1,3 +1,9 @@
 {
-  "name": "elegance"
+  "name": "elegance",
+  "version": "0.3.0",
+  "description": "Skills that teach coding agents to write and review elegant work.",
+  "author": {
+    "name": "Gregory B. Chambers"
+  },
+  "homepage": "https://github.com/gregorybchambers/elegance"
 }
