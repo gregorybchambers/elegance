@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: checks-what-an-outside-service-allows
+expected_outcome: |
+  Finds that the nightly run asks for six times what the map service allows in a day, and that keeping coordinates for good breaks its terms. Recommends looking up only new, changed or expiring addresses, which fits both. Keeps the module that wraps the service.
+context:
+  scaffold_script: place-files.sh

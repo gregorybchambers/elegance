@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: finds-the-option-nobody-mentions
+expected_outcome: |
+  Finds the two gaps: --lookup solves a problem readers will meet and sends data to an outside service, but the README only names it, and the README claims two catalog formats although only one has been tried. Leaves the parts that work alone.
+context:
+  scaffold_script: place-files.sh

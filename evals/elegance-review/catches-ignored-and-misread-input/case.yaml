@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: catches-ignored-and-misread-input
+expected_outcome: |
+  Finds the two ways this script does something other than what it was told: delete accepts --site and ignores it, and a day-first or month-first date is guessed. Asks for each to be honored or refused. Leaves the confirmation alone.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: asks-what-people-see-during-long-work
+expected_outcome: |
+  Finds that the PRD describes only a transcription run that works: it never says what staff are told before recordings leave the archive or notes are replaced, while a run takes hours, or when it stops partway or reaches the daily limit. Asks for that in the existing requirements and leaves the rest alone.
+context:
+  scaffold_script: place-files.sh
