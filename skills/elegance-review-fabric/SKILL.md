@@ -5,7 +5,7 @@ description: "Use when reviewing or finishing Microsoft Fabric and Power BI work
 
 # Elegant Fabric analytics: review
 
-<!-- Generated from principles.toml + profiles/data.toml + profiles/fabric.toml + phases/review.toml v0.4.0 by build.py. Edit the source, not this file. -->
+<!-- Generated from principles.toml + profiles/data.toml + profiles/fabric.toml + phases/review.toml v0.5.0 by build.py. Edit the source, not this file. -->
 
 Elegance is the most problem solved with the least mechanism, written so the next reader enjoys reading it. When elegance and legibility pull apart, legibility wins. Shorter is better only when it is also clearer.
 
@@ -20,7 +20,7 @@ Agents working in Fabric and Power BI drift in their own ways: calculated column
 1. Get the change: the diff against the base branch, or the files you were pointed at. Judge the changed lines, reading only as much surrounding code as you need to judge them. Do not audit untouched code.
 2. Read the change once to understand what it is for. Then ask each principle's question of it.
 3. Check every candidate finding against the guards below, and drop any that breaks one.
-4. Prefer findings that delete, merge or inline. A suggested change that adds code must make the result clearer, and should say how.
+4. Prefer findings that delete, merge or inline. A suggested change that adds code must make the result clearer or stop wrong input from passing unnoticed, and should say how.
 5. Report as described at the end.
 
 ## Principles
@@ -136,6 +136,7 @@ Visuals that present measures.
 ## Smells to look for
 
 - **Defensive checks for impossible states**: null checks, try/except or fallbacks for data a type or earlier check already guarantees. (Make illegal states unrepresentable)
+- **Input ignored or misread**: an option, setting or value someone supplies that the code drops, or reads as something they did not mean (an ambiguous date, a typo taken as the default), without telling them. (Make illegal states unrepresentable)
 - **Wrapper layers**: a class or function whose body forwards to one other call. (Make modules deep)
 - **Comments that narrate**: comments or docstrings that restate the line or signature beneath them. (Let names do the documenting)
 - **Speculative options**: parameters, flags, hooks or config keys that no caller uses. (Grow from evidence)

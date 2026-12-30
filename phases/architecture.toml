@@ -32,7 +32,7 @@ A new design has these seven parts in this order. Aim for two pages, about 800 w
 1. **The design in one paragraph**: what the parts are and how a typical request moves through them, in plain words.
 2. **Parts**: a table with columns Part · Does · Interface · Hides · Serves. Interface is the few calls or messages others use. Hides is the decision that can change without anyone else noticing. Serves lists requirement numbers, and every requirement that serves a goal or a constraint appears at least once.
 3. **Data**: a table with columns Fact · Home · Rule the schema enforces. Home is the one part, or outside system, that may change it.
-4. **Outside systems**: a table with columns System · What crosses · When it is late, wrong or down.
+4. **Outside systems**: a table with columns System · What crosses · Limits · When it is late, wrong or down. Limits is what the system allows: its quota, cost and terms of use, taken from its own documentation. Write "not checked" for any you could not read.
 5. **Decisions**: each real choice, the option taken, the option rejected, and why.
 6. **Left out on purpose**: parts not built, and the evidence that would justify adding each one.
 7. **Back to the PRD**: each gap or conflict you found, who can settle it, and what the design assumes until then. Write "None" if there are none.
@@ -200,6 +200,11 @@ principle = "Keep one source of truth"
 name = "Happy-path boundary"
 sign = "an outside feed, file or API with no word on what happens when it is late, malformed or down"
 principle = "Make illegal states unrepresentable"
+
+[[core.smell]]
+name = "Unchecked limit"
+sign = "another company's service with no word on its quota, cost or terms, or with a planned use that they do not allow"
+principle = "Measure what answers a question"
 
 [[core.smell]]
 name = "Requirement with no home"

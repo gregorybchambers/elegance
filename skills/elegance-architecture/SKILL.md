@@ -5,7 +5,7 @@ description: "Use when designing or checking the architecture of a coding projec
 
 # Elegant programming: architecture
 
-<!-- Generated from principles.toml + phases/architecture.toml v0.4.0 by build.py. Edit the source, not this file. -->
+<!-- Generated from principles.toml + phases/architecture.toml v0.5.0 by build.py. Edit the source, not this file. -->
 
 Elegance is the most problem solved with the fewest parts, arranged so the next reader enjoys learning them. When elegance and legibility pull apart, legibility wins. Shorter is better only when it is also clearer.
 
@@ -84,6 +84,7 @@ Ask: *Could a new developer on this team draw this design after hearing it once?
 - **Unmeasured performance part**: a cache, replica or autoscaler with no number it is there to meet. (Measure what answers a question)
 - **Fact with two writers**: the same status, name or date stored in two places that are updated separately. (Keep one source of truth)
 - **Happy-path boundary**: an outside feed, file or API with no word on what happens when it is late, malformed or down. (Make illegal states unrepresentable)
+- **Unchecked limit**: another company's service with no word on its quota, cost or terms, or with a planned use that they do not allow. (Measure what answers a question)
 - **Requirement with no home**: a PRD requirement that no part claims and the design does not list as left out. (Earn every part)
 
 ## Guards
@@ -102,7 +103,7 @@ A new design has these seven parts in this order. Aim for two pages, about 800 w
 1. **The design in one paragraph**: what the parts are and how a typical request moves through them, in plain words.
 2. **Parts**: a table with columns Part · Does · Interface · Hides · Serves. Interface is the few calls or messages others use. Hides is the decision that can change without anyone else noticing. Serves lists requirement numbers, and every requirement that serves a goal or a constraint appears at least once.
 3. **Data**: a table with columns Fact · Home · Rule the schema enforces. Home is the one part, or outside system, that may change it.
-4. **Outside systems**: a table with columns System · What crosses · When it is late, wrong or down.
+4. **Outside systems**: a table with columns System · What crosses · Limits · When it is late, wrong or down. Limits is what the system allows: its quota, cost and terms of use, taken from its own documentation. Write "not checked" for any you could not read.
 5. **Decisions**: each real choice, the option taken, the option rejected, and why.
 6. **Left out on purpose**: parts not built, and the evidence that would justify adding each one.
 7. **Back to the PRD**: each gap or conflict you found, who can settle it, and what the design assumes until then. Write "None" if there are none.

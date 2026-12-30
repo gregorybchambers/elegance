@@ -30,7 +30,7 @@ A new PRD has a title, a line naming its owner, status and date needed, and then
 
 1. **Problem**: two to five sentences. Who has it, what it costs, and what causes it, with the numbers you were given. Name no solution.
 2. **Goals**: a table with columns Goal · Measure · Today · Target. Number them G1, G2. One to three is usual.
-3. **Requirements**: a table with columns # · Requirement · Serves · Done when, most important first. Serves names a goal or a constraint. Done when is a check someone could run.
+3. **Requirements**: a table with columns # · Requirement · Serves · Done when, most important first. Serves names a goal or a constraint. Done when is a check someone could run. For work that runs for minutes, changes real data or sends people's data to another service, it also covers what the person is told before it starts, while it runs and if it stops partway.
 4. **Constraints**: limits imposed from outside (policy, date, contract, an existing system), each with who or what imposes it.
 5. **Left out**: each request not taken up, why, and what would bring it back.
 6. **Open questions**: a table with columns Question · Who decides · Until then, which says what to build meanwhile. Conflicts between stakeholders go here.
@@ -181,6 +181,11 @@ principle = "Keep one source of truth"
 [[smell]]
 name = "Partial check"
 sign = "a Done when that would pass although part of its requirement is unmet"
+principle = "Make illegal states unrepresentable"
+
+[[smell]]
+name = "Only the happy path"
+sign = "a requirement for work that runs for minutes, changes real data or sends people's data to another service, with no word on what the person is told before it starts, while it runs, or when it stops partway or reaches a limit"
 principle = "Make illegal states unrepresentable"
 
 [[guard]]

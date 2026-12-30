@@ -5,7 +5,7 @@ description: "Use when writing or checking a PRD, product requirements, a featur
 
 # Elegant programming: requirements
 
-<!-- Generated from principles.toml + phases/requirements.toml v0.4.0 by build.py. Edit the source, not this file. -->
+<!-- Generated from principles.toml + phases/requirements.toml v0.5.0 by build.py. Edit the source, not this file. -->
 
 Elegance is the most problem solved with the fewest requirements, written so the next reader enjoys reading them. When elegance and legibility pull apart, legibility wins. Shorter is better only when it is also clearer.
 
@@ -74,6 +74,7 @@ Ask: *Could someone who missed every meeting explain the problem and the plan af
 - **Guess written as fact**: a target, limit or rule nobody gave, or one given with "I think", stated as agreed. (Grow from evidence)
 - **Conflict settled in silence**: two stakeholders' rules that cannot both hold, with only one of them in the PRD or both stated in different places. (Keep one source of truth)
 - **Partial check**: a Done when that would pass although part of its requirement is unmet. (Make illegal states unrepresentable)
+- **Only the happy path**: a requirement for work that runs for minutes, changes real data or sends people's data to another service, with no word on what the person is told before it starts, while it runs, or when it stops partway or reaches a limit. (Make illegal states unrepresentable)
 
 ## Guards
 
@@ -90,7 +91,7 @@ A new PRD has a title, a line naming its owner, status and date needed, and then
 
 1. **Problem**: two to five sentences. Who has it, what it costs, and what causes it, with the numbers you were given. Name no solution.
 2. **Goals**: a table with columns Goal · Measure · Today · Target. Number them G1, G2. One to three is usual.
-3. **Requirements**: a table with columns # · Requirement · Serves · Done when, most important first. Serves names a goal or a constraint. Done when is a check someone could run.
+3. **Requirements**: a table with columns # · Requirement · Serves · Done when, most important first. Serves names a goal or a constraint. Done when is a check someone could run. For work that runs for minutes, changes real data or sends people's data to another service, it also covers what the person is told before it starts, while it runs and if it stops partway.
 4. **Constraints**: limits imposed from outside (policy, date, contract, an existing system), each with who or what imposes it.
 5. **Left out**: each request not taken up, why, and what would bring it back.
 6. **Open questions**: a table with columns Question · Who decides · Until then, which says what to build meanwhile. Conflicts between stakeholders go here.
