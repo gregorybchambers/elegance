@@ -31,19 +31,19 @@ Each principle asks one question, so a decision rests on a reason you can check,
 
 You need [Claude Code](https://code.claude.com/docs) and Git. A skill is a folder of instructions, with no programs in it. This example reviews a sample file and changes nothing.
 
-1. Get the code:
+1. Install all the skills for yourself:
+   ```bash
+   claude plugin marketplace add gregorybchambers/elegance
+   claude plugin install elegance@elegance
+   ```
+2. Get the sample file:
    ```bash
    git clone https://github.com/gregorybchambers/elegance
    cd elegance
    ```
-2. Install one skill for yourself:
-   ```bash
-   mkdir -p ~/.claude/skills
-   cp -R skills/elegance-review ~/.claude/skills/
-   ```
 3. Start Claude Code in this folder with `claude`, then ask for a review:
    ```
-   /elegance-review evals/elegance-review/flags-agent-drift/files/invoices.py
+   /elegance:elegance-review evals/elegance-review/flags-agent-drift/files/invoices.py
    ```
 
 **You should see** a list of findings. Wording varies. One of five from a real run:
@@ -62,7 +62,7 @@ def total_unpaid(invoices: Iterable[Invoice]) -> int:
     return sum(inv.amount_cents for inv in invoices if not inv.paid)
 ```
 
-Now type `/elegance-review` in your own project to check your latest changes.
+Now type `/elegance:elegance-review` in your own project to check your latest changes.
 
 ## Pick a skill
 
@@ -79,15 +79,18 @@ Now type `/elegance-review` in your own project to check your latest changes.
 
 On a coding project, use them in order: requirements, architecture, review, communicate. Each also works alone. Each link opens the skill's page for people, with its principles and examples.
 
-## Install it elsewhere
+## Install and update
 
-Copy the whole skill folder.
+**If you copied or uploaded these skills before version 0.3.0,** remove those copies first, or each skill is listed twice. In Claude Code they are the `elegance-*` folders in `~/.claude/skills/`. In claude.ai, delete them where you manage skills.
 
-- **For everyone on a repository:** copy it into that repository's `.claude/skills/`.
-- **Your claude.ai account:** upload the folder as a zip where you manage skills.
-- **Databricks Genie Code:** choose **Customizations**, **Skills**, **New**, then **Upload from computer** ([Databricks skills guide](https://learn.microsoft.com/en-us/azure/databricks/genie-code/skills)).
+| Tool | Install | Update |
+|---|---|---|
+| Claude Code | Follow step 1 of the [quick start](#quick-start). | Run `claude plugin marketplace update elegance`, then `claude plugin update elegance@elegance`, and restart Claude Code. To make this automatic, type `/plugin`, open **Marketplaces** and turn on auto-update for `elegance`. |
+| claude.ai ([guide](https://claude.com/docs/plugins/overview)) | Open **Customize**, **Plugins**, **Add**, **Add marketplace**. Enter `gregorybchambers/elegance`, then add **elegance**. | Select **Check for updates**, or turn on **Sync automatically**. |
+| GitHub Copilot in VS Code ([guide](https://code.visualstudio.com/docs/agent-customization/agent-plugins)) | Run **Chat: Install Plugin from Source** from the Command Palette. Enter `https://github.com/gregorybchambers/elegance`. | Run **Chat: Update Plugins**. |
+| Databricks Genie Code ([guide](https://learn.microsoft.com/en-us/azure/databricks/genie-code/skills)) | Download this repository. Choose **Customizations**, **Skills**, **New**, **Upload from computer**, and upload a whole folder from `skills/`. | Upload the folder again. |
 
-To update, copy the folder again, or copy from a [release](https://github.com/gregorybchambers/elegance/releases).
+**For everyone on a repository:** copy the folders you want from `skills/` into that repository's `.claude/skills/`. Copy them again to update. Copied this way, a skill's command has no prefix: `/elegance-review`.
 
 ## What to know before you act on a finding
 

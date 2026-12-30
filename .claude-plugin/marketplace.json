@@ -1,0 +1,6 @@
+{
+  "name": "elegance",
+  "description": "The elegance skills, from the repository that defines them.",
+  "owner": { "name": "Gregory B. Chambers" },
+  "plugins": [{ "name": "elegance", "source": "./" }]
+}

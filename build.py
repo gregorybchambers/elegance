@@ -19,6 +19,8 @@ and must lens or `drop` every inherited principle, so no principle reaches it st
 
 Every render, template, README.md and CONTRIBUTING.md is checked against the core's [style], and every
 smell must point to a principle its skill has, before anything is written.
+
+.claude-plugin/plugin.json is written too, because installs update only when its version changes.
 """
 
 import json
@@ -158,13 +160,25 @@ def render_skill(standard):
     return files
 
 
+def render_plugin(core):
+    plugin = {
+        "name": "elegance",
+        "version": core["version"],
+        "description": "Skills that teach coding agents to write and review elegant work.",
+        "author": {"name": "Gregory B. Chambers"},
+        "homepage": "https://github.com/gregorybchambers/elegance",
+    }
+    return {".claude-plugin/plugin.json": json.dumps(plugin, indent=2) + "\n"}
+
+
 standards = [
     phase_standard(phase_file, domain)
     for phase_file in sorted((here / "phases").glob("*.toml"))
     for domain in DOMAINS
     if domain in read(phase_file)
 ]
-style = read(here / "principles.toml")["style"]
+core = read(here / "principles.toml")
+style = core["style"]
 for path in (*sorted((here / "templates").iterdir()), here / "README.md", here / "CONTRIBUTING.md"):
     check_style(path.read_text(), style, path.relative_to(here))
 for standard in standards:
@@ -172,7 +186,7 @@ for standard in standards:
     check_style(text, style, standard["skill_name"])
     check_smells(standard)
 
-files = {}
+files = render_plugin(core)
 for standard in standards:
     files |= render_page(standard) | render_skill(standard)
 

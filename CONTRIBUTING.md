@@ -17,7 +17,8 @@ phases/                phase of work: how the skill is used
   architecture.toml      design where things live, before building
   communicate.toml       write documentation for users, and findings and decisions for stakeholders
 templates/             the page and SKILL.md layouts
-build.py               renders skills/ and pages/ from the above
+build.py               renders skills/, pages/ and .claude-plugin/plugin.json from the above
+.claude-plugin/        lets people install the skills as a plugin; marketplace.json is written by hand
 evals/                 test cases for each skill
 ```
 
@@ -36,7 +37,7 @@ SKILL.md stays lean because the examples and sources load only when the agent as
 
 ## Change something
 
-1. Edit a source file (`principles.toml`, a profile or a phase). Never edit `skills/` or `pages/` by hand.
+1. Edit a source file (`principles.toml`, a profile or a phase). Never edit `skills/`, `pages/` or `.claude-plugin/plugin.json` by hand.
 2. Run `python3 build.py` (Python 3.11 or later, no packages needed).
 3. Commit the source and the rendered files together.
 
@@ -47,7 +48,7 @@ SKILL.md stays lean because the examples and sources load only when the agent as
 - a smell points to a principle the skill does not have,
 - a phase that starts afresh (it has a `keep` list) leaves an inherited principle neither restated nor dropped.
 
-GitHub Actions runs the same build on every pull request and fails if the committed `skills/` or `pages/` differ from what the source renders.
+GitHub Actions runs the same build on every pull request and fails if the committed `skills/`, `pages/` or `plugin.json` differ from what the source renders.
 
 ## Scan the skills
 
@@ -94,7 +95,7 @@ Cases that ask for `Bash` run without it here. To grant it, add `Bash` to `--all
 
 ## Versions
 
-Version numbers follow [Semantic Versioning](https://semver.org). The version in `principles.toml` matches the Git tag, which adds a `v` in front. Raise it in the pull request that changes a skill, and tag the release after merging.
+Version numbers follow [Semantic Versioning](https://semver.org). The version in `principles.toml` matches the Git tag, which adds a `v` in front. Raise it in the pull request that changes a skill, and tag the release after merging. `build.py` copies it into `plugin.json`, and installed copies update only when it changes. They update from `main`, so merging the pull request delivers the change.
 
 While the version is below 1.0, choose the number by what changed for someone using the skills:
 
