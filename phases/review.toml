@@ -9,7 +9,7 @@ steps = [
   "Get the change: the diff against the base branch, or the files you were pointed at. Judge the changed lines, reading only as much surrounding code as you need to judge them. Do not audit untouched code.",
   "Read the change once to understand what it is for. Then ask each principle's question of it.",
   "Check every candidate finding against the guards below, and drop any that breaks one.",
-  "Prefer findings that delete, merge or inline. A suggested change that adds code must make the result clearer or stop wrong input from passing unnoticed, and should say how.",
+  "Prefer findings that delete, merge or inline. A suggested change that adds code must make the result clearer, and should say how.",
   "Report as described at the end.",
 ]
 

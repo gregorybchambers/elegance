@@ -210,11 +210,6 @@ sign = "null checks, try/except or fallbacks for data a type or earlier check al
 principle = "Make illegal states unrepresentable"
 
 [[smell]]
-name = "Input ignored or misread"
-sign = "an option, setting or value someone supplies that the code drops, or reads as something they did not mean (an ambiguous date, a typo taken as the default), without telling them"
-principle = "Make illegal states unrepresentable"
-
-[[smell]]
 name = "Wrapper layers"
 sign = "a class or function whose body forwards to one other call"
 principle = "Make modules deep"
