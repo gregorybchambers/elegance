@@ -185,7 +185,7 @@ principle = "Make illegal states unrepresentable"
 
 [[smell]]
 name = "Only the happy path"
-sign = "a requirement for work that runs for minutes, changes real data or sends people's data to another service, with no word on what the person is told before it starts, while it runs, or when it stops partway or reaches a limit"
+sign = "a requirement for work that runs for minutes, changes real data or sends people's data to another service, that leaves out any of three moments: what the person is told before it sends or changes anything, while it runs, and when it stops partway or reaches a limit"
 principle = "Make illegal states unrepresentable"
 
 [[guard]]

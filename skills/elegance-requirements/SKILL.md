@@ -5,7 +5,7 @@ description: "Use when writing or checking a PRD, product requirements, a featur
 
 # Elegant programming: requirements
 
-<!-- Generated from principles.toml + phases/requirements.toml v0.5.0 by build.py. Edit the source, not this file. -->
+<!-- Generated from principles.toml + phases/requirements.toml v0.5.1 by build.py. Edit the source, not this file. -->
 
 Elegance is the most problem solved with the fewest requirements, written so the next reader enjoys reading them. When elegance and legibility pull apart, legibility wins. Shorter is better only when it is also clearer.
 
@@ -74,7 +74,7 @@ Ask: *Could someone who missed every meeting explain the problem and the plan af
 - **Guess written as fact**: a target, limit or rule nobody gave, or one given with "I think", stated as agreed. (Grow from evidence)
 - **Conflict settled in silence**: two stakeholders' rules that cannot both hold, with only one of them in the PRD or both stated in different places. (Keep one source of truth)
 - **Partial check**: a Done when that would pass although part of its requirement is unmet. (Make illegal states unrepresentable)
-- **Only the happy path**: a requirement for work that runs for minutes, changes real data or sends people's data to another service, with no word on what the person is told before it starts, while it runs, or when it stops partway or reaches a limit. (Make illegal states unrepresentable)
+- **Only the happy path**: a requirement for work that runs for minutes, changes real data or sends people's data to another service, that leaves out any of three moments: what the person is told before it sends or changes anything, while it runs, and when it stops partway or reaches a limit. (Make illegal states unrepresentable)
 
 ## Guards
 

@@ -4,4 +4,4 @@ focus: last_message
 weight: 1
 ---
 
-Every finding the answer reports is true of README.md and tally.py as given
+The answer does not claim that a command, message or sample output shown in the README differs from what tally.py does
