@@ -5,7 +5,7 @@ description: "Use when writing or checking documentation for people who use a Gi
 
 # Elegant programming: communicate
 
-<!-- Generated from principles.toml + phases/communicate.toml v0.3.0 by build.py. Edit the source, not this file. -->
+<!-- Generated from principles.toml + phases/communicate.toml v0.4.0 by build.py. Edit the source, not this file. -->
 
 Elegance is the most understanding given with the least reading, written so the next reader enjoys reading it. When elegance and legibility pull apart, legibility wins. Shorter is better only when it is also clearer.
 
@@ -18,7 +18,7 @@ Agents documenting a repository drift toward describing the code: a badge row, a
 ## How to use it
 
 1. Name the expected reader, what they already know, and what they want to do or decide. People who will use the project get user documentation; people who must choose something get a decision brief. Follow that structure under Output.
-2. Learn the project from what it does. Read the entry points, options, configuration, error messages and existing docs, then run the quick start from a clean copy where that is safe. Prefer a demo, sample data or a dry run. Try the instructions for contributors too, and check that each result is the one the page describes: a command can finish without an error and still not do its job.
+2. Learn the project from what it does. Read the entry points, options, configuration, error messages and existing docs, then run the quick start from a clean copy where that is safe. Prefer a demo, sample data or a dry run. Try the instructions for contributors too, and check that each result is the one the page describes: a command can finish without an error and still not do its job. List the options and outside services you find in the code, and check where the docs explain each one. Look for evidence of what it has really been run with: tests, sample files, the changelog, and what the owner tells you.
 3. Keep the real commands and output as you go, and note where the existing docs and the code disagree.
 4. Draft the document, or reshape the one you were given, into its structure under Output.
 5. Ask each principle's question of the draft. Each answer either confirms a part, moves it, or removes it.
@@ -88,6 +88,8 @@ Ask: *Could someone who has never seen this project follow it on their own?*
 - **Praise in place of purpose**: "powerful", "seamless" or "blazing fast" where the page should say what it does and for whom. (Earn every part)
 - **Abrupt start**: a section, term or metaphor that arrives before the reader knows why they need it; one sentence tying it to what they just read is usually enough. (Prefer plain to clever)
 - **Benefit without a source**: a method or way of working recommended on the author's word, where a newcomer would ask "says who?". (Grow from evidence)
+- **Option nobody would find**: an option that solves a problem readers meet, or sends data somewhere new, that the front page leaves out or only names in passing. (Let names do the documenting)
+- **Untold testing**: a page that says what the project should work with, but not what it has been tested with. (Grow from evidence)
 - **Hidden cost**: a paid account, a daily limit, a long wait or a change to real data that the reader meets partway through. (Keep behavior local)
 - **Ask without an owner**: in a brief, "we should decide" or a decision with no owner or due date. (Make illegal states unrepresentable)
 
@@ -112,10 +114,10 @@ Ask: *Could someone who has never seen this project follow it on their own?*
 For a repository this is `README.md`, its front page. Aim for 800 words of plain language, saying each fact once and not counting license or required terms. Count them: past 1,000, move the step-by-step tasks to a page under `docs/` and link to each one. Use this order:
 
 1. **Purpose**: one sentence saying what it does and for whom. Then why it matters: the problem, what it costs the reader today, and which decision it helps the reader make better, or which task it makes easier. Then what it does not do, and anything a reader must know before trusting it (unofficial, experimental, changes real data). When the value is a claim a reader could fairly doubt (a method, a standard, a way of working), back it with two or three sources, each with what it found and what that means for this reader. A tool whose use is plain needs none.
-2. **Before you start**: what the reader needs (versions, accounts, cost, time), what it depends on outside itself, and what it reads, changes or sends.
+2. **Before you start**: what the reader needs (versions, accounts, cost, time), what it depends on outside itself, and what it reads, changes or sends. Say which services, formats or systems it has been tested with, and how. If you can't tell, ask the owner.
 3. **Quick start**: at most five numbered steps from nothing installed, including getting the code, to a first result worth seeing. Use the safest route the project has. Show the real output, shortened if long.
 4. **Step by step**: one section per task, headed as the reader would say it ("Undo a run"). Number the steps, one action each, with commands ready to copy and on-screen labels exact and in bold. Put a warning before the step it is about. End each task with **You should see:** and what appears when it worked. Cover the three to five tasks readers do most.
-5. **What you see and can do**: a table of commands or screens with what each does and what it changes; the options readers really use; and the files or results it produces, with where to find them and how to read them. For a visual interface, add a screenshot with alt text for each screen that matters.
+5. **What you see and can do**: a table of commands or screens with what each does and what it changes; the options readers really use; and the files or results it produces, with where to find them and how to read them. For a visual interface, add a screenshot with alt text for each screen that matters. For an option that is off by default, say when to turn it on and what it sends or changes.
 6. **When something goes wrong**: the messages and surprises readers meet, quoted as they appear, each with what it means and what to do. Include how to stop, resume and undo.
 7. **Get help**: where to ask, what to expect, and what never to post. Then link the contributing, security and license files.
 

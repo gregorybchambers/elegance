@@ -34,7 +34,7 @@ drift = "Agents documenting a repository drift toward describing the code: a bad
 
 steps = [
   "Name the expected reader, what they already know, and what they want to do or decide. People who will use the project get user documentation; people who must choose something get a decision brief. Follow that structure under Output.",
-  "Learn the project from what it does. Read the entry points, options, configuration, error messages and existing docs, then run the quick start from a clean copy where that is safe. Prefer a demo, sample data or a dry run. Try the instructions for contributors too, and check that each result is the one the page describes: a command can finish without an error and still not do its job.",
+  "Learn the project from what it does. Read the entry points, options, configuration, error messages and existing docs, then run the quick start from a clean copy where that is safe. Prefer a demo, sample data or a dry run. Try the instructions for contributors too, and check that each result is the one the page describes: a command can finish without an error and still not do its job. List the options and outside services you find in the code, and check where the docs explain each one. Look for evidence of what it has really been run with: tests, sample files, the changelog, and what the owner tells you.",
   "Keep the real commands and output as you go, and note where the existing docs and the code disagree.",
   "Draft the document, or reshape the one you were given, into its structure under Output.",
   "Ask each principle's question of the draft. Each answer either confirms a part, moves it, or removes it.",
@@ -48,10 +48,10 @@ output = '''
 For a repository this is `README.md`, its front page. Aim for 800 words of plain language, saying each fact once and not counting license or required terms. Count them: past 1,000, move the step-by-step tasks to a page under `docs/` and link to each one. Use this order:
 
 1. **Purpose**: one sentence saying what it does and for whom. Then why it matters: the problem, what it costs the reader today, and which decision it helps the reader make better, or which task it makes easier. Then what it does not do, and anything a reader must know before trusting it (unofficial, experimental, changes real data). When the value is a claim a reader could fairly doubt (a method, a standard, a way of working), back it with two or three sources, each with what it found and what that means for this reader. A tool whose use is plain needs none.
-2. **Before you start**: what the reader needs (versions, accounts, cost, time), what it depends on outside itself, and what it reads, changes or sends.
+2. **Before you start**: what the reader needs (versions, accounts, cost, time), what it depends on outside itself, and what it reads, changes or sends. Say which services, formats or systems it has been tested with, and how. If you can't tell, ask the owner.
 3. **Quick start**: at most five numbered steps from nothing installed, including getting the code, to a first result worth seeing. Use the safest route the project has. Show the real output, shortened if long.
 4. **Step by step**: one section per task, headed as the reader would say it ("Undo a run"). Number the steps, one action each, with commands ready to copy and on-screen labels exact and in bold. Put a warning before the step it is about. End each task with **You should see:** and what appears when it worked. Cover the three to five tasks readers do most.
-5. **What you see and can do**: a table of commands or screens with what each does and what it changes; the options readers really use; and the files or results it produces, with where to find them and how to read them. For a visual interface, add a screenshot with alt text for each screen that matters.
+5. **What you see and can do**: a table of commands or screens with what each does and what it changes; the options readers really use; and the files or results it produces, with where to find them and how to read them. For a visual interface, add a screenshot with alt text for each screen that matters. For an option that is off by default, say when to turn it on and what it sends or changes.
 6. **When something goes wrong**: the messages and surprises readers meet, quoted as they appear, each with what it means and what to do. Include how to stop, resume and undo.
 7. **Get help**: where to ask, what to expect, and what never to post. Then link the contributing, security and license files.
 
@@ -270,6 +270,16 @@ principle = "Prefer plain to clever"
 [[core.smell]]
 name = "Benefit without a source"
 sign = "a method or way of working recommended on the author's word, where a newcomer would ask \"says who?\""
+principle = "Grow from evidence"
+
+[[core.smell]]
+name = "Option nobody would find"
+sign = "an option that solves a problem readers meet, or sends data somewhere new, that the front page leaves out or only names in passing"
+principle = "Let names do the documenting"
+
+[[core.smell]]
+name = "Untold testing"
+sign = "a page that says what the project should work with, but not what it has been tested with"
 principle = "Grow from evidence"
 
 [[core.smell]]
