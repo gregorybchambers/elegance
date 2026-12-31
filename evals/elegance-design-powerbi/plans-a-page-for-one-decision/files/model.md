@@ -4,7 +4,7 @@ Import model, refreshed daily at 5 AM. Fiscal months match calendar months.
 
 ## Tables
 
-- **Sales** (one row per receipt line): Date, StoreKey, ProductKey, Quantity, Net Amount (US dollars, returns already taken out)
+- **Sales** (one row per receipt line): Receipt No, Date, StoreKey, ProductKey, Quantity, Net Amount (US dollars, returns already taken out)
 - **Targets** (one row per store and month): Month, StoreKey, Target Amount. Stores in their first three months have no target.
 - **Store** (61 rows): StoreKey, Store Name, Region (North, South, East, West), City, Manager Name, Open Date
 - **Product**: ProductKey, Product Name, Category (9 values)

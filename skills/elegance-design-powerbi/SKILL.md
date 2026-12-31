@@ -17,9 +17,9 @@ Report pages built by agents start from a template: a row of cards, four charts 
 
 ## How to use it
 
-1. Name the reader, the decision they make with this page and the one question it answers. If nobody told you, take the likeliest from the request and the model, and say you assumed it. A second question gets a second page.
+1. Name the reader, the decision they make with this page and the one question it answers. If nobody told you, take the likeliest from the request and the model, and say you assumed it. A second question gets a second page. Note any person or unit, such as a store, region or profit center, that the page holds to a number: they are its readers too.
 2. Read what the model really has: its measures, targets, dates, row-level security and last loaded date. Use its measures, and list any measure the page needs that is missing.
-3. Plan the page before choosing a chart: the headline, then what explains it, then the way to detail. When checking a page, read its files or picture instead.
+3. Plan the page before choosing a chart: the headline, then what explains it, then what the reader can do about it, then the way to detail. When checking a page, read its files or picture instead.
 4. Ask each principle's question of it, then check every change against the guards below.
 5. Try the hard cases: a filter with no rows, two items selected, a missing target, a long name, a bad month, a reader who sees only their own rows, and a phone if readers use one. If you cannot open the report, work each case through the measures and say you have not seen it.
 6. Deliver it as described at the end. If the report files are wanted too, hand the page plan to the skill or tool that writes them, such as Microsoft's `powerbi-report-cli`. The plan replaces that skill's own steps for tone, signature visual and filling the page; the rest of that skill still applies.
@@ -37,7 +37,7 @@ Open with the answer, as a sentence from a measure, so it changes with every fil
 Ask: *If I change a slicer or the data refreshes, is every sentence on this page still true?*
 
 ### Make modules deep
-Keep the page to the answer and what explains it. Put rows and breakdowns one step away, on a drillthrough page or in a tooltip, and say on the page how to get there. Few readers think to right-click a bar, so detail nobody mentions is detail nobody finds.
+Keep the page to the answer and what explains it, likely causes included. Put rows and breakdowns one step away, on a drillthrough page or in a tooltip, and say on the page how to get there. Few readers think to right-click a bar, so detail nobody mentions is detail nobody finds.
 
 Ask: *Would a first-time reader know there is more, and how to come back?*
 
@@ -76,10 +76,16 @@ Use sorted bars for comparing and straight lines for time. Keep color for what d
 
 Ask: *With eyes half closed, does only what needs attention stand out?*
 
+### Start a conversation, not a verdict
+When a page holds a person or a unit to a number, say so openly, then help both sides work out why and agree what happens next. Show the gap with what may explain it, what is improving, and a place for their side of it. A list of who is behind asks its reader only to recognize a name. People who feel judged by it defend the number or hide the problem, and the reader learns less.
+
+Ask: *Would the person behind this number call the page fair, and would it help them ask for help?*
+
 ## Smells to look for
 
 - **Summary that repeats the page**: a box at the top whose lines all appear again in the sections below. (Keep one source of truth)
 - **Name as headline**: the largest text is the app's name or a section label. (Measure what answers a question)
+- **Wall of shame**: people or units ranked worst to best, or painted red, with nothing to explain the gap or show what is going well. (Start a conversation, not a verdict)
 - **Typed finding**: a number, direction or cause typed into a text box, title or alt text. (Measure what answers a question)
 - **Wall of cards**: a row of numbers with no target or prior period, most of them shown again in the charts. (Keep one source of truth)
 - **Unexplained blank**: an empty visual, or a blank turned into 0, with no words to say why. (Make illegal states unrepresentable)
@@ -96,6 +102,8 @@ Ask: *With eyes half closed, does only what needs attention stand out?*
 - Never turn a blank into 0 to tidy a page. No data and none sold are different answers.
 - Take the as-of date from the data, not from TODAY(), which looks fresh even when the refresh failed.
 - A headline says what the measures show. It names a cause only when a measure works that cause out.
+- Kind is not vague. State a shortfall plainly, and let context make it fair. A likely cause is a question to ask, not a finding.
+- Name a person only where the reader needs to reach them, never as a label on a number. The model rarely holds notes or agreed next steps: say what data source they need, and never fill them in.
 - Use only measures the model has. Mark a new one as new, and never invent a field, a target or a value. A title can use only a measure defined in the model; show one kept in the report in a card.
 - Keep text at 4.5:1 contrast and chart marks at 3:1, never let color alone carry meaning, and give each visual alt text. Nothing the reader must know sits only in a tooltip.
 - Keep the visual header icons where readers use them: they hold filter details, focus mode and the data table.
@@ -112,9 +120,10 @@ For a new page or a redesign, give these parts in this order:
 3. **Page**: one table in reading order, with columns Place · Visual · Question it answers · Fields and measures · Title. Mark each title as typed or from a measure.
 4. **Filters**: each slicer, its starting value, and whether readers' choices are saved.
 5. **Detail**: where each drillthrough or tooltip leads, and the words on the page that say so.
-6. **Still needed**: measures missing from the model, what you assumed, and which hard cases you could not see.
+6. **Conversation**, when the page holds a person or unit to a number: the question it helps the reader ask, and where their explanation and the agreed next step are kept.
+7. **Still needed**: measures or data missing from the model, what you assumed, and which hard cases you could not see.
 
-When you were asked to change report files, make the change and reply with the question the page answers, what you removed and parts 5 and 6.
+When you were asked to change report files, make the change and reply with the question the page answers, what you removed and parts 5 to 7.
 
 ### Review
 

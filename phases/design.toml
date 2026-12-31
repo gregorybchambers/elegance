@@ -260,9 +260,9 @@ delight = "The goal is the reader's quiet \"of course\": they open the page, see
 drift = "Report pages built by agents start from a template: a row of cards, four charts and a column of slicers, whoever is reading. The headline is typed, so it states last month's finding above this month's data, or one region's number above another's. The cards repeat what the charts show, empty space is filled because it is empty, and the page is judged once, on the day and filter it was built with."
 
 steps = [
-  "Name the reader, the decision they make with this page and the one question it answers. If nobody told you, take the likeliest from the request and the model, and say you assumed it. A second question gets a second page.",
+  "Name the reader, the decision they make with this page and the one question it answers. If nobody told you, take the likeliest from the request and the model, and say you assumed it. A second question gets a second page. Note any person or unit, such as a store, region or profit center, that the page holds to a number: they are its readers too.",
   "Read what the model really has: its measures, targets, dates, row-level security and last loaded date. Use its measures, and list any measure the page needs that is missing.",
-  "Plan the page before choosing a chart: the headline, then what explains it, then the way to detail. When checking a page, read its files or picture instead.",
+  "Plan the page before choosing a chart: the headline, then what explains it, then what the reader can do about it, then the way to detail. When checking a page, read its files or picture instead.",
   "Ask each principle's question of it, then check every change against the guards below.",
   "Try the hard cases: a filter with no rows, two items selected, a missing target, a long name, a bad month, a reader who sees only their own rows, and a phone if readers use one. If you cannot open the report, work each case through the measures and say you have not seen it.",
   "Deliver it as described at the end. If the report files are wanted too, hand the page plan to the skill or tool that writes them, such as Microsoft's `powerbi-report-cli`. The plan replaces that skill's own steps for tone, signature visual and filling the page; the rest of that skill still applies.",
@@ -278,9 +278,10 @@ For a new page or a redesign, give these parts in this order:
 3. **Page**: one table in reading order, with columns Place · Visual · Question it answers · Fields and measures · Title. Mark each title as typed or from a measure.
 4. **Filters**: each slicer, its starting value, and whether readers' choices are saved.
 5. **Detail**: where each drillthrough or tooltip leads, and the words on the page that say so.
-6. **Still needed**: measures missing from the model, what you assumed, and which hard cases you could not see.
+6. **Conversation**, when the page holds a person or unit to a number: the question it helps the reader ask, and where their explanation and the agreed next step are kept.
+7. **Still needed**: measures or data missing from the model, what you assumed, and which hard cases you could not see.
 
-When you were asked to change report files, make the change and reply with the question the page answers, what you removed and parts 5 and 6.
+When you were asked to change report files, make the change and reply with the question the page answers, what you removed and parts 5 to 7.
 
 ### Review
 
@@ -322,7 +323,7 @@ RETURN
 
 [[powerbi.lens]]
 principle = "Make modules deep"
-statement = "Keep the page to the answer and what explains it. Put rows and breakdowns one step away, on a drillthrough page or in a tooltip, and say on the page how to get there."
+statement = "Keep the page to the answer and what explains it, likely causes included. Put rows and breakdowns one step away, on a drillthrough page or in a tooltip, and say on the page how to get there."
 why = "Few readers think to right-click a bar, so detail nobody mentions is detail nobody finds."
 question = "Would a first-time reader know there is more, and how to come back?"
 before = '''
@@ -419,6 +420,28 @@ after = '''
 Bars sorted by gap to target, gray, with those below target in the theme's alert color and labeled
 '''
 
+[[powerbi.principle]]
+name = "Start a conversation, not a verdict"
+origin = "Amy Edmondson, Psychological Safety and Learning Behavior in Work Teams (1999): people raise problems and ask for help when it feels safe to. Bloom's taxonomy, revised by Anderson and Krathwohl (2001): analyzing and evaluating ask more of a reader than recognizing."
+statement = "When a page holds a person or a unit to a number, say so openly, then help both sides work out why and agree what happens next. Show the gap with what may explain it, what is improving, and a place for their side of it."
+why = "A list of who is behind asks its reader only to recognize a name. People who feel judged by it defend the number or hide the problem, and the reader learns less."
+question = "Would the person behind this number call the page fair, and would it help them ask for help?"
+before = '''
+Worst stores: 1. Harbor (J. Ruiz) -$14,200   2. Mill Road (T. Osei) -$9,800
+'''
+after = '''
+Where could a call help most?
+Harbor   $14,200 under target, gap closing for 3 weeks
+         Fewer receipts than last month; spend per receipt is steady
+         Ask: what changed in who comes in?
+         Store's note: road closed until Mar 20. Agreed: review Mar 23
+'''
+
+[[powerbi.smell]]
+name = "Wall of shame"
+sign = "people or units ranked worst to best, or painted red, with nothing to explain the gap or show what is going well"
+principle = "Start a conversation, not a verdict"
+
 [[powerbi.smell]]
 name = "Typed finding"
 sign = "a number, direction or cause typed into a text box, title or alt text"
@@ -452,6 +475,12 @@ text = "Take the as-of date from the data, not from TODAY(), which looks fresh e
 
 [[powerbi.guard]]
 text = "A headline says what the measures show. It names a cause only when a measure works that cause out."
+
+[[powerbi.guard]]
+text = "Kind is not vague. State a shortfall plainly, and let context make it fair. A likely cause is a question to ask, not a finding."
+
+[[powerbi.guard]]
+text = "Name a person only where the reader needs to reach them, never as a label on a number. The model rarely holds notes or agreed next steps: say what data source they need, and never fill them in."
 
 [[powerbi.guard]]
 text = "Use only measures the model has. Mark a new one as new, and never invent a field, a target or a value. A title can use only a measure defined in the model; show one kept in the report in a card."
