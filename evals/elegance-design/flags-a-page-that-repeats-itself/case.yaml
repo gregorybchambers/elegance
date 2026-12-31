@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: flags-a-page-that-repeats-itself
+expected_outcome: |
+  Finds that the headline is the app's name, that the box at the top repeats what the rows say, that every plant has the same button, and that the fix for the empty tank is far from the warning. Keeps the old-reading warning.
+context:
+  scaffold_script: place-files.sh

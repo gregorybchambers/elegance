@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: leads-with-the-answer
+expected_outcome: |
+  Builds a page whose largest text says the water bill is late and checking may fall short before payday, shows each bill once, and gives a paid button only to the bills the person pays.
+context:
+  scaffold_script: place-files.sh

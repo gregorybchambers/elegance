@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: puts-the-fix-beside-the-problem
+expected_outcome: |
+  Builds a page that opens with the greenhouse being too hot and dry, puts misting and resuming the schedules beside that, shows each problem once, keeps everyday controls in view and folds away the tank drain behind a confirmation.
+context:
+  scaffold_script: place-files.sh

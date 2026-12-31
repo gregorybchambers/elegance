@@ -1,0 +1,13 @@
+{"today":"2026-03-11","next_payday":"2026-03-20",
+"bills":[
+{"id":"rent","name":"Rent","category":"Home","due":"2026-03-01","cents":164000,"amount_is":"exact","autopay":false,"status":"paid","paid_on":"2026-03-01","account":"checking"},
+{"id":"water","name":"Millbrook Township Municipal Water and Sewer Authority","category":"Utilities","due":"2026-03-09","cents":8812,"amount_is":"exact","autopay":false,"status":"unpaid","paid_on":null,"account":"checking"},
+{"id":"power","name":"Lakeside Electric","category":"Utilities","due":"2026-03-14","cents":13100,"amount_is":"estimate","autopay":true,"status":"scheduled","paid_on":null,"account":"checking"},
+{"id":"phone","name":"Tern Mobile","category":"Phone","due":"2026-03-16","cents":7450,"amount_is":"exact","autopay":true,"status":"scheduled","paid_on":null,"account":"savings"},
+{"id":"dentist","name":"Dr. Oyelaran, crown (2 of 3)","category":"Health","due":"2026-03-18","cents":31000,"amount_is":"exact","autopay":false,"status":"unpaid","paid_on":null,"account":"checking"},
+{"id":"gas","name":"Valley Gas","category":"Utilities","due":"2026-03-19","cents":-2240,"amount_is":"exact","autopay":true,"status":"scheduled","paid_on":null,"account":"checking"},
+{"id":"car","name":"Car insurance","category":"Car","due":"2026-03-24","cents":11600,"amount_is":"exact","autopay":true,"status":"scheduled","paid_on":null,"account":"checking"},
+{"id":"stream","name":"Lantern Streaming","category":"Fun","due":"2026-03-28","cents":1599,"amount_is":"exact","autopay":true,"status":"scheduled","paid_on":null,"account":"checking"}],
+"accounts":[
+{"id":"checking","name":"Everyday checking","balance_cents":46120,"as_of":"2026-03-07T05:00:00-05:00","sync":"failed"},
+{"id":"savings","name":"Savings","balance_cents":212000,"as_of":"2026-03-11T05:00:00-05:00","sync":"ok"}]}
