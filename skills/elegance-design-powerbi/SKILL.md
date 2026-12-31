@@ -77,7 +77,7 @@ Use sorted bars for comparing and straight lines for time. Keep color for what d
 Ask: *With eyes half closed, does only what needs attention stand out?*
 
 ### Start a conversation, not a verdict
-When a page holds a person or a unit to a number, say so openly, then help both sides work out why and agree what happens next. Show the gap with what may explain it, what is improving, and a place for their side of it. A list of who is behind asks its reader only to recognize a name. People who feel judged by it defend the number or hide the problem, and the reader learns less.
+When a page holds a person or a unit to a number, say so openly, then help both sides work out why and agree what happens next. On the page itself, not only in the plan, put beside each gap what may explain it, whether it is closing, a question to open with, and their side of it once there is data for that. Name what is going well too. A list of who is behind asks its reader only to recognize a name. People who feel judged by it defend the number or hide the problem, and the reader learns less.
 
 Ask: *Would the person behind this number call the page fair, and would it help them ask for help?*
 
@@ -120,7 +120,7 @@ For a new page or a redesign, give these parts in this order:
 3. **Page**: one table in reading order, with columns Place · Visual · Question it answers · Fields and measures · Title. Mark each title as typed or from a measure.
 4. **Filters**: each slicer, its starting value, and whether readers' choices are saved.
 5. **Detail**: where each drillthrough or tooltip leads, and the words on the page that say so.
-6. **Conversation**, when the page holds a person or unit to a number: the question it helps the reader ask, and where their explanation and the agreed next step are kept.
+6. **Conversation**, when the page holds a person or unit to a number: where the page shows a question to open with and what is going well, where their explanation and the agreed next step are kept, and whether they can see the page before the talk.
 7. **Still needed**: measures or data missing from the model, what you assumed, and which hard cases you could not see.
 
 When you were asked to change report files, make the change and reply with the question the page answers, what you removed and parts 5 to 7.

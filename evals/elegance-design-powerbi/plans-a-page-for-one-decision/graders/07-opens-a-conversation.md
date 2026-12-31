@@ -6,4 +6,4 @@ focus:
 weight: 1
 ---
 
-Treats the call as a conversation: gives the regional manager a question to ask or a way to offer help, and says where the store's own explanation or agreed next step would be kept, noting that the model has no data for it.
+A visual, column, title or text on the report page itself gives the regional manager a question to open the call with or a way to offer help. Advice that appears only in the plan's notes does not count.
