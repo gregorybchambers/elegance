@@ -1,5 +1,7 @@
 """Render each listed pairing of phase and domain into a human page and an agent skill.
 
+One more skill, `elegance`, is rendered from templates/entry.md. It lists the others by their descriptions and picks one.
+
 The standard has one source, read in three layers:
   principles.toml         the core: principles, smells and guards
   profiles/<domain>.toml  a domain (data, fabric), built on the core or on the profile its `extends` names
@@ -160,6 +162,13 @@ def render_skill(standard):
     return files
 
 
+def render_entry(standards, version):
+    """The skill that picks one of the others, so its list is always the skills rendered here."""
+    skills = "\n".join(f"- `{s['skill_name']}`: {s['skill_description']}" for s in standards)
+    entry = (here / "templates" / "entry.md").read_text()
+    return {"skills/elegance/SKILL.md": entry.format(skills=skills, version=version)}
+
+
 def render_plugin(core):
     plugin = {
         "name": "elegance",
@@ -186,7 +195,7 @@ for standard in standards:
     check_style(text, style, standard["skill_name"])
     check_smells(standard)
 
-files = render_plugin(core)
+files = render_plugin(core) | render_entry(standards, core["version"])
 for standard in standards:
     files |= render_page(standard) | render_skill(standard)
 
@@ -198,3 +207,4 @@ for name, text in files.items():
     (here / name).write_text(text)
 for standard in standards:
     print(f"rendered {standard['skill_name']}")
+print("rendered elegance")

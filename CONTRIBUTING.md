@@ -16,7 +16,7 @@ phases/                phase of work: how the skill is used
   review.toml            check finished work (keeps everything its domain defines)
   architecture.toml      design where things live, before building
   communicate.toml       write documentation for users, and findings and decisions for stakeholders
-templates/             the page and SKILL.md layouts
+templates/             the page and SKILL.md layouts, and entry.md, the skill behind /elegance
 build.py               renders skills/, pages/ and .claude-plugin/plugin.json from the above
 .claude-plugin/        lets people install the skills as a plugin; marketplace.json is written by hand
 evals/                 test cases for each skill
@@ -61,7 +61,7 @@ skillspector scan skills --recursive --no-llm --fail-on-findings --fail-on-incom
 
 ## Add a pairing
 
-A pairing is one phase for one domain, and only the ones a phase file lists are rendered. `[fabric]` in `phases/architecture.toml` renders `elegance-architecture-fabric`, and `[core]` renders `elegance-architecture`. Listing only the ones in use keeps skill descriptions distinct enough for an agent to pick the right one, so add a pairing when you find yourself needing it, not to fill the grid.
+A pairing is one phase for one domain, and only the ones a phase file lists are rendered. `[fabric]` in `phases/architecture.toml` renders `elegance-architecture-fabric`, and `[core]` renders `elegance-architecture`. The `elegance` skill, which picks one of the others, lists each by its `skill_description`, so a new skill appears there without further work. Listing only the ones in use keeps skill descriptions distinct enough for an agent to pick the right one, so add a pairing when you find yourself needing it, not to fill the grid.
 
 To add, say, `elegance-architecture-data`:
 

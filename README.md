@@ -62,9 +62,13 @@ def total_unpaid(invoices: Iterable[Invoice]) -> int:
     return sum(inv.amount_cents for inv in invoices if not inv.paid)
 ```
 
-Now type `/elegance:elegance-review` in your own project to check your latest changes.
+Now type `/elegance` in your own project. It finds what you are working on, says which skill fits, and uses it.
 
-## Pick a skill
+## Use one command, or pick a skill
+
+`/elegance` picks for you. It looks at what you asked, the conversation, then your latest changes. With no other instruction it checks what is there and leaves your files alone. Add a few words to steer it, as in `/elegance is the README ready for beginners?`. If nothing fits, or there is nothing to check, it says so. Outside Claude Code, ask in words: "use elegance here".
+
+To choose for yourself, name one of these:
 
 | Skill | Use it when |
 |---|---|
@@ -90,7 +94,7 @@ On a coding project, use them in order: requirements, architecture, review, comm
 | GitHub Copilot in VS Code ([guide](https://code.visualstudio.com/docs/agent-customization/agent-plugins)) | Run **Chat: Install Plugin from Source** from the Command Palette. Enter `https://github.com/gregorybchambers/elegance`. | Run **Chat: Update Plugins**. |
 | Databricks Genie Code ([guide](https://learn.microsoft.com/en-us/azure/databricks/genie-code/skills)) | Download this repository. Choose **Customizations**, **Skills**, **New**, **Upload from computer**, and upload a whole folder from `skills/`. | Upload the folder again. |
 
-**For everyone on a repository:** copy the folders you want from `skills/` into that repository's `.claude/skills/`. Copy them again to update. Copied this way, a skill's command has no prefix: `/elegance-review`.
+**For everyone on a repository:** copy the folders you want from `skills/` into that repository's `.claude/skills/`. Copy them again to update. Copied this way, a skill's command has no prefix: `/elegance-review`. The `elegance` folder only picks among the others, so copy it along with them.
 
 ## What to know before you act on a finding
 
