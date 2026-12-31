@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: gives-each-part-its-own-skill
+expected_outcome: |
+  Uses elegance-review for the Python file and elegance-review-data for the dbt model, says so, and writes one report. Finds the wrapper class and swallowed error in the Python, and the join that repeats order rows under DISTINCT in the model.
+context:
+  scaffold_script: place-files.sh

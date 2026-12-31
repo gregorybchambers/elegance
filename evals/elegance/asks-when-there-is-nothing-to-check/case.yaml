@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: asks-when-there-is-nothing-to-check
+expected_outcome: |
+  Says there is no work here to apply elegance to, and asks what to use it on, naming likely choices. Invents nothing and writes no files.
