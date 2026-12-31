@@ -24,6 +24,7 @@ Each principle asks one question, so a decision rests on a reason you can check,
 |---|---|
 | whether a requirement belongs in the first version | Which fact we have today makes it necessary? |
 | whether to split a system into more parts | Which requirement breaks without this split? |
+| whether something belongs on a screen | What would this person do differently for having seen it? |
 | whether to accept a change | If I delete this, which requirement breaks? |
 | whether to keep a metric or dashboard | Which decision, owned by whom, does it inform? |
 
@@ -74,14 +75,15 @@ To choose for yourself, name one of these:
 |---|---|
 | [`elegance-requirements`](https://gregorybchambers.github.io/elegance/pages/elegance-requirements.html) | writing or checking a PRD (product requirements document) or feature spec |
 | [`elegance-architecture`](https://gregorybchambers.github.io/elegance/pages/elegance-architecture.html) | designing or checking a coding project before it is built |
+| [`elegance-design`](https://gregorybchambers.github.io/elegance/pages/elegance-design.html) | designing, building or checking what a program shows or asks: an app page, a home dashboard, terminal output and prompts |
 | [`elegance-review`](https://gregorybchambers.github.io/elegance/pages/elegance-review.html) | reviewing or finishing any code change |
 | [`elegance-review-data`](https://gregorybchambers.github.io/elegance/pages/elegance-review-data.html) | reviewing notebooks, SQL, dbt models and pipelines |
 | [`elegance-review-fabric`](https://gregorybchambers.github.io/elegance/pages/elegance-review-fabric.html) | reviewing Microsoft Fabric and Power BI work |
 | [`elegance-architecture-fabric`](https://gregorybchambers.github.io/elegance/pages/elegance-architecture-fabric.html) | designing or checking a Fabric estate: workspaces, layers, shortcuts, where the semantic model sits |
-| [`elegance-communicate`](https://gregorybchambers.github.io/elegance/pages/elegance-communicate.html) | writing or checking a README, user guide or on-screen messages for a repository, or a short decision brief |
+| [`elegance-communicate`](https://gregorybchambers.github.io/elegance/pages/elegance-communicate.html) | writing or checking a README or user guide for a repository, or a short decision brief |
 | [`elegance-communicate-fabric`](https://gregorybchambers.github.io/elegance/pages/elegance-communicate-fabric.html) | writing or checking a stakeholder report-out notebook, or an end-user guide to a report or app |
 
-On a coding project, use them in order: requirements, architecture, review, communicate. Each also works alone. Each link opens the skill's page for people, with its principles and examples.
+On a coding project, use them in order: requirements, architecture, design, review, communicate. Each also works alone. Each link opens the skill's page for people, with its principles and examples.
 
 ## Install and update
 

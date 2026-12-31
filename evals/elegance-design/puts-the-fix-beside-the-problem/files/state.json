@@ -1,0 +1,17 @@
+{"now":"2026-06-14T08:12:00-04:00",
+"devices":[
+{"id":"vent-n","name":"North vent","kind":"vent","state":"open","last_seen":"2026-06-14T08:09:10-04:00","rssi":-61,"firmware":"2.1.4"},
+{"id":"vent-s","name":"South vent","kind":"vent","state":"closed","last_seen":"2026-06-14T02:31:00-04:00","rssi":-88,"firmware":"2.1.4"},
+{"id":"heater","name":"Heater","kind":"heater","state":"off","last_seen":"2026-06-14T08:10:44-04:00","rssi":-55,"firmware":"1.9.0"},
+{"id":"mist","name":"Misting line","kind":"valve","state":"off","last_seen":"2026-06-14T08:08:30-04:00","rssi":-64,"firmware":"2.1.4"},
+{"id":"fan","name":"Circulation fan","kind":"fan","state":"on","last_seen":"2026-06-14T08:11:02-04:00","rssi":-58,"firmware":"2.0.0"}],
+"readings":[
+{"id":"temp","name":"Air temperature","value":31.4,"unit":"°C","low":16,"high":29,"last_seen":"2026-06-14T08:10:44-04:00"},
+{"id":"hum","name":"Humidity","value":48,"unit":"%","low":55,"high":80,"last_seen":"2026-06-14T08:10:44-04:00"},
+{"id":"soil","name":"Soil moisture, tomato bed","value":37,"unit":"%","low":30,"high":60,"last_seen":"2026-06-13T21:02:00-04:00"},
+{"id":"tank","name":"Nutrient tank","value":142,"unit":"L","low":40,"high":200,"last_seen":"2026-06-14T08:07:00-04:00"}],
+"schedules":[
+{"id":"mist-am","name":"Morning misting","at":"07:00","enabled":true,"last_run":{"at":"2026-06-14T07:00:00-04:00","result":"skipped","reason":"hold"}},
+{"id":"vents-am","name":"Open vents","at":"07:30","enabled":true,"last_run":{"at":"2026-06-13T07:30:00-04:00","result":"done","reason":null}},
+{"id":"vents-pm","name":"Close vents","at":"20:30","enabled":true,"last_run":{"at":"2026-06-13T20:30:00-04:00","result":"failed","reason":"vent-n no answer"}}],
+"hold":{"until":"2026-06-14T10:00:00-04:00","set_at":"2026-06-14T06:00:00-04:00"}}

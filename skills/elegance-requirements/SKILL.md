@@ -5,7 +5,7 @@ description: "Use when writing or checking a PRD, product requirements, a featur
 
 # Elegant programming: requirements
 
-<!-- Generated from principles.toml + phases/requirements.toml v0.6.0 by build.py. Edit the source, not this file. -->
+<!-- Generated from principles.toml + phases/requirements.toml v0.7.0 by build.py. Edit the source, not this file. -->
 
 Elegance is the most problem solved with the fewest requirements, written so the next reader enjoys reading them. When elegance and legibility pull apart, legibility wins. Shorter is better only when it is also clearer.
 
@@ -91,7 +91,7 @@ A new PRD has a title, a line naming its owner, status and date needed, and then
 
 1. **Problem**: two to five sentences. Who has it, what it costs, and what causes it, with the numbers you were given. Name no solution.
 2. **Goals**: a table with columns Goal · Measure · Today · Target. Number them G1, G2. One to three is usual.
-3. **Requirements**: a table with columns # · Requirement · Serves · Done when, most important first. Serves names a goal or a constraint. Done when is a check someone could run. For work that runs for minutes, changes real data or sends people's data to another service, it also covers what the person is told before it starts, while it runs and if it stops partway.
+3. **Requirements**: a table with columns # · Requirement · Serves · Done when, most important first. Serves names a goal or a constraint. Done when is a check someone could run. For work that runs for minutes, changes real data or sends people's data to another service, it also covers what the person is told before it starts, while it runs and if it stops partway. For work that starts by itself, it also covers how the person learns that a run was skipped or failed, and why.
 4. **Constraints**: limits imposed from outside (policy, date, contract, an existing system), each with who or what imposes it.
 5. **Left out**: each request not taken up, why, and what would bring it back.
 6. **Open questions**: a table with columns Question · Who decides · Until then, which says what to build meanwhile. Conflicts between stakeholders go here.

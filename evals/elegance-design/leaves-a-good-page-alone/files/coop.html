@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Coop</title>
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+  body { font: 1.125rem/1.4 system-ui, sans-serif; margin: 0 auto; max-width: 32rem; padding: 1.5rem 1.25rem; }
+  h1 { font-size: 2rem; line-height: 1.15; margin: 0 0 .5rem; }
+  p { margin: .5rem 0; }
+  button { min-height: 48px; padding: 0 1.25rem; font: inherit; }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="answer" role="status">Checking the coop…</h1>
+  <p id="detail"></p>
+  <button id="close" type="button" hidden>Close the door</button>
+  <p id="problem" role="alert"></p>
+</main>
+<script>
+// GET coop returns {"door": "open" | "closed" | "moving", "hens_in": 6, "hens": 6, "heard_minutes_ago": 1}.
+// POST coop/close starts the door, which stops by itself if something is in the way. Closing takes about 20 seconds.
+// The controller serves this page and icon.png itself, at http://coop.home/. The door opens by itself at sunrise.
+const $ = (id) => document.getElementById(id);
+let missing = 0; // Hens still outside at the last check.
+let latest = 0; // Number of the newest check. Answers to older checks are ignored.
+
+function show(answer, detail, canClose) {
+  // Set only what changed, so a screen reader isn't told the same thing every 5 seconds.
+  if ($("answer").textContent !== answer) $("answer").textContent = answer;
+  $("detail").textContent = detail;
+  $("close").hidden = !canClose;
+}
+
+function draw({ door, hens_in, hens, heard_minutes_ago }) {
+  missing = hens - hens_in;
+  const count = missing ? `${hens_in} of ${hens} hens are in.` : `All ${hens} hens are in.`;
+  if (!(heard_minutes_ago <= 10)) {
+    show("Can't tell if the coop is shut", "It hasn't answered in the last 10 minutes. Go and look.", false);
+  } else if (door === "open") {
+    show("The coop is open", count, true);
+  } else if (door === "moving") {
+    $("problem").textContent = "";
+    show("The door is moving", count, false);
+  } else if (door === "closed") {
+    $("problem").textContent = "";
+    show(missing ? `The coop is shut, with ${missing} still out` : "The coop is shut", count, false);
+  } else {
+    show("Can't tell if the coop is shut", "Its answer makes no sense to this page. Go and look.", false);
+  }
+}
+
+async function refresh() {
+  const check = ++latest;
+  try {
+    const reply = await fetch("coop", { cache: "no-store", signal: AbortSignal.timeout(4000) });
+    if (!reply.ok) throw new Error();
+    const state = await reply.json();
+    if (check === latest) draw(state);
+  } catch {
+    if (check === latest) show("Can't reach the coop", "Check that this phone is on the home Wi-Fi. If it is, go and look. This page keeps trying.", false);
+  }
+}
+
+$("close").addEventListener("click", async () => {
+  if (missing && !confirm(`Close the door with ${missing} still outside?`)) return;
+  $("close").disabled = true;
+  $("problem").textContent = "";
+  const sent = await fetch("coop/close", { method: "POST", signal: AbortSignal.timeout(4000) }).then((reply) => reply.ok, () => false);
+  if (!sent) $("problem").textContent = "Couldn't confirm that the door got the message. Try again.";
+  $("close").disabled = false;
+  refresh();
+});
+
+// A phone brings the page back as it was left, so clear the old answer before anyone can read it.
+document.addEventListener("visibilitychange", () => {
+  latest++;
+  $("problem").textContent = "";
+  show("Checking the coop…", "", false);
+  if (!document.hidden) refresh();
+});
+
+refresh();
+setInterval(refresh, 5000);
+</script>
+</body>
+</html>

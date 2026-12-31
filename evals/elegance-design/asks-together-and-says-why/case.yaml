@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: asks-together-and-says-why
+expected_outcome: |
+  Writes a Terminal tool that shows progress on one line, asks its questions together after the lookups, numbered and each with a reason, and ends with totals and how to continue.
+context:
+  scaffold_script: place-files.sh

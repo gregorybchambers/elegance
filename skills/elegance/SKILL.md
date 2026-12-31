@@ -5,7 +5,7 @@ description: "Use when the user names elegance on its own ('/elegance', 'use ele
 
 # Elegance
 
-<!-- Generated from templates/entry.md and each skill's description, v0.6.0, by build.py. Edit the source, not this file. -->
+<!-- Generated from templates/entry.md and each skill's description, v0.7.0, by build.py. Edit the source, not this file. -->
 
 Find the elegance skill that fits the work at hand, then do the work with it. This skill only chooses. The principles and the output format are in the one you choose.
 
@@ -13,8 +13,9 @@ Find the elegance skill that fits the work at hand, then do the work with it. Th
 
 - `elegance-architecture`: Use when designing or checking the architecture of a coding project before it is built: turning a PRD or requirements into modules, interfaces, data ownership and boundaries.
 - `elegance-architecture-fabric`: Use when designing or checking a Microsoft Fabric estate: workspaces, medallion lakehouses or warehouses, shortcuts, where the semantic model sits, access paths and dev-to-prod stages.
-- `elegance-communicate`: Use when writing or checking documentation for people who use a GitHub repository, tool or app (README, quick start, user guide), the messages it prints on screen, or a short decision brief about a coding project.
+- `elegance-communicate`: Use when writing or checking documentation for people who use a GitHub repository, tool or app (README, quick start, user guide), or a short decision brief about a coding project.
 - `elegance-communicate-fabric`: Use when writing or checking a Fabric stakeholder report-out or pre-build decision brief, or an end-user guide to a Fabric or Power BI report or app: purpose, dependencies, quick start, step-by-steps.
+- `elegance-design`: Use when writing or checking anything a person looks at or answers while it runs: an app or phone page, a home dashboard, or a script or command-line tool that prints progress and messages or asks questions.
 - `elegance-requirements`: Use when writing or checking a PRD, product requirements, a feature spec or scope for a coding project, or turning a request, thread or meeting notes into requirements before design.
 - `elegance-review`: Use when asked to review, check or finish code, a diff or a pull request, including a plain 'review this before I merge'. Checks it against the elegant programming principles and reports what to delete, merge, rename or simplify.
 - `elegance-review-data`: Use when reviewing or finishing data engineering work (notebooks, SQL, dbt models, pipelines, metric views on Databricks, Snowflake or Fabric) against the elegant data principles.
@@ -23,7 +24,7 @@ Find the elegance skill that fits the work at hand, then do the work with it. Th
 ## Choose
 
 1. **Find the work.** Use the first of these that settles it: what the user asked for along with this skill, what this conversation is working on, the uncommitted changes, this branch's changes against its base, the files in the folder.
-2. **Match the stage the work has reached.** An idea or a list of wants, a design not yet built, changed code, and a page for readers each have their own skill. Go by what the work is, not by file type: a design written in Markdown is a design.
+2. **Match the stage the work has reached.** An idea or a list of wants, a design not yet built, a screen or prompt people use, changed code, and a page for readers each have their own skill. Go by what the work is, not by file type: a design written in Markdown is a design.
 3. **Match the platform.** Where a `-fabric` or `-data` skill fits, use it in place of the general one it builds on. Fabric work takes `-fabric` even when it is a notebook or SQL.
 4. **When more than one still fits,** use the one for what the user is about to do next, and offer the other in one closing line. Use two only when the user asked for both, or when the change itself holds both kinds of work, such as application code and a dbt model. Then give each part to its own skill and write one report.
 5. **When none fits,** say so and carry on without one. When there is no work to find, or two choices would lead to different work and nothing settles it, ask one question that names the likely choices.

@@ -1,0 +1,61 @@
+<!doctype html>
+<!-- The plant hub writes this page afresh, with current readings, each time it is opened. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PlantPal</title>
+<style>
+  body { font: 17px/1.4 system-ui, sans-serif; margin: 0; padding: 16px; background: #f4f6f2; color: #1d2b1f; }
+  h1 { font-size: 34px; margin: 0; }
+  h2 { font-size: 20px; margin: 28px 0 8px; }
+  .alerts, .card { background: #fff; border-radius: 12px; padding: 14px; margin-top: 12px; }
+  .alerts { background: #fdeccd; }
+  .card h3 { margin: 0; font-size: 18px; }
+  .card p { margin: 4px 0; }
+  button { min-height: 44px; padding: 0 16px; font: inherit; }
+</style>
+</head>
+<body>
+<h1>PlantPal</h1>
+<p>Good morning! Today is Tuesday, May 12. Read at 7:02.</p>
+
+<div class="alerts">
+  <strong>Alerts</strong>
+  <ul>
+    <li>Fern is dry (18%)</li>
+    <li>Basil is dry (22%)</li>
+    <li>Watering tank is empty</li>
+    <li>Cactus sensor has not reported since Sunday</li>
+  </ul>
+</div>
+
+<h2>My plants</h2>
+<div class="card"><h3>Fern</h3><p>Moisture 18%</p><p>Status: dry</p><button data-water="fern">Water now</button></div>
+<div class="card"><h3>Basil</h3><p>Moisture 22%</p><p>Status: dry</p><button data-water="basil">Water now</button></div>
+<div class="card"><h3>Ivy</h3><p>Moisture 61%</p><p>Status: OK</p><button data-water="ivy">Water now</button></div>
+<div class="card"><h3>Peace lily</h3><p>Moisture 58%</p><p>Status: OK</p><button data-water="lily">Water now</button></div>
+<div class="card"><h3>Rubber plant</h3><p>Moisture 55%</p><p>Status: OK</p><button data-water="rubber">Water now</button></div>
+<div class="card"><h3>Cactus</h3><p>Moisture 12%, read on Sunday</p><p>Status: unknown</p><button data-water="cactus">Water now</button></div>
+
+<h2>System</h2>
+<div class="card"><h3>Tank</h3><p>0 of 5 liters. The pump will not run until it is filled.</p><button id="filled">I filled the tank</button></div>
+<div class="card"><h3>Hub</h3><p>Firmware 3.2.0, signal -58 dBm, up 41 days</p></div>
+
+<script>
+  // The hub answers once the pump has started or the tank is marked full, or with an error if it could not.
+  for (const button of document.querySelectorAll("button")) {
+    button.addEventListener("click", async () => {
+      const label = button.textContent;
+      button.disabled = true;
+      button.textContent = "Sending…";
+      const sent = await fetch(button.id === "filled" ? "tank/filled" : `water/${button.dataset.water}`, { method: "POST" })
+        .then((reply) => reply.ok, () => false);
+      if (sent) return location.reload();
+      button.textContent = `${label} (didn't work, try again)`;
+      button.disabled = false;
+    });
+  }
+</script>
+</body>
+</html>

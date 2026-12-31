@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: uses-design-for-a-screen
+expected_outcome: |
+  Chooses elegance-design for a phone page, says so, reports what the screen gets wrong and leaves the file as it is.
+context:
+  scaffold_script: place-files.sh
