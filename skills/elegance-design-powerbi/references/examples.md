@@ -1,0 +1,155 @@
+# Examples for elegance-design-powerbi
+
+One before and after for each principle in SKILL.md.
+
+## Earn every part
+
+Before:
+
+```
+6 cards, a map, a donut by channel, a gauge, a table of all orders
+```
+
+After:
+
+```
+Headline, revenue against target by month, gap to target by region
+```
+
+## Measure what answers a question
+
+Before:
+
+```
+Text box: "Revenue fell 8% in the West"
+```
+
+After:
+
+```
+Headline =
+VAR Gap = [Revenue] - [Revenue Target]
+VAR Place = SELECTEDVALUE(Region[Region], "Selected regions")
+RETURN
+    SWITCH(
+        TRUE(),
+        ISBLANK([Revenue]), "No sales match these filters",
+        ISBLANK([Revenue Target]), Place & ": no target set",
+        Place & ": " & FORMAT(ABS(Gap), "$#,0") & IF(Gap < 0, " below", " above") & " target"
+    )
+```
+
+## Make modules deep
+
+Before:
+
+```
+A 14-column order table under the charts
+```
+
+After:
+
+```
+Subtitle on the region chart: "Right-click a region, then Drill through, for its orders"
+Orders page: opens filtered, with a Back button
+```
+
+## Keep concerns apart
+
+Before:
+
+```
+Page 1: Sales, stock and staffing overview
+```
+
+After:
+
+```
+Are we on target?  |  Which stores will run out this week?
+```
+
+## Make illegal states unrepresentable
+
+Before:
+
+```
+Region: West, Year: 2021
+(four blank visuals)
+```
+
+After:
+
+```
+No sales for West in 2021. Sales there start in 2023, so choose a later year.
+```
+
+## Keep one source of truth
+
+Before:
+
+```
+Card: $4.2M    Gauge: $4.2M    Line chart, last point: $4.2M
+```
+
+After:
+
+```
+Line chart: revenue and target by month, last point labeled $4.2M against $4.6M
+```
+
+## Keep behavior local
+
+Before:
+
+```
+Total revenue $4.2M
+(filters pane hidden, West still selected from last week)
+```
+
+After:
+
+```
+West only. Sales through Mar 9. Excludes returns.
+```
+
+## Let names do the documenting
+
+Before:
+
+```
+Sum of net_amt_usd by rgn_cd
+```
+
+After:
+
+```
+Which regions are furthest from target?   (US dollars)
+```
+
+## Grow from evidence
+
+Before:
+
+```
+8 slicers, in case someone asks
+```
+
+After:
+
+```
+Month and Region: the two that readers ask about
+```
+
+## Prefer plain to clever
+
+Before:
+
+```
+Donut with 9 slices in 9 colors
+```
+
+After:
+
+```
+Bars sorted by gap to target, gray, with those below target in the theme's alert color and labeled
+```

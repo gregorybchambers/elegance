@@ -11,11 +11,12 @@ principles.toml        the core: principles, smells and guards
 profiles/              domain: how the core reads for a kind of work
   data.toml              notebooks, SQL, pipelines (builds on the core)
   fabric.toml            Microsoft Fabric and Power BI (builds on data)
+  powerbi.toml           Power BI report pages (builds on the core)
 phases/                phase of work: how the skill is used
   requirements.toml      agree what to build and why, before design
   review.toml            check finished work (keeps everything its domain defines)
   architecture.toml      design where things live, before building
-  design.toml            decide what a program shows and asks, on a page or in a terminal
+  design.toml            decide what a program shows and asks, on a page, in a terminal or in a Power BI report
   communicate.toml       write documentation for users, and findings and decisions for stakeholders
 templates/             the page and SKILL.md layouts, and entry.md, the skill behind /elegance
 build.py               renders skills/, pages/ and .claude-plugin/plugin.json from the above

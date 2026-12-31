@@ -5,7 +5,7 @@ description: "Use when writing or checking anything a person looks at or answers
 
 # Elegant programming: design
 
-<!-- Generated from principles.toml + phases/design.toml v0.7.0 by build.py. Edit the source, not this file. -->
+<!-- Generated from principles.toml + phases/design.toml v0.8.0 by build.py. Edit the source, not this file. -->
 
 Elegance is the shortest way from the person's question to its answer and the next step, laid out so they enjoy using it. When elegance and legibility pull apart, legibility wins. Shorter is better only when it is also clearer.
 
@@ -88,12 +88,12 @@ Ask: *With eyes half closed, does only what needs attention stand out?*
 ## Guards
 
 - Never drop a warning to save space: old or missing data, an estimate, a command not yet confirmed, a step that cannot be undone. Shorten it and put it beside what it affects.
-- Keep a confirmation before anything destructive or hard to undo, and never make such an action the headline's button.
 - Advise only what the data supports. A next step the program cannot know is right is offered as a choice, or left out.
-- Quiet is not silent. A person waiting must see that work goes on, and one line must still say that all is well.
 - Keep the project's own look, components and platform habits, and what makes the screen usable by everyone: contrast, tap size, labels for screen readers, text that can grow.
 - When asked for one change, make that change. List anything else you would move instead of rebuilding the screen.
 - A screen that already answers its question first and puts the fix beside the problem needs no findings. Say so.
+- Keep a confirmation before anything destructive or hard to undo, and never make such an action the headline's button.
+- Quiet is not silent. A person waiting must see that work goes on, and one line must still say that all is well.
 
 ## Output
 

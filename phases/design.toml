@@ -1,4 +1,4 @@
-# Design phase: decide what a program shows and asks while someone uses it, on a page or in a terminal.
+# Design phase: decide what a program shows and asks while someone uses it, on a page, in a terminal or in a Power BI report.
 # It comes after architecture and before review. The wording of messages belongs here too; pages people
 # read about the program (README, guide, brief) belong to the communicate phase.
 # It covers what is shown, in what order and beside which control. It leaves color, type and motion alone.
@@ -205,37 +205,11 @@ name = "Name as headline"
 sign = "the largest text is the app's name or a section label"
 principle = "Measure what answers a question"
 
-[[smell]]
-name = "Problem and fix far apart"
-sign = "a warning with no control or next step beside it, while the control sits in another section"
-principle = "Keep behavior local"
-
-[[smell]]
-name = "The same button on every row"
-sign = "a repeated control that makes sense for only some of the rows"
-principle = "Make illegal states unrepresentable"
-
-[[smell]]
-name = "A line for every success"
-sign = "output that prints each item that went well, so the exceptions scroll away"
-principle = "Prefer plain to clever"
-
-[[smell]]
-name = "Question without a reason"
-sign = "a prompt that offers choices but not why the program could not decide"
-principle = "Let names do the documenting"
-
 [[guard]]
 text = "Never drop a warning to save space: old or missing data, an estimate, a command not yet confirmed, a step that cannot be undone. Shorten it and put it beside what it affects."
 
 [[guard]]
-text = "Keep a confirmation before anything destructive or hard to undo, and never make such an action the headline's button."
-
-[[guard]]
 text = "Advise only what the data supports. A next step the program cannot know is right is offered as a choice, or left out."
-
-[[guard]]
-text = "Quiet is not silent. A person waiting must see that work goes on, and one line must still say that all is well."
 
 [[guard]]
 text = "Keep the project's own look, components and platform habits, and what makes the screen usable by everyone: contrast, tap size, labels for screen readers, text that can grow."
@@ -250,3 +224,275 @@ text = "A screen that already answers its question first and puts the fix beside
 accent = "#8a3b12"
 skill_description = "Use when writing or checking anything a person looks at or answers while it runs: an app or phone page, a home dashboard, or a script or command-line tool that prints progress and messages or asks questions."
 search = "A reference page applying the elegant programming principles to app screens and terminal output: open with the answer, say each fact once, put the fix beside the problem, offer only the controls that fit the moment, keep progress on one line and ask questions together, each with a before and after example and a question a designer can ask. Styled like an engineering datasheet in rust; also known as a UI and UX checklist, screen design rubric or command-line interface guide."
+
+[[core.smell]]
+name = "Problem and fix far apart"
+sign = "a warning with no control or next step beside it, while the control sits in another section"
+principle = "Keep behavior local"
+
+[[core.smell]]
+name = "The same button on every row"
+sign = "a repeated control that makes sense for only some of the rows"
+principle = "Make illegal states unrepresentable"
+
+[[core.smell]]
+name = "A line for every success"
+sign = "output that prints each item that went well, so the exceptions scroll away"
+principle = "Prefer plain to clever"
+
+[[core.smell]]
+name = "Question without a reason"
+sign = "a prompt that offers choices but not why the program could not decide"
+principle = "Let names do the documenting"
+
+[[core.guard]]
+text = "Keep a confirmation before anything destructive or hard to undo, and never make such an action the headline's button."
+
+[[core.guard]]
+text = "Quiet is not silent. A person waiting must see that work goes on, and one line must still say that all is well."
+
+[powerbi]
+accent = "#7a5a00"
+skill_description = "Use when planning, designing, building or checking what a Power BI report page shows its readers: the headline, visuals, titles, slicers and layout of a new report, a redesign, or a page that is cluttered or goes blank."
+search = "A reference page applying the elegant programming principles to Power BI report pages: name the reader and the decision first, take the headline from a measure so it stays true after a filter or refresh, give every visual a job, say each number once, show filters and data freshness, and explain an empty result, each with a before and after example and a question a report designer can ask. Styled like an engineering datasheet in dark gold; also known as a Power BI design checklist, dashboard design guide or report page rubric."
+definition = "Elegance is the shortest way from the reader's question to an answer they can trust, laid out so they enjoy reading it."
+delight = "The goal is the reader's quiet \"of course\": they open the page, see how things stand and why, and still have the right answer after they change a filter."
+drift = "Report pages built by agents start from a template: a row of cards, four charts and a column of slicers, whoever is reading. The headline is typed, so it states last month's finding above this month's data, or one region's number above another's. The cards repeat what the charts show, empty space is filled because it is empty, and the page is judged once, on the day and filter it was built with."
+
+steps = [
+  "Name the reader, the decision they make with this page and the one question it answers. If nobody told you, take the likeliest from the request and the model, and say you assumed it. A second question gets a second page.",
+  "Read what the model really has: its measures, targets, dates, row-level security and last loaded date. Use its measures, and list any measure the page needs that is missing.",
+  "Plan the page before choosing a chart: the headline, then what explains it, then the way to detail. When checking a page, read its files or picture instead.",
+  "Ask each principle's question of it, then check every change against the guards below.",
+  "Try the hard cases: a filter with no rows, two items selected, a missing target, a long name, a bad month, a reader who sees only their own rows, and a phone if readers use one. If you cannot open the report, work each case through the measures and say you have not seen it.",
+  "Deliver it as described at the end. If the report files are wanted too, hand the page plan to the skill or tool that writes them, such as Microsoft's `powerbi-report-cli`. The plan replaces that skill's own steps for tone, signature visual and filling the page; the rest of that skill still applies.",
+]
+
+output = '''
+### Page plan
+
+For a new page or a redesign, give these parts in this order:
+
+1. **Reader and question**: one line, with the decision it serves.
+2. **Headline**: the measure as DAX, and the sentence it shows in four states: normal, bad, no rows, missing target or prior period.
+3. **Page**: one table in reading order, with columns Place · Visual · Question it answers · Fields and measures · Title. Mark each title as typed or from a measure.
+4. **Filters**: each slicer, its starting value, and whether readers' choices are saved.
+5. **Detail**: where each drillthrough or tooltip leads, and the words on the page that say so.
+6. **Still needed**: measures missing from the model, what you assumed, and which hard cases you could not see.
+
+When you were asked to change report files, make the change and reply with the question the page answers, what you removed and parts 5 and 6.
+
+### Review
+
+Open with the verdict in one sentence. List findings most valuable first, each as `Page, visual · Principle`, then `Problem:` in one sentence and `Change:` what to remove, merge, reword, or take from a measure, with the DAX when a measure is the fix. A finding names what this reader would miss, misread or wrongly believe; a matter of taste is not a finding. Close with one line: does the page answer its question before the reader touches a filter, and does the answer stay true after? If there are no findings, say so and give one sentence on why it works.
+'''
+
+[[powerbi.lens]]
+principle = "Earn every part"
+statement = "Every visual answers part of the page's question. Empty space needs no excuse."
+why = "Each extra visual takes space and attention from the one that matters, and adds a query to wait for."
+question = "What would this reader do differently for having seen this visual?"
+before = '''
+6 cards, a map, a donut by channel, a gauge, a table of all orders
+'''
+after = '''
+Headline, revenue against target by month, gap to target by region
+'''
+
+[[powerbi.lens]]
+principle = "Measure what answers a question"
+statement = "Open with the answer, as a sentence from a measure, so it changes with every filter and refresh. If no measure can supply it, use the question as the title and claim nothing."
+why = "A typed number is wrong as soon as someone picks another region, and the reader has no way to tell."
+question = "If I change a slicer or the data refreshes, is every sentence on this page still true?"
+before = '''
+Text box: "Revenue fell 8% in the West"
+'''
+after = '''
+Headline =
+VAR Gap = [Revenue] - [Revenue Target]
+VAR Place = SELECTEDVALUE(Region[Region], "Selected regions")
+RETURN
+    SWITCH(
+        TRUE(),
+        ISBLANK([Revenue]), "No sales match these filters",
+        ISBLANK([Revenue Target]), Place & ": no target set",
+        Place & ": " & FORMAT(ABS(Gap), "$#,0") & IF(Gap < 0, " below", " above") & " target"
+    )
+'''
+
+[[powerbi.lens]]
+principle = "Make modules deep"
+statement = "Keep the page to the answer and what explains it. Put rows and breakdowns one step away, on a drillthrough page or in a tooltip, and say on the page how to get there."
+why = "Few readers think to right-click a bar, so detail nobody mentions is detail nobody finds."
+question = "Would a first-time reader know there is more, and how to come back?"
+before = '''
+A 14-column order table under the charts
+'''
+after = '''
+Subtitle on the region chart: "Right-click a region, then Drill through, for its orders"
+Orders page: opens filtered, with a Back button
+'''
+
+[[powerbi.lens]]
+principle = "Keep concerns apart"
+statement = "One page answers one question for one kind of reader."
+why = "A page for both the director and the analyst makes each of them search through the other's visuals."
+question = "Can I say who this page is for and what it answers, without the word \"and\"?"
+before = '''
+Page 1: Sales, stock and staffing overview
+'''
+after = '''
+Are we on target?  |  Which stores will run out this week?
+'''
+
+[[powerbi.lens]]
+principle = "Make illegal states unrepresentable"
+statement = "Offer only filters that change this page and leave it with something to say. Where a choice can still return nothing, the headline says so and names what to change."
+why = "A blank chart looks the same whether there were no sales, the data is late or the report is broken."
+question = "What does the page say when a filter returns no rows?"
+before = '''
+Region: West, Year: 2021
+(four blank visuals)
+'''
+after = '''
+No sales for West in 2021. Sales there start in 2023, so choose a later year.
+'''
+
+[[powerbi.lens]]
+principle = "Keep one source of truth"
+statement = "Show each number once on a page, from the model's own measure. Give a key number its target or prior period beside it."
+why = "A card that repeats the chart next to it makes the reader check whether they match, and a number alone cannot be good or bad."
+question = "Does any number appear twice, and does each key number say what it is compared with?"
+before = '''
+Card: $4.2M    Gauge: $4.2M    Line chart, last point: $4.2M
+'''
+after = '''
+Line chart: revenue and target by month, last point labeled $4.2M against $4.6M
+'''
+
+[[powerbi.lens]]
+principle = "Keep behavior local"
+statement = "Put what decides whether a number can be trusted beside it: the filters in force, the date the data runs to, and any exclusion."
+why = "Power BI saves each reader's filters between visits by default, so someone can return to a filtered page and read it as the whole."
+question = "Could a returning reader tell from the page what is filtered and how fresh it is?"
+before = '''
+Total revenue $4.2M
+(filters pane hidden, West still selected from last week)
+'''
+after = '''
+West only. Sales through Mar 9. Excludes returns.
+'''
+
+[[powerbi.lens]]
+principle = "Let names do the documenting"
+statement = "Titles, axes and pages use the reader's words and units. A chart title says what to see, from a measure if it can change, or asks what the chart answers."
+why = "The automatic title lists field names, which tells the reader how the chart was made and not why to look."
+question = "Could a new colleague read every title aloud and know what it means?"
+before = '''
+Sum of net_amt_usd by rgn_cd
+'''
+after = '''
+Which regions are furthest from target?   (US dollars)
+'''
+
+[[powerbi.lens]]
+principle = "Grow from evidence"
+statement = "Design from the data the model holds and the way readers open the page. Add a slicer, page, bookmark or phone layout when a reader needs it."
+why = "A page tuned to one good month breaks on forty regions, a missing target or a name that does not fit."
+question = "Have I checked this with nothing to show, too much to show and a value missing?"
+before = '''
+8 slicers, in case someone asks
+'''
+after = '''
+Month and Region: the two that readers ask about
+'''
+
+[[powerbi.lens]]
+principle = "Prefer plain to clever"
+statement = "Use sorted bars for comparing and straight lines for time. Keep color for what differs, starting from the organization's theme, or Power BI's own if there is none."
+why = "When every visual has its own color, border and icon, nothing stands out. A smoothed line draws values nobody recorded."
+question = "With eyes half closed, does only what needs attention stand out?"
+before = '''
+Donut with 9 slices in 9 colors
+'''
+after = '''
+Bars sorted by gap to target, gray, with those below target in the theme's alert color and labeled
+'''
+
+[[powerbi.smell]]
+name = "Typed finding"
+sign = "a number, direction or cause typed into a text box, title or alt text"
+principle = "Measure what answers a question"
+
+[[powerbi.smell]]
+name = "Wall of cards"
+sign = "a row of numbers with no target or prior period, most of them shown again in the charts"
+principle = "Keep one source of truth"
+
+[[powerbi.smell]]
+name = "Unexplained blank"
+sign = "an empty visual, or a blank turned into 0, with no words to say why"
+principle = "Make illegal states unrepresentable"
+
+[[powerbi.smell]]
+name = "Hidden filter"
+sign = "a filter that changes the numbers and shows nowhere on the page"
+principle = "Keep behavior local"
+
+[[powerbi.smell]]
+name = "Secret drillthrough"
+sign = "a detail page or tooltip that no words on the page mention"
+principle = "Make modules deep"
+
+[[powerbi.guard]]
+text = "Never turn a blank into 0 to tidy a page. No data and none sold are different answers."
+
+[[powerbi.guard]]
+text = "Take the as-of date from the data, not from TODAY(), which looks fresh even when the refresh failed."
+
+[[powerbi.guard]]
+text = "A headline says what the measures show. It names a cause only when a measure works that cause out."
+
+[[powerbi.guard]]
+text = "Use only measures the model has. Mark a new one as new, and never invent a field, a target or a value. A title can use only a measure defined in the model; show one kept in the report in a card."
+
+[[powerbi.guard]]
+text = "Keep text at 4.5:1 contrast and chart marks at 3:1, never let color alone carry meaning, and give each visual alt text. Nothing the reader must know sits only in a tooltip."
+
+[[powerbi.guard]]
+text = "Keep the visual header icons where readers use them: they hold filter details, focus mode and the data table."
+
+[[powerbi.guard]]
+text = "Plan a phone layout only for readers who use the Power BI mobile apps, the one place it shows."
+
+[[powerbi.reference]]
+title = "Create expression-based titles"
+url = "https://learn.microsoft.com/power-bi/create-reports/desktop-conditional-format-visual-titles"
+
+[[powerbi.reference]]
+title = "Add dynamic values to a text box"
+url = "https://learn.microsoft.com/power-bi/create-reports/power-bi-reports-add-text-and-shapes#add-dynamic-values-to-a-text-box"
+
+[[powerbi.reference]]
+title = "Persistent filters, and slicers with row-level security"
+url = "https://learn.microsoft.com/power-bi/visuals/power-bi-visualization-troubleshoot#slicers-and-filters"
+
+[[powerbi.reference]]
+title = "Report page drillthrough guidance"
+url = "https://learn.microsoft.com/power-bi/guidance/report-drillthrough"
+
+[[powerbi.reference]]
+title = "Design reports for accessibility"
+url = "https://learn.microsoft.com/power-bi/create-reports/desktop-accessibility-creating-reports"
+
+[[powerbi.reference]]
+title = "Visual header icons"
+url = "https://learn.microsoft.com/power-bi/visuals/power-bi-visualization-format-pane-overview#header-icons"
+
+[[powerbi.reference]]
+title = "Visual defaults and the Fluent 2 theme"
+url = "https://learn.microsoft.com/power-bi/create-reports/power-bi-reports-visual-defaults"
+
+[[powerbi.reference]]
+title = "Mobile-optimized reports"
+url = "https://learn.microsoft.com/power-bi/create-reports/power-bi-create-mobile-optimized-report-about"

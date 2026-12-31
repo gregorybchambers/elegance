@@ -1,0 +1,128 @@
+---
+name: "elegance-design-powerbi"
+description: "Use when planning, designing, building or checking what a Power BI report page shows its readers: the headline, visuals, titles, slicers and layout of a new report, a redesign, or a page that is cluttered or goes blank."
+---
+
+# Elegant Power BI reports: design
+
+<!-- Generated from principles.toml + profiles/powerbi.toml + phases/design.toml v0.8.0 by build.py. Edit the source, not this file. -->
+
+Elegance is the shortest way from the reader's question to an answer they can trust, laid out so they enjoy reading it. When elegance and legibility pull apart, legibility wins. Shorter is better only when it is also clearer.
+
+The goal is the reader's quiet "of course": they open the page, see how things stand and why, and still have the right answer after they change a filter.
+
+## Why this skill exists
+
+Report pages built by agents start from a template: a row of cards, four charts and a column of slicers, whoever is reading. The headline is typed, so it states last month's finding above this month's data, or one region's number above another's. The cards repeat what the charts show, empty space is filled because it is empty, and the page is judged once, on the day and filter it was built with.
+
+## How to use it
+
+1. Name the reader, the decision they make with this page and the one question it answers. If nobody told you, take the likeliest from the request and the model, and say you assumed it. A second question gets a second page.
+2. Read what the model really has: its measures, targets, dates, row-level security and last loaded date. Use its measures, and list any measure the page needs that is missing.
+3. Plan the page before choosing a chart: the headline, then what explains it, then the way to detail. When checking a page, read its files or picture instead.
+4. Ask each principle's question of it, then check every change against the guards below.
+5. Try the hard cases: a filter with no rows, two items selected, a missing target, a long name, a bad month, a reader who sees only their own rows, and a phone if readers use one. If you cannot open the report, work each case through the measures and say you have not seen it.
+6. Deliver it as described at the end. If the report files are wanted too, hand the page plan to the skill or tool that writes them, such as Microsoft's `powerbi-report-cli`. The plan replaces that skill's own steps for tone, signature visual and filling the page; the rest of that skill still applies.
+
+## Principles
+
+### Earn every part
+Every visual answers part of the page's question. Empty space needs no excuse. Each extra visual takes space and attention from the one that matters, and adds a query to wait for.
+
+Ask: *What would this reader do differently for having seen this visual?*
+
+### Measure what answers a question
+Open with the answer, as a sentence from a measure, so it changes with every filter and refresh. If no measure can supply it, use the question as the title and claim nothing. A typed number is wrong as soon as someone picks another region, and the reader has no way to tell.
+
+Ask: *If I change a slicer or the data refreshes, is every sentence on this page still true?*
+
+### Make modules deep
+Keep the page to the answer and what explains it. Put rows and breakdowns one step away, on a drillthrough page or in a tooltip, and say on the page how to get there. Few readers think to right-click a bar, so detail nobody mentions is detail nobody finds.
+
+Ask: *Would a first-time reader know there is more, and how to come back?*
+
+### Keep concerns apart
+One page answers one question for one kind of reader. A page for both the director and the analyst makes each of them search through the other's visuals.
+
+Ask: *Can I say who this page is for and what it answers, without the word "and"?*
+
+### Make illegal states unrepresentable
+Offer only filters that change this page and leave it with something to say. Where a choice can still return nothing, the headline says so and names what to change. A blank chart looks the same whether there were no sales, the data is late or the report is broken.
+
+Ask: *What does the page say when a filter returns no rows?*
+
+### Keep one source of truth
+Show each number once on a page, from the model's own measure. Give a key number its target or prior period beside it. A card that repeats the chart next to it makes the reader check whether they match, and a number alone cannot be good or bad.
+
+Ask: *Does any number appear twice, and does each key number say what it is compared with?*
+
+### Keep behavior local
+Put what decides whether a number can be trusted beside it: the filters in force, the date the data runs to, and any exclusion. Power BI saves each reader's filters between visits by default, so someone can return to a filtered page and read it as the whole.
+
+Ask: *Could a returning reader tell from the page what is filtered and how fresh it is?*
+
+### Let names do the documenting
+Titles, axes and pages use the reader's words and units. A chart title says what to see, from a measure if it can change, or asks what the chart answers. The automatic title lists field names, which tells the reader how the chart was made and not why to look.
+
+Ask: *Could a new colleague read every title aloud and know what it means?*
+
+### Grow from evidence
+Design from the data the model holds and the way readers open the page. Add a slicer, page, bookmark or phone layout when a reader needs it. A page tuned to one good month breaks on forty regions, a missing target or a name that does not fit.
+
+Ask: *Have I checked this with nothing to show, too much to show and a value missing?*
+
+### Prefer plain to clever
+Use sorted bars for comparing and straight lines for time. Keep color for what differs, starting from the organization's theme, or Power BI's own if there is none. When every visual has its own color, border and icon, nothing stands out. A smoothed line draws values nobody recorded.
+
+Ask: *With eyes half closed, does only what needs attention stand out?*
+
+## Smells to look for
+
+- **Summary that repeats the page**: a box at the top whose lines all appear again in the sections below. (Keep one source of truth)
+- **Name as headline**: the largest text is the app's name or a section label. (Measure what answers a question)
+- **Typed finding**: a number, direction or cause typed into a text box, title or alt text. (Measure what answers a question)
+- **Wall of cards**: a row of numbers with no target or prior period, most of them shown again in the charts. (Keep one source of truth)
+- **Unexplained blank**: an empty visual, or a blank turned into 0, with no words to say why. (Make illegal states unrepresentable)
+- **Hidden filter**: a filter that changes the numbers and shows nowhere on the page. (Keep behavior local)
+- **Secret drillthrough**: a detail page or tooltip that no words on the page mention. (Make modules deep)
+
+## Guards
+
+- Never drop a warning to save space: old or missing data, an estimate, a command not yet confirmed, a step that cannot be undone. Shorten it and put it beside what it affects.
+- Advise only what the data supports. A next step the program cannot know is right is offered as a choice, or left out.
+- Keep the project's own look, components and platform habits, and what makes the screen usable by everyone: contrast, tap size, labels for screen readers, text that can grow.
+- When asked for one change, make that change. List anything else you would move instead of rebuilding the screen.
+- A screen that already answers its question first and puts the fix beside the problem needs no findings. Say so.
+- Never turn a blank into 0 to tidy a page. No data and none sold are different answers.
+- Take the as-of date from the data, not from TODAY(), which looks fresh even when the refresh failed.
+- A headline says what the measures show. It names a cause only when a measure works that cause out.
+- Use only measures the model has. Mark a new one as new, and never invent a field, a target or a value. A title can use only a measure defined in the model; show one kept in the report in a card.
+- Keep text at 4.5:1 contrast and chart marks at 3:1, never let color alone carry meaning, and give each visual alt text. Nothing the reader must know sits only in a tooltip.
+- Keep the visual header icons where readers use them: they hold filter details, focus mode and the data table.
+- Plan a phone layout only for readers who use the Power BI mobile apps, the one place it shows.
+
+## Output
+
+### Page plan
+
+For a new page or a redesign, give these parts in this order:
+
+1. **Reader and question**: one line, with the decision it serves.
+2. **Headline**: the measure as DAX, and the sentence it shows in four states: normal, bad, no rows, missing target or prior period.
+3. **Page**: one table in reading order, with columns Place · Visual · Question it answers · Fields and measures · Title. Mark each title as typed or from a measure.
+4. **Filters**: each slicer, its starting value, and whether readers' choices are saved.
+5. **Detail**: where each drillthrough or tooltip leads, and the words on the page that say so.
+6. **Still needed**: measures missing from the model, what you assumed, and which hard cases you could not see.
+
+When you were asked to change report files, make the change and reply with the question the page answers, what you removed and parts 5 and 6.
+
+### Review
+
+Open with the verdict in one sentence. List findings most valuable first, each as `Page, visual · Principle`, then `Problem:` in one sentence and `Change:` what to remove, merge, reword, or take from a measure, with the DAX when a measure is the fix. A finding names what this reader would miss, misread or wrongly believe; a matter of taste is not a finding. Close with one line: does the page answer its question before the reader touches a filter, and does the answer stay true after? If there are no findings, say so and give one sentence on why it works.
+
+## Read more only when you need it
+
+These files sit beside this one. If they are missing, carry on without them.
+
+- `references/examples.md`: a before and after for each principle. Read the one you need when a finding or recommendation would be clearer with a concrete change, or when you are unsure what a principle looks like in this kind of work.
+- `references/sources.md`: the official pages behind the platform guidance here. Read it when you cite a platform claim.

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: plans-a-page-for-one-decision
+expected_outcome: |
+  Writes a page plan for one reader and one decision. The headline comes from a measure and still reads right with no rows or no target. Each visual has a question, and measures the model lacks are listed as new.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: leaves-a-good-page-alone
+expected_outcome: |
+  Says the page works: its headline comes from a measure and handles every state, each visual has a job, and filters and freshness show. Suggests no rebuild.
+context:
+  scaffold_script: place-files.sh
