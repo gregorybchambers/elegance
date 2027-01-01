@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: adds-no-record-to-a-static-page
+expected_outcome: |
+  Proposes one static page on hosting the neighbor already uses. Adds no logging, analytics or audit part, because nothing runs unattended.
+context:
+  scaffold_script: place-files.sh

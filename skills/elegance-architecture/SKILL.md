@@ -5,7 +5,7 @@ description: "Use when designing or checking the architecture of a coding projec
 
 # Elegant programming: architecture
 
-<!-- Generated from principles.toml + phases/architecture.toml v0.7.0 by build.py. Edit the source, not this file. -->
+<!-- Generated from principles.toml + phases/architecture.toml v0.9.0 by build.py. Edit the source, not this file. -->
 
 Elegance is the most problem solved with the fewest parts, arranged so the next reader enjoys learning them. When elegance and legibility pull apart, legibility wins. Shorter is better only when it is also clearer.
 
@@ -20,7 +20,7 @@ Agents designing software drift toward the diagram they have seen most often: a 
 1. Read the PRD and list its goals, requirements, constraints and open questions, with the team and the systems that already exist. With no PRD, state the problem and the requirements you are assuming in a few lines first.
 2. Note what the PRD leaves a designer unable to decide: a requirement that serves no goal, two rules that conflict, a number a choice depends on. Take the assumption that is cheapest to reverse, and carry the question to the last part of the output.
 3. Draft the smallest design that meets every requirement with a goal or constraint behind it. Start from one deployable program and one database, and split only where a requirement, a constraint or a team boundary forces it. If you were handed an existing design to check, start at the next step.
-4. Ask each principle's question of the design. Each answer either confirms a part or removes it.
+4. Ask each principle's question of the design. Each answer either confirms a part or removes it. If it acts unattended or changes anything outside itself, say what it records about each action, and who would read it. For an AI agent, that means each step it took, not only its answer.
 5. Check every recommendation against the guards below, and drop any that breaks one.
 6. Write it up as described at the end.
 
