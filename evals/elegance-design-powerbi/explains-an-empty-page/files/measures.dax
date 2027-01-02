@@ -1,0 +1,15 @@
+Units Sold = SUM(Sales[Quantity])
+
+Returned Units = SUM(Returns[Quantity])
+
+Return Rate = DIVIDE([Returned Units], [Units Sold])
+
+Returns Headline =
+SELECTEDVALUE(Store[Store Name], "All stores")
+    & ": " & FORMAT([Return Rate], "0.0%") & " of units came back in "
+    & SELECTEDVALUE('Date'[Year], "all years")
+
+Data Through = "Sales through " & FORMAT(CALCULATE(MAX(Sales[Date]), REMOVEFILTERS()), "mmm d, yyyy")
+
+// Columns available: Store[Store Name], Store[Open Date], 'Date'[Date], 'Date'[Year],
+// Sales[Date], Sales[Quantity], Returns[Date], Returns[Quantity], Returns[Reason]

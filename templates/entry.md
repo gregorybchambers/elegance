@@ -17,7 +17,7 @@ Find the elegance skill that fits the work at hand, then do the work with it. Th
 
 1. **Find the work.** Use the first of these that settles it: what the user asked for along with this skill, what this conversation is working on, the uncommitted changes, this branch's changes against its base, the files in the folder.
 2. **Match the stage the work has reached.** An idea or a list of wants, a design not yet built, a screen or prompt people use, changed code, and a page for readers each have their own skill. Go by what the work is, not by file type: a design written in Markdown is a design.
-3. **Match the platform.** Where a `-fabric` or `-data` skill fits, use it in place of the general one it builds on. Fabric work takes `-fabric` even when it is a notebook or SQL.
+3. **Match the platform.** Where a `-fabric`, `-data` or `-powerbi` skill fits, use it in place of the general one. Fabric work takes `-fabric` even when it is a notebook or SQL. What a Power BI page shows its readers takes `-powerbi`; its model, measures and files in a code review take `-fabric`.
 4. **When more than one still fits,** use the one for what the user is about to do next, and offer the other in one closing line. Use two only when the user asked for both, or when the change itself holds both kinds of work, such as application code and a dbt model. Then give each part to its own skill and write one report.
 5. **When none fits,** say so and carry on without one. When there is no work to find, or two choices would lead to different work and nothing settles it, ask one question that names the likely choices.
 
