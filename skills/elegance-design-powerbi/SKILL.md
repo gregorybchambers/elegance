@@ -77,7 +77,7 @@ Use sorted bars for comparing and straight lines for time. Keep color for what d
 Ask: *With eyes half closed, does only what needs attention stand out?*
 
 ### Start a conversation, not a verdict
-When a page holds a person or a unit to a number, say so openly, then help both sides work out why and agree what happens next. On the page itself, not only in the plan, put beside each gap what may explain it, whether it is closing, a question to open with, and their side of it once there is data for that. Name what is going well too. A list of who is behind asks its reader only to recognize a name. People who feel judged by it defend the number or hide the problem, and the reader learns less.
+When a page holds a person or a unit to a number, say so openly, then help both sides work out why and agree what happens next. On the page itself, not only in the plan, put beside each gap what may explain it, whether it is closing, a question to open with, and their side of it once there is data for that. Order rows by where help would matter most: gaps that are not closing, then gaps that are, with size deciding only within each group. Say that order on the page, and name what is going well too. A list of who is behind asks its reader only to recognize a name. People who feel judged by it defend the number or hide the problem, and the reader learns less.
 
 Ask: *Would the person behind this number call the page fair, and would it help them ask for help?*
 
@@ -85,7 +85,7 @@ Ask: *Would the person behind this number call the page fair, and would it help 
 
 - **Summary that repeats the page**: a box at the top whose lines all appear again in the sections below. (Keep one source of truth)
 - **Name as headline**: the largest text is the app's name or a section label. (Measure what answers a question)
-- **Wall of shame**: people or units ranked worst to best, or painted red, with nothing to explain the gap or show what is going well. (Start a conversation, not a verdict)
+- **Wall of shame**: people or units ranked by size of shortfall, or painted red, with nothing to explain the gap or show what is going well. (Start a conversation, not a verdict)
 - **Typed finding**: a number, direction or cause typed into a text box, title or alt text. (Measure what answers a question)
 - **Wall of cards**: a row of numbers with no target or prior period, most of them shown again in the charts. (Keep one source of truth)
 - **Unexplained blank**: an empty visual, or a blank turned into 0, with no words to say why. (Make illegal states unrepresentable)
@@ -103,7 +103,7 @@ Ask: *Would the person behind this number call the page fair, and would it help 
 - Take the as-of date from the data, not from TODAY(), which looks fresh even when the refresh failed.
 - A headline says what the measures show. It names a cause only when a measure works that cause out.
 - Kind is not vague. State a shortfall plainly, and let context make it fair. A likely cause is a question to ask, not a finding.
-- Name a person only where the reader needs to reach them, never as a label on a number. The model rarely holds notes or agreed next steps: say what data source they need, and never fill them in.
+- Keep people's names off the rows. Put a contact on the detail page, and where a measure needs an owner, give the role. The model rarely holds notes or agreed next steps: say what data source they need, and never fill them in.
 - Use only measures the model has. Mark a new one as new, and never invent a field, a target or a value. A title can use only a measure defined in the model; show one kept in the report in a card.
 - Keep text at 4.5:1 contrast and chart marks at 3:1, never let color alone carry meaning, and give each visual alt text. Nothing the reader must know sits only in a tooltip.
 - Keep the visual header icons where readers use them: they hold filter details, focus mode and the data table.
@@ -130,7 +130,7 @@ When you were asked to change report files, make the change and reply with the q
 **Executive overview**: leaders decide where to look, what to ask and what to fund, usually monthly or quarterly. A dashboard for leaders with no task named is this kind.
 
 - The headline says whether the organization is on course and names the one or two measures furthest from plan.
-- Below it, one scorecard of four to seven measures the organization steers by, each with its target or prior period, its trend and who answers for it. Look past money to customers, operations and people where the model allows.
+- Below it, one scorecard of four to seven measures the organization steers by, each with its target or prior period, its trend and the role that answers for it. Look past money to customers, operations and people where the model allows.
 - Then one or two visuals that explain the biggest change. Detail sits behind each measure, with no lists of records on the overview.
 - Measures arrive on different schedules, so date each one that lags the rest.
 

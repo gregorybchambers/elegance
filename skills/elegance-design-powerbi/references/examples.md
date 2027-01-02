@@ -165,9 +165,11 @@ Worst stores: 1. Harbor (J. Ruiz) -$14,200   2. Mill Road (T. Osei) -$9,800
 After:
 
 ```
-Where could a call help most?
-Harbor   $14,200 under target, gap closing for 3 weeks
-         Fewer receipts than last month; spend per receipt is steady
-         Ask: what changed in who comes in?
-         Store's note: road closed until Mar 20. Agreed: review Mar 23
+Where could a call help most?   (gaps not closing first)
+Mill Road   $9,800 under target, wider than last week
+            Fewer receipts than last month; spend per receipt is steady
+            Ask: what changed in who comes in?
+            Store's note: road closed until Mar 20. Agreed: review Mar 23
+Harbor      $14,200 under target, gap closing for 3 weeks
+            Ask: what is working?
 ```
