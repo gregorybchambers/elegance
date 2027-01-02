@@ -117,13 +117,24 @@ For a new page or a redesign, give these parts in this order:
 
 1. **Reader and question**: one line, with the decision it serves.
 2. **Headline**: the measure as DAX, and the sentence it shows in four states: normal, bad, no rows, missing target or prior period.
-3. **Page**: one table in reading order, with columns Place · Visual · Question it answers · Fields and measures · Title. Mark each title as typed or from a measure.
-4. **Filters**: each slicer, its starting value, and whether readers' choices are saved.
+3. **Page**: one table in reading order, with columns Place · Visual · Question it answers · Fields and measures · Title. Mark each title as typed or from a measure. New pages are 1920 x 1080 by default; an existing page keeps its size.
+4. **Filters**: each choice the reader has, which control gives it and why, its starting value, and whether choices are saved. If there are no slicers, say what settles each question a reader might have used one for.
 5. **Detail**: where each drillthrough or tooltip leads, and the words on the page that say so.
 6. **Conversation**, when the page holds a person or unit to a number: where the page shows a question to open with and what is going well, where their explanation and the agreed next step are kept, and whether they can see the page before the talk.
 7. **Still needed**: measures or data missing from the model, what you assumed, and which hard cases you could not see.
 
 When you were asked to change report files, make the change and reply with the question the page answers, what you removed and parts 5 to 7.
+
+### Choosing filters
+
+Use the first that fits each choice:
+
+1. **No control**: the page can settle it. Row-level security picks the region; the latest date in the data picks the month.
+2. **Slicer**: readers change it often and the whole page should follow, headline included. Show a few values as buttons and many as a dropdown with search. Use a relative date, such as last full month, so the starting value does not go stale. Check that the measures respond to it: one that removes date filters ignores a date slicer. If it is synced to other pages, show it on each page it filters.
+3. **Filter button on a table or matrix** (Format, General, Action buttons): readers narrow that one visual. Turn it on by default, and lock any filter the title depends on. The headline does not follow, so never use it for a choice that should change the answer.
+4. **Filters pane**: rare choices, for readers who know the data. Hide it if it holds nothing for them.
+
+More than three slicers usually means the page answers more than one question.
 
 ### Review
 
