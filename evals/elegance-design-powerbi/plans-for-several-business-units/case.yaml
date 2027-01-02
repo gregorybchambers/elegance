@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: plans-for-several-business-units
+expected_outcome: |
+  Plans one overview of the company and its four units. Each unit is judged against its own plan, work the units do for each other is left out of the company total, and the page says why the units add up to more than the company.
+context:
+  scaffold_script: place-files.sh

@@ -5,7 +5,7 @@ description: "Use when planning, designing, building or checking what a Power BI
 
 # Elegant Power BI reports: design
 
-<!-- Generated from principles.toml + profiles/powerbi.toml + phases/design.toml v0.8.0 by build.py. Edit the source, not this file. -->
+<!-- Generated from principles.toml + profiles/powerbi.toml + phases/design.toml v0.10.0 by build.py. Edit the source, not this file. -->
 
 Elegance is the shortest way from the reader's question to an answer they can trust, laid out so they enjoy reading it. When elegance and legibility pull apart, legibility wins. Shorter is better only when it is also clearer.
 
@@ -143,6 +143,11 @@ When you were asked to change report files, make the change and reply with the q
 **Operational page**: someone acts today or this week. It shows the items that need them, why, and the next step, from data fresh enough to act on.
 
 Take the measures from the organization's own goals, plan or board report, then from the model. If you have only the model, choose from it and say you assumed. Use the industry's own words, and ask which direction is good: a full hotel is a success, and a full hospital is a risk.
+
+### Several business units
+
+- **Judge each unit by its own plan**, not by the others. Units in different lines of work earn different margins, so a ranking by margin shows which business they are in, not how well they run it.
+- **Count work between units once.** Where units sell to each other, a unit's figure includes that work and the company's leaves it out. Say on the page why the units add up to more, with the amount from a measure. If the model cannot tell outside customers from other units, say so under Still needed and do not show a company total as if it could.
 
 ### How current, how final
 

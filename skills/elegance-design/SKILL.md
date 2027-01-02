@@ -5,7 +5,7 @@ description: "Use when writing or checking anything a person looks at or answers
 
 # Elegant programming: design
 
-<!-- Generated from principles.toml + phases/design.toml v0.8.0 by build.py. Edit the source, not this file. -->
+<!-- Generated from principles.toml + phases/design.toml v0.10.0 by build.py. Edit the source, not this file. -->
 
 Elegance is the shortest way from the person's question to its answer and the next step, laid out so they enjoy using it. When elegance and legibility pull apart, legibility wins. Shorter is better only when it is also clearer.
 
