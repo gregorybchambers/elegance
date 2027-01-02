@@ -1,5 +1,0 @@
-# Power BI profile: report pages, for the people who open them.
-# Builds on ../principles.toml, not on fabric.toml, whose principles are about building the data and the model.
-# Its principles are worded in phases/design.toml, the only phase that serves it.
-
-title = "Elegant Power BI reports"
