@@ -5,7 +5,7 @@ description: "Use when planning, designing, building or checking what a Power BI
 
 # Elegant Power BI reports: design
 
-<!-- Generated from principles.toml + profiles/powerbi.toml + phases/design.toml v0.8.0 by build.py. Edit the source, not this file. -->
+<!-- Generated from principles.toml + profiles/powerbi.toml + phases/design.toml v0.9.0 by build.py. Edit the source, not this file. -->
 
 Elegance is the shortest way from the reader's question to an answer they can trust, laid out so they enjoy reading it. When elegance and legibility pull apart, legibility wins. Shorter is better only when it is also clearer.
 

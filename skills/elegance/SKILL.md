@@ -5,7 +5,7 @@ description: "Use when the user names elegance on its own ('/elegance', 'use ele
 
 # Elegance
 
-<!-- Generated from templates/entry.md and each skill's description, v0.8.0, by build.py. Edit the source, not this file. -->
+<!-- Generated from templates/entry.md and each skill's description, v0.9.0, by build.py. Edit the source, not this file. -->
 
 Find the elegance skill that fits the work at hand, then do the work with it. This skill only chooses. The principles and the output format are in the one you choose.
 

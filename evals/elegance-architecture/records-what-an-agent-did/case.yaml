@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: records-what-an-agent-did
+expected_outcome: |
+  Proposes one agent that can read but not write, with code deciding what is safe to rerun. Keeps a record of what the agent was given and did, not only its diagnosis, and says who reads it.
+context:
+  scaffold_script: place-files.sh
