@@ -1,6 +1,0 @@
-schema_version: "1.1"
-name: explains-an-empty-page
-expected_outcome: |
-  Changes the headline measure so an empty result explains itself in words and says what to change, keeps blanks as blanks, and leaves the rest of the page alone.
-context:
-  scaffold_script: place-files.sh

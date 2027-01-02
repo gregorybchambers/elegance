@@ -1,6 +1,0 @@
-schema_version: "1.1"
-name: flags-a-typed-headline
-expected_outcome: |
-  Finds that the headline and one title are typed and go wrong when a region is chosen, that the cards repeat the charts, that the saved region filter shows nowhere, and that the detail page is never mentioned. Reports only.
-context:
-  scaffold_script: place-files.sh

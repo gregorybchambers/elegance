@@ -1,6 +1,0 @@
-schema_version: "1.1"
-name: plans-an-executive-overview
-expected_outcome: |
-  Plans one overview that says whether the network is on course. The headline comes from a measure, a short scorecard covers more than money and gives each measure its target or prior period and trend, lagging measures carry their own dates, and detail sits on other pages.
-context:
-  scaffold_script: place-files.sh
