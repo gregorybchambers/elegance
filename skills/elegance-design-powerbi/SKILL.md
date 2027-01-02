@@ -5,7 +5,7 @@ description: "Use when planning, designing, building or checking what a Power BI
 
 # Elegant Power BI reports: design
 
-<!-- Generated from principles.toml + profiles/powerbi.toml + phases/design.toml v0.9.0 by build.py. Edit the source, not this file. -->
+<!-- Generated from principles.toml + profiles/powerbi.toml + phases/design.toml v0.10.0 by build.py. Edit the source, not this file. -->
 
 Elegance is the shortest way from the reader's question to an answer they can trust, laid out so they enjoy reading it. When elegance and legibility pull apart, legibility wins. Shorter is better only when it is also clearer.
 
@@ -122,7 +122,7 @@ Ask: *What on this page could embarrass someone who repeated it in a meeting?*
 For a new page or a redesign, give these parts in this order:
 
 1. **Reader and question**: one line, with the decision it serves.
-2. **Headline**: the measure as DAX, and the sentence it shows in four states: normal, bad, no rows, missing target or prior period.
+2. **Header and headline**: a slim header on every page with the organization's name (the client's, when the dashboard is built for one) and the purpose of the dashboard in a few words, such as "Monthly executive overview: are we on course, and where is help needed?" The headline sits under it and stays the largest text. Give the headline measure as DAX, and the sentence it shows in four states: normal, bad, no rows, missing target or prior period.
 3. **Page**: one table in reading order, with columns Place · Visual · Question it answers · Fields and measures · Title. Mark each title as typed or from a measure. New pages are 1920 x 1080 by default; an existing page keeps its size.
 4. **Filters**: each choice the reader has, which control gives it and why, its starting value, and whether choices are saved. If there are no slicers, say what settles each question a reader might have used one for.
 5. **Detail**: where each drillthrough or tooltip leads, and the words on the page that say so.
@@ -142,11 +142,16 @@ When you were asked to change report files, make the change and reply with the q
 
 **Operational page**: someone acts today or this week. It shows the items that need them, why, and the next step, from data fresh enough to act on.
 
-Take the measures from the organization's own goals, plan or board report, then from the model. If you have only the model, choose from it and say you assumed. Use the industry's own words, and ask which direction is good: a full hotel is a success, and a full hospital is a risk.
+Take the measures from the organization's own goals, plan or board report, then from the model. If you have only the model, choose from it and say you assumed. Targets, limits and definitions are the organization's to set: list each one you chose as a proposal for them to confirm. Use the industry's own words, and ask which direction is good: a full hotel is a success, and a full hospital is a risk.
+
+### Several business units
+
+- **Judge each unit by its own plan**, not by the others. Units in different lines of work earn different margins, so a ranking by margin shows which business they are in, not how well they run it.
+- **Count work between units once.** Where units sell to each other, a unit's figure includes that work and the company's leaves it out. Say on the page why the units add up to more, with the amount from a measure. If the model cannot tell outside customers from other units, say so under Still needed and do not show a company total as if it could.
 
 ### How current, how final
 
-- **Start at the last load.** The page opens on everything loaded so far, the current period included. Compare a part period with the same part of its target or prior period, and say so. Holding back to the last full or closed period is a choice the reader makes, not the default. The exception is a measure not yet complete, such as a 30-day readmission rate: end it where it is complete, and say so.
+- **Start at the last load, not the last full month.** The page opens on everything loaded so far, the current month included, even on its first days. A monthly budget is no reason to hold back: show year to date or a rolling window, or compare the part month with the same share of its budget, and say so. Holding back to the last full or closed period is a choice the reader makes, not the default. The exception is a measure not yet complete, such as a 30-day readmission rate: end it where it is complete, and say so.
 - **Say when each source was last loaded**, and the date its data runs to: a source loaded this morning can still end last week. Put the oldest load the page depends on beside the headline, and the full list, one line for each source, on the page or one named step away. Take the times from a load log or a load-time column. A model refresh time is not a source's load time, so label it as the model's.
 - **Say whether the financial period is closed** beside every financial figure, when the data records it: "March, open: figures can still change" or "February, closed Mar 8". If a range mixes both, name the open months. Never work out the status from the calendar.
 
@@ -157,7 +162,7 @@ If the model lacks load times or period status, say so under Still needed, with 
 Use the first that fits each choice:
 
 1. **No control**: the page can settle it. Row-level security picks the region; the last load picks the date.
-2. **Slicer**: readers change it often and the whole page should follow, headline included. Show a few values as buttons and many as a dropdown with search. A date slicer starts at the newest loaded data, never at a typed date that goes stale. Check that the measures respond to it: one that removes date filters ignores a date slicer. If it is synced to other pages, show it on each page it filters.
+2. **Slicer**: readers change it often and the whole page should follow, headline included. Show a few values as buttons and many as a dropdown with search. A date slicer starts at the newest loaded data, never at a typed date that goes stale. Give a month slicer a "Latest" choice as its default, meaning everything up to the last load, so the page moves on by itself. On an executive overview, a month and a unit slicer usually earn their place: leaders look back, and open the page for one unit. Check that the measures respond to it: one that removes date filters ignores a date slicer. If it is synced to other pages, show it on each page it filters.
 3. **Filter button on a table or matrix** (Format, General, Action buttons): readers narrow that one visual. Turn it on by default, and lock any filter the title depends on. The headline does not follow, so never use it for a choice that should change the answer.
 4. **Filters pane**: rare choices, for readers who know the data. Hide it if it holds nothing for them.
 

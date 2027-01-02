@@ -5,7 +5,7 @@ description: "Use when designing or checking the architecture of a coding projec
 
 # Elegant programming: architecture
 
-<!-- Generated from principles.toml + phases/architecture.toml v0.9.0 by build.py. Edit the source, not this file. -->
+<!-- Generated from principles.toml + phases/architecture.toml v0.10.0 by build.py. Edit the source, not this file. -->
 
 Elegance is the most problem solved with the fewest parts, arranged so the next reader enjoys learning them. When elegance and legibility pull apart, legibility wins. Shorter is better only when it is also clearer.
 

@@ -5,7 +5,7 @@ description: "Use when writing or checking documentation for people who use a Gi
 
 # Elegant programming: communicate
 
-<!-- Generated from principles.toml + phases/communicate.toml v0.9.0 by build.py. Edit the source, not this file. -->
+<!-- Generated from principles.toml + phases/communicate.toml v0.10.0 by build.py. Edit the source, not this file. -->
 
 Elegance is the most understanding given with the least reading, written so the next reader enjoys reading it. When elegance and legibility pull apart, legibility wins. Shorter is better only when it is also clearer.
 
