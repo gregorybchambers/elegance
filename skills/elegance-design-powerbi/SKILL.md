@@ -122,7 +122,7 @@ Ask: *What on this page could embarrass someone who repeated it in a meeting?*
 For a new page or a redesign, give these parts in this order:
 
 1. **Reader and question**: one line, with the decision it serves.
-2. **Headline**: the measure as DAX, and the sentence it shows in four states: normal, bad, no rows, missing target or prior period.
+2. **Header and headline**: a slim header on every page with the organization's name and the purpose of the dashboard in a few words, such as "Monthly executive overview: are we on course, and where is help needed?" The headline sits under it and stays the largest text. Give the headline measure as DAX, and the sentence it shows in four states: normal, bad, no rows, missing target or prior period.
 3. **Page**: one table in reading order, with columns Place · Visual · Question it answers · Fields and measures · Title. Mark each title as typed or from a measure. New pages are 1920 x 1080 by default; an existing page keeps its size.
 4. **Filters**: each choice the reader has, which control gives it and why, its starting value, and whether choices are saved. If there are no slicers, say what settles each question a reader might have used one for.
 5. **Detail**: where each drillthrough or tooltip leads, and the words on the page that say so.
