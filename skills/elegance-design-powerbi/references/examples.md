@@ -109,7 +109,8 @@ Total revenue $4.2M
 After:
 
 ```
-West only. Sales through Mar 9. Excludes returns.
+West only. March is open: figures can still change.
+Sales loaded Mar 10, 5:02 AM, through Mar 9. Excludes returns.
 ```
 
 ## Let names do the documenting

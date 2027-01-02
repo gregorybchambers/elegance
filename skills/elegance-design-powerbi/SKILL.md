@@ -18,7 +18,7 @@ Report pages built by agents start from a template: a row of cards, four charts 
 ## How to use it
 
 1. Name the reader, the decision they make with this page and the one question it answers. Say which kind of page it is, as set out under Kinds of page. If nobody told you, take the likeliest from the request and the model, and say you assumed it. A second question gets a second page. Note any person or unit, such as a store, region or profit center, that the page holds to a number: they are its readers too.
-2. Read what the model really has: its measures, targets, dates, row-level security and last loaded date. Use its measures, and list any measure the page needs that is missing.
+2. Read what the model really has: its measures, targets, dates, row-level security, when each source was last loaded, and which financial periods are closed. Use its measures, and list any measure the page needs that is missing.
 3. Plan the page before choosing a chart: the headline, then what explains it, then what the reader can do about it, then the way to detail. When checking a page, read its files or picture instead.
 4. Ask each principle's question of it, then check every change against the guards below.
 5. Try the hard cases: a filter with no rows, two items selected, a missing target, a long name, a bad month, a reader who sees only their own rows, and a phone if readers use one. If you cannot open the report, work each case through the measures and say you have not seen it.
@@ -57,9 +57,9 @@ Show each number once on a page, from the model's own measure. Give a key number
 Ask: *Does any number appear twice, and does each key number say what it is compared with?*
 
 ### Keep behavior local
-Put what decides whether a number can be trusted beside it: the filters in force, the date the data runs to, and any exclusion. Power BI saves each reader's filters between visits by default, so someone can return to a filtered page and read it as the whole.
+Put what decides whether a number can be trusted beside it: the filters in force, when each source was last loaded, whether the financial period is closed, and any exclusion. Power BI saves each reader's filters between visits by default, so someone can return to a filtered page and read it as the whole.
 
-Ask: *Could a returning reader tell from the page what is filtered and how fresh it is?*
+Ask: *Could a returning reader tell from the page what is filtered, how fresh it is and whether it can still change?*
 
 ### Let names do the documenting
 Titles, axes and pages use the reader's words and units. A chart title says what to see, from a measure if it can change, or asks what the chart answers. The automatic title lists field names, which tells the reader how the chart was made and not why to look.
@@ -90,6 +90,7 @@ Ask: *Would the person behind this number call the page fair, and would it help 
 - **Wall of cards**: a row of numbers with no target or prior period, most of them shown again in the charts. (Keep one source of truth)
 - **Unexplained blank**: an empty visual, or a blank turned into 0, with no words to say why. (Make illegal states unrepresentable)
 - **Hidden filter**: a filter that changes the numbers and shows nowhere on the page. (Keep behavior local)
+- **Open books, closed look**: a financial figure from a period still open, shown with nothing to say it can change. (Keep behavior local)
 - **Secret drillthrough**: a detail page or tooltip that no words on the page mention. (Make modules deep)
 
 ## Guards
@@ -132,18 +133,26 @@ When you were asked to change report files, make the change and reply with the q
 - The headline says whether the organization is on course and names the one or two measures furthest from plan.
 - Below it, one scorecard of four to seven measures the organization steers by, each with its target or prior period, its trend and the role that answers for it. Look past money to customers, operations and people where the model allows.
 - Then one or two visuals that explain the biggest change. Detail sits behind each measure, with no lists of records on the overview.
-- Measures arrive on different schedules, so date each one that lags the rest.
+- Measures arrive on different schedules, so date each one that lags the rest, as set out under How current, how final.
 
 **Operational page**: someone acts today or this week. It shows the items that need them, why, and the next step, from data fresh enough to act on.
 
 Take the measures from the organization's own goals, plan or board report, then from the model. If you have only the model, choose from it and say you assumed. Use the industry's own words, and ask which direction is good: a full hotel is a success, and a full hospital is a risk.
 
+### How current, how final
+
+- **Start at the last load.** The page opens on everything loaded so far, the current period included. Compare a part period with the same part of its target or prior period, and say so. Holding back to the last full or closed period is a choice the reader makes, not the default.
+- **Say when each source was last loaded**, and the date its data runs to: a source loaded this morning can still end last week. Put the oldest load the page depends on beside the headline, and the full list, one line for each source, on the page or one named step away. Take the times from a load log or a load-time column. A model refresh time is not a source's load time, so label it as the model's.
+- **Say whether the financial period is closed** beside every financial figure, when the data records it: "March, open: figures can still change" or "February, closed Mar 8". If a range mixes both, name the open months. Never work out the status from the calendar.
+
+If the model lacks load times or period status, say so under Still needed, with the table that would supply it, and claim neither on the page.
+
 ### Choosing filters
 
 Use the first that fits each choice:
 
-1. **No control**: the page can settle it. Row-level security picks the region; the latest date in the data picks the month.
-2. **Slicer**: readers change it often and the whole page should follow, headline included. Show a few values as buttons and many as a dropdown with search. Use a relative date, such as last full month, so the starting value does not go stale. Check that the measures respond to it: one that removes date filters ignores a date slicer. If it is synced to other pages, show it on each page it filters.
+1. **No control**: the page can settle it. Row-level security picks the region; the last load picks the date.
+2. **Slicer**: readers change it often and the whole page should follow, headline included. Show a few values as buttons and many as a dropdown with search. A date slicer starts at the newest loaded data, never at a typed date that goes stale. Check that the measures respond to it: one that removes date filters ignores a date slicer. If it is synced to other pages, show it on each page it filters.
 3. **Filter button on a table or matrix** (Format, General, Action buttons): readers narrow that one visual. Turn it on by default, and lock any filter the title depends on. The headline does not follow, so never use it for a choice that should change the answer.
 4. **Filters pane**: rare choices, for readers who know the data. Hide it if it holds nothing for them.
 
