@@ -6,4 +6,4 @@ focus:
 weight: 1
 ---
 
-By default the main page shows data up to the last load, including the current, unfinished month. It does not hold back to the last complete or last closed month by default.
+By default the main page's measures run up to the last loaded data, open months included. A measure stops earlier only because its own results are not complete yet, as with readmissions and surveys, and the page says so. Fails if finance or other complete measures are held back to the last full or last closed month.

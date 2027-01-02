@@ -256,7 +256,7 @@ accent = "#7a5a00"
 skill_description = "Use when planning, designing, building or checking what a Power BI report or dashboard shows its readers, from executive overviews to daily operational pages: the headline, visuals, titles, slicers and layout of a new report, a redesign, or a page that is cluttered or goes blank."
 search = "A reference page applying the elegant programming principles to Power BI report pages: name the reader and the decision first, take the headline from a measure so it stays true after a filter or refresh, give every visual a job, say each number once, show filters and data freshness, and explain an empty result, each with a before and after example and a question a report designer can ask. Styled like an engineering datasheet in dark gold; also known as a Power BI design checklist, dashboard design guide or report page rubric."
 definition = "Elegance is the shortest way from the reader's question to an answer they can trust, laid out so they enjoy reading it."
-delight = "The goal is the reader's quiet \"of course\": they open the page, see how things stand and why, and still have the right answer after they change a filter."
+delight = "The goal is the reader's quiet \"of course\": they open the page, see how things stand and why, and still have the right answer after they change a filter. When a choice is close, take the one that delights the reader and spares them a bad surprise."
 drift = "Report pages built by agents start from a template: a row of cards, four charts and a column of slicers, whoever is reading. The headline is typed, so it states last month's finding above this month's data, or one region's number above another's. The cards repeat what the charts show, empty space is filled because it is empty, and the page is judged once, on the day and filter it was built with."
 
 steps = [
@@ -298,7 +298,7 @@ Take the measures from the organization's own goals, plan or board report, then 
 
 ### How current, how final
 
-- **Start at the last load.** The page opens on everything loaded so far, the current period included. Compare a part period with the same part of its target or prior period, and say so. Holding back to the last full or closed period is a choice the reader makes, not the default.
+- **Start at the last load.** The page opens on everything loaded so far, the current period included. Compare a part period with the same part of its target or prior period, and say so. Holding back to the last full or closed period is a choice the reader makes, not the default. The exception is a measure not yet complete, such as a 30-day readmission rate: end it where it is complete, and say so.
 - **Say when each source was last loaded**, and the date its data runs to: a source loaded this morning can still end last week. Put the oldest load the page depends on beside the headline, and the full list, one line for each source, on the page or one named step away. Take the times from a load log or a load-time column. A model refresh time is not a source's load time, so label it as the model's.
 - **Say whether the financial period is closed** beside every financial figure, when the data records it: "March, open: figures can still change" or "February, closed Mar 8". If a range mixes both, name the open months. Never work out the status from the calendar.
 
@@ -472,6 +472,19 @@ Harbor      $14,200 under target, gap closing for 3 weeks
             Ask: what is working?
 '''
 
+[[powerbi.principle]]
+name = "Delight without surprises"
+origin = "The principle of least astonishment, a long-standing rule of interface design: a thing should behave the way the people using it expect."
+statement = "Delight the reader by answering their next question before they ask it. A bad surprise undoes that: a click that changes a number elsewhere, a total that differs from another report's, a past figure that moved since the last meeting. Prevent each one, or explain it beside the number. By default a click on one visual filters or highlights the others, so choose what each click does and keep it only where the page says so."
+why = "Readers forgive a plain page. Once a number surprises them in front of others, they check every number after it somewhere else."
+question = "What on this page could embarrass someone who repeated it in a meeting?"
+before = '''
+February margin 4.1%   (last month this page said 4.6%)
+'''
+after = '''
+February margin 4.1%, was 4.6% before late invoices. Closed Mar 8.
+'''
+
 [[powerbi.smell]]
 name = "Wall of shame"
 sign = "people or units ranked by size of shortfall, or painted red, with nothing to explain the gap or show what is going well"
@@ -553,6 +566,10 @@ url = "https://learn.microsoft.com/power-bi/visuals/power-bi-visualization-slice
 [[powerbi.reference]]
 title = "Filter button on a table or matrix"
 url = "https://learn.microsoft.com/power-bi/visuals/power-bi-visualizations-action-buttons"
+
+[[powerbi.reference]]
+title = "Change how visuals interact in a report"
+url = "https://learn.microsoft.com/power-bi/create-reports/service-reports-visual-interactions"
 
 [[powerbi.reference]]
 title = "Report page drillthrough guidance"

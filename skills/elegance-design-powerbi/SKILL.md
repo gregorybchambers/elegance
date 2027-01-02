@@ -9,7 +9,7 @@ description: "Use when planning, designing, building or checking what a Power BI
 
 Elegance is the shortest way from the reader's question to an answer they can trust, laid out so they enjoy reading it. When elegance and legibility pull apart, legibility wins. Shorter is better only when it is also clearer.
 
-The goal is the reader's quiet "of course": they open the page, see how things stand and why, and still have the right answer after they change a filter.
+The goal is the reader's quiet "of course": they open the page, see how things stand and why, and still have the right answer after they change a filter. When a choice is close, take the one that delights the reader and spares them a bad surprise.
 
 ## Why this skill exists
 
@@ -81,6 +81,11 @@ When a page holds a person or a unit to a number, say so openly, then help both 
 
 Ask: *Would the person behind this number call the page fair, and would it help them ask for help?*
 
+### Delight without surprises
+Delight the reader by answering their next question before they ask it. A bad surprise undoes that: a click that changes a number elsewhere, a total that differs from another report's, a past figure that moved since the last meeting. Prevent each one, or explain it beside the number. By default a click on one visual filters or highlights the others, so choose what each click does and keep it only where the page says so. Readers forgive a plain page. Once a number surprises them in front of others, they check every number after it somewhere else.
+
+Ask: *What on this page could embarrass someone who repeated it in a meeting?*
+
 ## Smells to look for
 
 - **Summary that repeats the page**: a box at the top whose lines all appear again in the sections below. (Keep one source of truth)
@@ -141,7 +146,7 @@ Take the measures from the organization's own goals, plan or board report, then 
 
 ### How current, how final
 
-- **Start at the last load.** The page opens on everything loaded so far, the current period included. Compare a part period with the same part of its target or prior period, and say so. Holding back to the last full or closed period is a choice the reader makes, not the default.
+- **Start at the last load.** The page opens on everything loaded so far, the current period included. Compare a part period with the same part of its target or prior period, and say so. Holding back to the last full or closed period is a choice the reader makes, not the default. The exception is a measure not yet complete, such as a 30-day readmission rate: end it where it is complete, and say so.
 - **Say when each source was last loaded**, and the date its data runs to: a source loaded this morning can still end last week. Put the oldest load the page depends on beside the headline, and the full list, one line for each source, on the page or one named step away. Take the times from a load log or a load-time column. A model refresh time is not a source's load time, so label it as the model's.
 - **Say whether the financial period is closed** beside every financial figure, when the data records it: "March, open: figures can still change" or "February, closed Mar 8". If a range mixes both, name the open months. Never work out the status from the calendar.
 

@@ -174,3 +174,17 @@ Mill Road   $9,800 under target, wider than last week
 Harbor      $14,200 under target, gap closing for 3 weeks
             Ask: what is working?
 ```
+
+## Delight without surprises
+
+Before:
+
+```
+February margin 4.1%   (last month this page said 4.6%)
+```
+
+After:
+
+```
+February margin 4.1%, was 4.6% before late invoices. Closed Mar 8.
+```
