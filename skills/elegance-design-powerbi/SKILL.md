@@ -1,6 +1,6 @@
 ---
 name: "elegance-design-powerbi"
-description: "Use when planning, designing, building or checking what a Power BI report page shows its readers: the headline, visuals, titles, slicers and layout of a new report, a redesign, or a page that is cluttered or goes blank."
+description: "Use when planning, designing, building or checking what a Power BI report or dashboard shows its readers, from executive overviews to daily operational pages: the headline, visuals, titles, slicers and layout of a new report, a redesign, or a page that is cluttered or goes blank."
 ---
 
 # Elegant Power BI reports: design
@@ -17,7 +17,7 @@ Report pages built by agents start from a template: a row of cards, four charts 
 
 ## How to use it
 
-1. Name the reader, the decision they make with this page and the one question it answers. If nobody told you, take the likeliest from the request and the model, and say you assumed it. A second question gets a second page. Note any person or unit, such as a store, region or profit center, that the page holds to a number: they are its readers too.
+1. Name the reader, the decision they make with this page and the one question it answers. Say which kind of page it is, as set out under Kinds of page. If nobody told you, take the likeliest from the request and the model, and say you assumed it. A second question gets a second page. Note any person or unit, such as a store, region or profit center, that the page holds to a number: they are its readers too.
 2. Read what the model really has: its measures, targets, dates, row-level security and last loaded date. Use its measures, and list any measure the page needs that is missing.
 3. Plan the page before choosing a chart: the headline, then what explains it, then what the reader can do about it, then the way to detail. When checking a page, read its files or picture instead.
 4. Ask each principle's question of it, then check every change against the guards below.
@@ -29,7 +29,7 @@ Report pages built by agents start from a template: a row of cards, four charts 
 ### Earn every part
 Every visual answers part of the page's question. Empty space needs no excuse. Each extra visual takes space and attention from the one that matters, and adds a query to wait for.
 
-Ask: *What would this reader do differently for having seen this visual?*
+Ask: *What would this reader do, ask or decide differently for having seen this visual?*
 
 ### Measure what answers a question
 Open with the answer, as a sentence from a measure, so it changes with every filter and refresh. If no measure can supply it, use the question as the title and claim nothing. A typed number is wrong as soon as someone picks another region, and the reader has no way to tell.
@@ -42,7 +42,7 @@ Keep the page to the answer and what explains it, likely causes included. Put ro
 Ask: *Would a first-time reader know there is more, and how to come back?*
 
 ### Keep concerns apart
-One page answers one question for one kind of reader. A page for both the director and the analyst makes each of them search through the other's visuals.
+One page answers one question for one kind of reader. For executives that question can span the organization: are we on course, and what needs us? A page for both the director and the analyst makes each of them search through the other's visuals.
 
 Ask: *Can I say who this page is for and what it answers, without the word "and"?*
 
@@ -124,6 +124,19 @@ For a new page or a redesign, give these parts in this order:
 7. **Still needed**: measures or data missing from the model, what you assumed, and which hard cases you could not see.
 
 When you were asked to change report files, make the change and reply with the question the page answers, what you removed and parts 5 to 7.
+
+### Kinds of page
+
+**Executive overview**: leaders decide where to look, what to ask and what to fund, usually monthly or quarterly. A dashboard for leaders with no task named is this kind.
+
+- The headline says whether the organization is on course and names the one or two measures furthest from plan.
+- Below it, one scorecard of four to seven measures the organization steers by, each with its target or prior period, its trend and who answers for it. Look past money to customers, operations and people where the model allows.
+- Then one or two visuals that explain the biggest change. Detail sits behind each measure, with no lists of records on the overview.
+- Measures arrive on different schedules, so date each one that lags the rest.
+
+**Operational page**: someone acts today or this week. It shows the items that need them, why, and the next step, from data fresh enough to act on.
+
+Take the measures from the organization's own goals, plan or board report, then from the model. If you have only the model, choose from it and say you assumed. Use the industry's own words, and ask which direction is good: a full hotel is a success, and a full hospital is a risk.
 
 ### Choosing filters
 

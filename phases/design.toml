@@ -253,14 +253,14 @@ text = "Quiet is not silent. A person waiting must see that work goes on, and on
 
 [powerbi]
 accent = "#7a5a00"
-skill_description = "Use when planning, designing, building or checking what a Power BI report page shows its readers: the headline, visuals, titles, slicers and layout of a new report, a redesign, or a page that is cluttered or goes blank."
+skill_description = "Use when planning, designing, building or checking what a Power BI report or dashboard shows its readers, from executive overviews to daily operational pages: the headline, visuals, titles, slicers and layout of a new report, a redesign, or a page that is cluttered or goes blank."
 search = "A reference page applying the elegant programming principles to Power BI report pages: name the reader and the decision first, take the headline from a measure so it stays true after a filter or refresh, give every visual a job, say each number once, show filters and data freshness, and explain an empty result, each with a before and after example and a question a report designer can ask. Styled like an engineering datasheet in dark gold; also known as a Power BI design checklist, dashboard design guide or report page rubric."
 definition = "Elegance is the shortest way from the reader's question to an answer they can trust, laid out so they enjoy reading it."
 delight = "The goal is the reader's quiet \"of course\": they open the page, see how things stand and why, and still have the right answer after they change a filter."
 drift = "Report pages built by agents start from a template: a row of cards, four charts and a column of slicers, whoever is reading. The headline is typed, so it states last month's finding above this month's data, or one region's number above another's. The cards repeat what the charts show, empty space is filled because it is empty, and the page is judged once, on the day and filter it was built with."
 
 steps = [
-  "Name the reader, the decision they make with this page and the one question it answers. If nobody told you, take the likeliest from the request and the model, and say you assumed it. A second question gets a second page. Note any person or unit, such as a store, region or profit center, that the page holds to a number: they are its readers too.",
+  "Name the reader, the decision they make with this page and the one question it answers. Say which kind of page it is, as set out under Kinds of page. If nobody told you, take the likeliest from the request and the model, and say you assumed it. A second question gets a second page. Note any person or unit, such as a store, region or profit center, that the page holds to a number: they are its readers too.",
   "Read what the model really has: its measures, targets, dates, row-level security and last loaded date. Use its measures, and list any measure the page needs that is missing.",
   "Plan the page before choosing a chart: the headline, then what explains it, then what the reader can do about it, then the way to detail. When checking a page, read its files or picture instead.",
   "Ask each principle's question of it, then check every change against the guards below.",
@@ -283,6 +283,19 @@ For a new page or a redesign, give these parts in this order:
 
 When you were asked to change report files, make the change and reply with the question the page answers, what you removed and parts 5 to 7.
 
+### Kinds of page
+
+**Executive overview**: leaders decide where to look, what to ask and what to fund, usually monthly or quarterly. A dashboard for leaders with no task named is this kind.
+
+- The headline says whether the organization is on course and names the one or two measures furthest from plan.
+- Below it, one scorecard of four to seven measures the organization steers by, each with its target or prior period, its trend and who answers for it. Look past money to customers, operations and people where the model allows.
+- Then one or two visuals that explain the biggest change. Detail sits behind each measure, with no lists of records on the overview.
+- Measures arrive on different schedules, so date each one that lags the rest.
+
+**Operational page**: someone acts today or this week. It shows the items that need them, why, and the next step, from data fresh enough to act on.
+
+Take the measures from the organization's own goals, plan or board report, then from the model. If you have only the model, choose from it and say you assumed. Use the industry's own words, and ask which direction is good: a full hotel is a success, and a full hospital is a risk.
+
 ### Choosing filters
 
 Use the first that fits each choice:
@@ -303,7 +316,7 @@ Open with the verdict in one sentence. List findings most valuable first, each a
 principle = "Earn every part"
 statement = "Every visual answers part of the page's question. Empty space needs no excuse."
 why = "Each extra visual takes space and attention from the one that matters, and adds a query to wait for."
-question = "What would this reader do differently for having seen this visual?"
+question = "What would this reader do, ask or decide differently for having seen this visual?"
 before = '''
 6 cards, a map, a donut by channel, a gauge, a table of all orders
 '''
@@ -347,7 +360,7 @@ Orders page: opens filtered, with a Back button
 
 [[powerbi.lens]]
 principle = "Keep concerns apart"
-statement = "One page answers one question for one kind of reader."
+statement = "One page answers one question for one kind of reader. For executives that question can span the organization: are we on course, and what needs us?"
 why = "A page for both the director and the analyst makes each of them search through the other's visuals."
 question = "Can I say who this page is for and what it answers, without the word \"and\"?"
 before = '''
