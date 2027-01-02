@@ -4,7 +4,7 @@ One more skill, `elegance`, is rendered from templates/entry.md. It lists the ot
 
 The standard has one source, read in three layers:
   principles.toml         the core: principles, smells and guards
-  profiles/<domain>.toml  a domain (data, fabric), built on the core or on the profile its `extends` names
+  profiles/<domain>.toml  a domain (data, fabric, powerbi), built on the core or on the profile its `extends` names
   phases/<phase>.toml     a phase of work (review, architecture, communicate), applied last
 
 A profile or phase changes what it inherits in the same way:
@@ -12,7 +12,7 @@ A profile or phase changes what it inherits in the same way:
   - its [[principle]], [[smell]], [[guard]], [[layer]] and [[reference]] entries come after the inherited ones,
   - its other top-level keys (title, drift, ...) replace the inherited ones.
 
-A phase's top level applies to every domain it serves. A table named for a domain ([core], [data], [fabric])
+A phase's top level applies to every domain it serves. A table named for a domain ([core], [data], [fabric], [powerbi])
 applies to that domain only, and its presence is what asks for the pairing: a [fabric] table in
 phases/architecture.toml renders skills/elegance-architecture-fabric. Nothing else is rendered.
 

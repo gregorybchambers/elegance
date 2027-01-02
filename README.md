@@ -76,6 +76,7 @@ To choose for yourself, name one of these:
 | [`elegance-requirements`](https://gregorybchambers.github.io/elegance/pages/elegance-requirements.html) | writing or checking a PRD (product requirements document) or feature spec |
 | [`elegance-architecture`](https://gregorybchambers.github.io/elegance/pages/elegance-architecture.html) | designing or checking a coding project before it is built |
 | [`elegance-design`](https://gregorybchambers.github.io/elegance/pages/elegance-design.html) | designing, building or checking what a program shows or asks: an app page, a home dashboard, terminal output and prompts |
+| [`elegance-design-powerbi`](https://gregorybchambers.github.io/elegance/pages/elegance-design-powerbi.html) | planning or checking what a Power BI report page shows: headline, visuals, filters and layout |
 | [`elegance-review`](https://gregorybchambers.github.io/elegance/pages/elegance-review.html) | reviewing or finishing any code change |
 | [`elegance-review-data`](https://gregorybchambers.github.io/elegance/pages/elegance-review-data.html) | reviewing notebooks, SQL, dbt models and pipelines |
 | [`elegance-review-fabric`](https://gregorybchambers.github.io/elegance/pages/elegance-review-fabric.html) | reviewing Microsoft Fabric and Power BI work |
